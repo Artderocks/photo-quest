@@ -335,6 +335,11 @@ body:not([data-mode=month]) .film{margin-bottom:20px}
   .donebar{margin-top:12px}
 }
 footer a{color:inherit}
+.flink{border:0;background:none;padding:12px 4px;margin:-12px -4px;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.priv h3{font:600 16px/1.3 Inter,system-ui,sans-serif;margin:18px 0 4px}
+.priv p{font-size:15px;line-height:1.5;margin:0 0 8px}
+.priv a{color:var(--acc)}
+.priv [hidden]{display:none}
 footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--soft);font-size:13px}
 </style>
 </head>
@@ -419,7 +424,30 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--s
     </details>
   </aside>
 </main>
-<footer>ArtDeRocks Photo Quest · Origins · <a href="https://www.artderocksfotografie.de/impressum" target="_blank" rel="noopener">Impressum</a> · <a href="https://www.artderocksfotografie.de/datenschutz" target="_blank" rel="noopener">Datenschutz</a></footer>
+<footer>ArtDeRocks Photo Quest · Origins · <button type="button" class="flink" id="privOpen">Datenschutz</button></footer>
+<dialog id="priv" aria-labelledby="privT">
+  <form method="dialog" class="priv">
+    <h2 id="privT">Datenschutz</h2>
+    <p class="about">Photo Quest ist ein privates Projekt ohne Werbung und ohne Geschäft dahinter.</p>
+    <h3>Verantwortlich</h3>
+    <p>Michael Weidmüller<br>E-Mail: <a id="privMail" href="mailto:michael.weidmueller@gmx.de">michael.weidmueller@gmx.de</a></p>
+    <h3>Kurz gesagt</h3>
+    <p>Die App setzt keine Cookies, zählt nichts mit, zeigt keine Werbung und lädt nichts von fremden Anbietern. Die Schriften kommen mit der App. Deine Eingaben bleiben bei dir.</p>
+    <h3>Was auf deinem Gerät gespeichert wird</h3>
+    <p>Deine Ausrüstung, die aktuelle Quest, das Wetter von heute und dein Gipfelbuch liegen im Speicher deines Browsers (Local Storage) auf deinem Gerät. Sie werden nicht an mich übertragen. Ohne diesen Speicher könnte sich die App nichts merken (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+    <p>Für den Offline-Modus legt der Browser außerdem die Dateien der App selbst ab, also Seite, Schriften und Symbole. Persönliche Daten sind darin nicht enthalten.</p>
+    <p>Löschen kannst du alles, indem du die Websitedaten im Browser löschst oder die App vom Home-Bildschirm entfernst.</p>
+    <p data-cl hidden><b>In Claude:</b> Wenn du die App in Claude öffnest, werden deine Eingaben zusätzlich in deinem Claude-Konto gespeichert, damit Mac und iPhone denselben Stand haben. Nur du kannst sie sehen. Dafür gilt die <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Anthropic</a>.</p>
+    <h3>Sicherung und Kopieren</h3>
+    <p>„Sicherung“ speichert eine Datei auf deinem Gerät, „Kopieren“ legt Text in deine Zwischenablage. Beides bleibt bei dir und geht nicht an mich.</p>
+    <h3 data-gh>Bereitstellung über GitHub Pages</h3>
+    <p data-gh>Die App liegt bei GitHub Pages, einem Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse, Datum und Uhrzeit sowie Angaben zu Browser und Betriebssystem, um die Seite auszuliefern und sicher zu halten (Server-Logfiles). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; das berechtigte Interesse liegt darin, die App zuverlässig und sicher bereitzustellen. Dabei können Daten in die USA übermittelt werden. GitHub stützt sich dafür nach eigenen Angaben auf das EU-US Data Privacy Framework und auf Standardvertragsklauseln. Ich selbst sehe diese Logfiles nicht. Mehr dazu in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
+    <h3>Deine Rechte</h3>
+    <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Weil deine Eingaben nur auf deinem Gerät liegen, habe ich in der Regel keine Daten von dir. Schreib mir trotzdem gern. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel in deinem Bundesland.</p>
+    <p class="note">Stand: Dezember 2026</p>
+    <div class="dlgfoot"><button type="submit" class="dice">Schließen</button></div>
+  </form>
+</dialog>
 <dialog id="gear" aria-labelledby="gearT">
   <form method="dialog" id="gearForm">
     <h2 id="gearT">Womit fotografierst du?</h2>
@@ -1915,6 +1943,10 @@ const CLOUD=cloudInit(reloadState);
 const askGear=()=>{let asked=null;try{asked=LS.getItem('fq-gear-asked')}catch(e){asked='1'}if(!asked&&!gear&&!$('gear').open)openGear()};
 BOOT=false;
 if(INCLAUDE)Promise.race([CLOUD,new Promise(r=>setTimeout(r,5000))]).then(askGear);else setTimeout(askGear,400);
+// Datenschutz-Fenster: in Claude den Claude-Absatz, sonst den GitHub-Absatz zeigen
+document.querySelectorAll('#priv [data-cl]').forEach(e=>e.hidden=!INCLAUDE);
+document.querySelectorAll('#priv [data-gh]').forEach(e=>e.hidden=INCLAUDE);
+$('privOpen').addEventListener('click',()=>{const d=$('priv');if(d.showModal)d.showModal();else d.setAttribute('open','')});
 // Offline: nur außerhalb von Claude (GitHub Pages), Claude regelt das selbst
 if(!INCLAUDE&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
