@@ -1915,6 +1915,8 @@ const CLOUD=cloudInit(reloadState);
 const askGear=()=>{let asked=null;try{asked=LS.getItem('fq-gear-asked')}catch(e){asked='1'}if(!asked&&!gear&&!$('gear').open)openGear()};
 BOOT=false;
 if(INCLAUDE)Promise.race([CLOUD,new Promise(r=>setTimeout(r,5000))]).then(askGear);else setTimeout(askGear,400);
+// Offline: nur außerhalb von Claude (GitHub Pages), Claude regelt das selbst
+if(!INCLAUDE&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
 </body>
