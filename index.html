@@ -313,7 +313,7 @@ body:not([data-mode=month]) .film{margin-bottom:20px}
 .back2 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .back2:disabled{opacity:.35}
 @media(max-width:899px){
-  main{padding-bottom:84px;gap:16px}
+  main{padding-bottom:24px;gap:16px}
   body[data-mode=free] .back2{display:grid}
   .ctrl{display:flex;align-items:center;gap:8px;padding:8px max(4vw,12px) calc(8px + env(safe-area-inset-bottom,0px))}
   .ctrl .seg{flex:1 1 0;min-width:0;padding:3px;gap:2px}
@@ -324,7 +324,8 @@ body:not([data-mode=month]) .film{margin-bottom:20px}
   .histpanel,body[data-mode=free] .histpanel{display:none}
   .toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
   .side{gap:16px}
-  footer{padding-bottom:24px}
+  body footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  body[data-mode=month] footer{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 }
 @media(max-width:600px){
   .row{padding:10px 0;row-gap:2px}
