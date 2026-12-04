@@ -152,7 +152,7 @@ fieldset{border:1px solid var(--line);border-radius:14px;padding:6px 14px 12px;m
 .carry button[aria-pressed=true]{background:var(--ink);border:1px solid var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
 .col{display:grid;min-width:0}
 .modes{display:flex;align-items:flex-end;gap:10px;margin-bottom:14px}
-.tabs{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.tabs{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
 .tabs button{border:0;background:none;padding:10px 4px 9px;font-weight:600;font-size:16px;color:var(--soft);border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
 .bookbtn{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;flex:none;margin-bottom:4px}
@@ -233,7 +233,7 @@ textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
 .card{background:var(--bg);border:0;border-radius:22px;box-shadow:var(--shadow)}
 .panel{background:var(--bg);border:0;box-shadow:var(--shadow)}
 .modes{margin-bottom:12px}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:var(--panel);border:0;border-radius:14px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;background:var(--panel);border:0;border-radius:14px}
 .tabs button{border:0;border-radius:11px;margin:0;padding:9px 4px;font-size:16px;color:var(--soft)}
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(22,27,31,.12)}
 .seg{background:var(--panel);border:0}
@@ -273,20 +273,38 @@ dialog::backdrop{background:rgba(22,27,31,.32)}
   .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
   body[data-mode=day] .toast,body[data-mode=week] .toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 }
-body[data-mode=month] .ctrl{display:none}
+body[data-mode=month] .ctrl,body[data-mode=learn] .ctrl{display:none}
 .film.month .frames{--cols:6}
 .mfr{border:0;padding:0;cursor:pointer;display:grid;place-items:center;color:#fff}
 .mfr svg{width:46%;height:46%;max-width:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .mfr.done{background:#2f8fa3!important;box-shadow:none}
 .mfr:hover{box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
 .mrow{transition:background .6s}
+/* ===== Lernpfad */
+.lfr{background:#f3f1ea!important;color:var(--ink)}
+.lfr span{color:#5d676d}
+.lfr.done{background:#3d8a55!important;color:#fff}
+.lfr.done span{color:rgba(255,255,255,.75)}
+.lfr.lock{background:#2a2f34!important;color:rgba(255,255,255,.3);cursor:default}
+.lfr.lock span{color:rgba(255,255,255,.4)}
+.lfr.lock svg{position:absolute;right:5px;top:4px;width:12px;height:12px;stroke-width:2.2}
+.lfr.lock:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.lfr.sel{outline:2px solid #fff;outline-offset:2px}
+.lrow{align-items:start}
+.lrow .v{font-weight:400;line-height:1.5}
+.lrow .h{margin-top:0}
+.lpl{margin:0;padding-left:1.1em;line-height:1.5}
+.lpl li+li{margin-top:4px}
+.lnext{margin-top:12px;background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.lnext:hover{background:var(--acc);filter:brightness(1.06)}
+.lnext svg{width:20px;height:20px}
 .mrow.flash{background:var(--tint)}
 .mrow .k{font-variant-numeric:tabular-nums}
 .mrow .acts .stamp{width:42px;height:42px;transform:rotate(-8deg)}
 .mdone{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--acc);background:none;color:var(--acc);display:grid;place-items:center}
 .mdone svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .mdone:hover{background:var(--tint)}
-@media(max-width:899px){body[data-mode=month] .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:899px){body[data-mode=month] .toast,body[data-mode=learn] .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}}
 /* ===== Thema-Titel: ganze Wörter */
 .theme{overflow-wrap:normal;hyphens:manual}
 .theme.fit{overflow:hidden}
@@ -300,8 +318,8 @@ body:not([data-mode=free]) .wetter{display:none}
 .wetter button[aria-pressed=true]{background:var(--tint);color:var(--acc);padding:0 13px 0 10px}
 /* ===== ruhiger: keine doppelten Angaben */
 .bookpanel,.gearpanel{display:none!important}
-body:not([data-mode=month]) .edge{display:none}
-body:not([data-mode=month]) .film{margin-bottom:20px}
+body:not([data-mode=month]):not([data-mode=learn]) .edge{display:none}
+body:not([data-mode=month]):not([data-mode=learn]) .film{margin-bottom:20px}
 .row .k{font-size:13px;letter-spacing:.02em}
 .acts .ib{color:#9aa3a8}
 .acts .ib[aria-pressed=true]{color:#1a1408}
@@ -325,7 +343,7 @@ body:not([data-mode=month]) .film{margin-bottom:20px}
   .toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
   .side{gap:16px}
   body footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-  body[data-mode=month] footer{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+  body[data-mode=month] footer,body[data-mode=learn] footer{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 }
 @media(max-width:600px){
   .row{padding:10px 0;row-gap:2px}
@@ -370,6 +388,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--s
       <button type="button" role="tab" data-m="free">Würfeln</button>
       <button type="button" role="tab" data-m="day">Heute</button>
       <button type="button" role="tab" data-m="month">Monat</button>
+      <button type="button" role="tab" data-m="learn">Lernen</button>
     </div>
   </div>
   <div class="wetter" id="wetter" role="group" aria-label="Wetter heute"></div>
@@ -420,13 +439,13 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--s
     </div>
     <details class="panel how">
       <summary>Wie funktioniert's?</summary>
-      <p class="about"><strong>Würfeln</strong> gibt dir eine neue Aufgabe. Mit dem <strong>Schloss</strong> behältst du einen Baustein, der Rest wird neu gewürfelt. <strong>Heute</strong> ist die Tagesaufgabe, für alle gleich. <strong>Monat</strong> ist ein großes Thema mit zwölf Ideen, ganz ohne Zeitdruck.</p>
-      <p class="about" style="margin-top:8px">Geschafft? Tipp auf <strong>Geschafft</strong>, beantworte eine kurze Frage und hol dir den Stempel fürs Gipfelbuch: Bronze für Leicht, Silber für Mittel, Gold für Knifflig. Keine Punkte, keine Rangliste.</p>
+      <p class="about"><strong>Würfeln</strong> gibt dir eine neue Aufgabe. Mit dem <strong>Schloss</strong> behältst du einen Baustein, der Rest wird neu gewürfelt. <strong>Heute</strong> ist die Tagesaufgabe, für alle gleich. <strong>Monat</strong> ist ein großes Thema mit zwölf Ideen, ganz ohne Zeitdruck. <strong>Lernen</strong> ist ein Weg in 18 Schritten für den Einstieg: Licht, Bildaufbau, Perspektive, Brennweite, Schärfe und kleine Bildgeschichten. Die nächste Aufgabe öffnet sich, wenn du die vorige geschafft hast.</p>
+      <p class="about" style="margin-top:8px">Geschafft? Tipp auf <strong>Geschafft</strong>, beantworte eine kurze Frage und hol dir den Stempel fürs Gipfelbuch: Bronze für Leicht, Silber für Mittel, Gold für Knifflig, Grün für den Lernpfad. Keine Punkte, keine Rangliste.</p>
       <p class="about" id="stats"></p>
     </details>
   </aside>
 </main>
-<footer>ArtDeRocks Photo Quest · Origins · <span class="ver" title="Version 14 · Stand 4. Dezember 2026" aria-label="Version 14">v14</span> · <button type="button" class="flink" id="privOpen">Datenschutz</button></footer>
+<footer>ArtDeRocks Photo Quest · Origins · <span class="ver" title="Version 15 · Stand 4. Dezember 2026" aria-label="Version 15">v15</span> · <button type="button" class="flink" id="privOpen">Datenschutz</button></footer>
 <dialog id="priv" aria-labelledby="privT">
   <form method="dialog" class="priv">
     <h2 id="privT">Datenschutz</h2>
@@ -1370,6 +1389,7 @@ function spinRows(Q){
 function render(anim){
   const Q=curQ();
   if(Q.m==='month'){renderMonth(Q,anim);renderMode(Q);renderMini();return}
+  if(Q.m==='learn'){renderLearn(Q,anim);renderMode(Q);renderMini();return}
   const g=k=>{const r=Q.rows.find(x=>x.k===k);return r?item(r):null};
   const an=g('anzahl'),th=g('thema'),fb=g('farbe'),rg=g('regel'),bw=g('brennweite');
   document.getElementById('count').textContent=Q.m==='day'?'Heute, '+dlong(TODAY)+' · '+an.t:Q.m==='week'?'Woche '+isoWeek(today)+' · '+WDL[Q.di]+' · '+an.t:an.t;
@@ -1680,13 +1700,16 @@ function curQ(){
   const m=st.mode||'free',lv=st.level;
   if(m==='day')return{m,lv,rows:sQuest('d'+TODAY,lv,[]),id:'d:'+TODAY,fixed:true};
   if(m==='month'||m==='week')return{m:'month',lv:0,rows:[],id:'m:'+MKEY,fixed:true};
+  if(m==='learn'){const li=lpIdx();return{m,lv:4,rows:[],id:lpId(li),li,fixed:true}}
   return{m:'free',lv,rows:st.rows,id:'f:'+st.rows.map(r=>r.k+'='+item(r).t).sort().join('|'),fixed:false};
 }
 ICON.check='<svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"/></svg>';
-const LVN={1:'Leicht',2:'Mittel',3:'Knifflig'},MODEN={free:'Gewürfelt',day:'Tagesaufgabe',week:'Wochen-Quest',month:'Monatsthema'};
-const MEDAL={0:{n:'Monats',f:'#a9d3dc',r:'#1e6b7c'},1:{n:'Bronze',f:'#b7834f',r:'#7a5027'},2:{n:'Silber',f:'#bcc4cb',r:'#68737d'},3:{n:'Gold',f:'#d9b062',r:'#8f6a26'}};
+ICON.next='<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
+const LVN={1:'Leicht',2:'Mittel',3:'Knifflig'},MODEN={free:'Gewürfelt',day:'Tagesaufgabe',week:'Wochen-Quest',month:'Monatsthema',learn:'Lernpfad'};
+const MEDAL={0:{n:'Monats',f:'#a9d3dc',r:'#1e6b7c'},1:{n:'Bronze',f:'#b7834f',r:'#7a5027'},2:{n:'Silber',f:'#bcc4cb',r:'#68737d'},3:{n:'Gold',f:'#d9b062',r:'#8f6a26'},4:{n:'Lern',f:'#a9d4b2',r:'#2f6e43'}};
 function stamp(lv){const m=MEDAL[lv]||MEDAL[1];return '<svg class="stamp" viewBox="0 0 64 64" role="img" aria-label="'+m.n+'-Stempel"><circle cx="32" cy="32" r="30.5" fill="'+m.f+'"/><circle cx="32" cy="32" r="26" fill="none" stroke="'+m.r+'" stroke-width="1.6" stroke-dasharray="2.3 2.4"/><path d="M12.5 43.5 22.5 30.5l5 5.2 7.5-12.2 9.4 12.4 3.6-3.9 5.5 11.5z" fill="'+m.r+'"/><path d="M35 23.5l3 4.1-1.9-.5-1.6 1.6-1.4-1z" fill="'+m.f+'"/>'+(lv===3?'<circle cx="46.5" cy="19.5" r="3.4" fill="'+m.r+'"/>':lv===2?'<path d="M15 47h34" stroke="'+m.r+'" stroke-width="1.6"/>':'')+'</svg>'}
 const IC={
+ grund:'<path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.3V16c3.5 2.4 8.5 2.4 12 0v-4.7"/><path d="M22 9.5V15"/>',
  erste:'<path d="M6 21V4"/><path d="M6 4h11l-2.2 4L17 12H6"/>',
  heute:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
  monat:'<path d="M4 6h16v14H4z"/><path d="M4 10.5h16M8.5 3.5v4.5M15.5 3.5v4.5"/><path d="M8.5 15.5l2 2 4-4"/>',
@@ -1722,7 +1745,186 @@ const has=(e,k,ts)=>e.rows.some(r=>r.k===k&&(!ts||ts.includes(r.t)));
 const tagged=(e,tag)=>e.rows.some(r=>{const it=rit(r);return it&&(it.tags||[]).includes(tag)});
 function uniq(E,k,f){const s=new Set();for(const e of E)for(const r of e.rows)if(r.k===k&&(!f||f(r)))s.add(r.t);return s.size}
 function bwSet(){return cat('brennweite').items.filter(x=>(x.mm||(x.tags||[]).includes('handy'))&&gearOkStored(x)).map(x=>x.t)}
+// ===== Lernpfad (Reiter „Lernen“): 6 Etappen à 3 Aufgaben, der Reihe nach freigeschaltet
+// h / k: Tipps fürs Handy bzw. die Kamera; als Funktion, wenn sie von der Ausrüstung abhängen (x = lctx())
+const LP_ETAPPEN=['Licht sehen','Bildaufbau','Perspektive','Brennweite','Schärfe & Bewegung','Kleine Bildgeschichte'];
+const LP=[
+ {id:'fenster',e:0,t:'Fensterlicht',n:3,
+  x:'Licht hat eine Richtung. Von der Seite zeigt es Form und Oberfläche, von vorn wirkt alles flach, von hinten leuchten die Ränder.',
+  a:'Stell einen Gegenstand ans Fenster und fotografiere ihn dreimal: mit Licht von der Seite, von vorn und von hinten. Nur du bewegst dich, das Licht bleibt, wo es ist.',
+  p:['Schalte alle Lampen aus, nur das Fenster leuchtet.','Geh um den Gegenstand herum, statt ihn umzustellen.','Vergleiche danach: Wo sieht man die Form am besten?'],
+  h:['Tippe aufs Motiv und zieh die Helligkeit daneben etwas nach unten, damit helle Stellen nicht ausbrennen.'],
+  k:['Nimm A oder Av und eine Blende um f/4.','Ist das Bild zu hell oder zu dunkel, korrigiere mit der Belichtungskorrektur (+/–).'],
+  q:'Aus welcher Richtung hat dir das Licht am besten gefallen, und warum?'},
+ {id:'schatten',e:0,t:'Schatten als Motiv',n:3,
+  x:'Wo starkes Licht ist, gibt es klare Schatten. Oft ist der Schatten spannender als das Ding, das ihn wirft.',
+  a:'Finde drei Schatten und mach sie zur Hauptsache im Bild: ein Geländer, eine Pflanze oder dich selbst.',
+  p:['Am besten bei Sonne am Vormittag oder Nachmittag, dann sind die Schatten lang.','Das Ding, das den Schatten wirft, darf angeschnitten sein oder ganz fehlen.','Belichte auf die hellen Flächen, dann werden die Schatten richtig dunkel.'],
+  h:['Tippe auf eine helle Fläche und zieh die Helligkeit nach unten, bis die Schatten satt sind.'],
+  k:['Stell die Belichtungskorrektur auf –0,7 bis –1. So bleiben die hellen Stellen erhalten und die Schatten werden tief.'],
+  q:'Welcher Schatten hat dich überrascht?'},
+ {id:'stimmung',e:0,t:'Drei Lichtstimmungen',n:3,
+  x:'Derselbe Ort sieht zu jeder Tageszeit anders aus. Morgens und abends ist das Licht weich, warm und kommt flach von der Seite, mittags ist es hart und kommt von oben.',
+  a:'Such dir einen Ort in deiner Nähe und fotografiere ihn zu drei verschiedenen Zeiten, gern verteilt über mehrere Tage. Immer vom selben Standpunkt aus.',
+  p:['Merk dir den Standpunkt, zum Beispiel an einer Laterne oder einem Pflasterstein.','Immer derselbe Ausschnitt, damit sich nur das Licht ändert.','Grauer Himmel zählt auch als Stimmung.'],
+  h:['Nimm immer dieselbe Zoomstufe, zum Beispiel 1×.','Bearbeite die Farben danach nicht, damit der Vergleich ehrlich bleibt.'],
+  k:['Stell den Weißabgleich fest auf Tageslicht (Sonne). Dann siehst du, wie warm oder kühl das Licht wirklich ist.','Immer dieselbe Brennweite.'],
+  q:'Zu welcher Tageszeit gefällt dir der Ort am besten?'},
+
+ {id:'drittel',e:1,t:'Drittelregel',n:5,
+  x:'Teilst du das Bild in drei mal drei Felder, wirkt ein Motiv auf einer der Linien oft lebendiger als genau in der Mitte. Gitterlinien auf dem Bildschirm helfen dabei.',
+  a:'Mach fünf Bilder, bei denen das Wichtigste auf einer Drittellinie oder einem Schnittpunkt liegt. Ein Horizont zählt auch: ins obere oder untere Drittel, nicht in die Mitte.',
+  p:['Lass in Blick- oder Laufrichtung mehr Platz.','Mach zum Vergleich ein Bild mit dem Motiv genau in der Mitte.'],
+  h:['Raster einschalten: beim iPhone unter Einstellungen → Kamera → Raster, bei Android in den Kamera-Einstellungen unter „Gitterlinien“.'],
+  k:['Schalte im Menü die Gitterlinien ein, meist unter Anzeige oder Sucher.'],
+  q:'War das Bild mit dem Motiv in der Mitte wirklich schwächer?'},
+ {id:'linien',e:1,t:'Linien, die führen',n:3,
+  x:'Wege, Zäune, Geländer oder Mauern ziehen den Blick ins Bild hinein. Je näher du ihnen kommst, desto stärker ziehen sie.',
+  a:'Fotografiere drei Bilder, in denen eine Linie vom Rand ins Bild führt, am besten zu etwas Interessantem hin.',
+  p:['Geh tief runter, dann wird die Linie vorn groß.','Lass die Linie in einer Bildecke beginnen.','Achte darauf, dass sie nicht wieder aus dem Bild hinausführt.'],
+  h:x=>[x.uw?'Probier das Ultraweitwinkel (0,5×) ganz nah an der Linie, dann zieht sie noch stärker.':'Geh mit 1× nah an die Linie heran.'],
+  k:x=>[(x.ends.length?'Nimm dein kürzestes Ende und geh nah ran: '+lpEnds(x,'lo')+'.':'Nimm eine kurze Brennweite und geh nah ran.'),'Blende f/8, damit vorn und hinten scharf ist.'],
+  q:'Wohin führt deine stärkste Linie?'},
+ {id:'rahmen',e:1,t:'Rahmen im Bild',n:3,
+  x:'Eine Tür, ein Fenster, ein Torbogen oder Äste rahmen dein Motiv ein. Das gibt Tiefe und lenkt den Blick genau dorthin, wo du ihn haben willst.',
+  a:'Finde drei natürliche Rahmen und setz jeweils ein Motiv hinein.',
+  p:['Der Rahmen darf dunkel und unscharf sein, das Motiv dahinter sollte hell und scharf sein.','Geh näher an den Rahmen heran, bis er den Bildrand füllt.'],
+  h:['Tippe aufs Motiv hinter dem Rahmen, damit das Handy darauf scharfstellt und belichtet.'],
+  k:['Leg den Fokuspunkt auf das Motiv, nicht auf den Rahmen.','Belichte auf das Motiv, der Rahmen darf dabei dunkel werden.'],
+  q:'Welcher Rahmen hat am meisten erzählt?'},
+
+ {id:'frosch',e:2,t:'Froschperspektive',n:3,
+  x:'Von ganz unten wirken Dinge groß und wichtig, und oft wird der Himmel zum Hintergrund. Die meisten fotografieren aus Augenhöhe, deshalb fällt ein tiefer Blick sofort auf.',
+  a:'Fotografiere drei Bilder mit der Kamera direkt auf Bodenhöhe.',
+  p:['Leg die Kamera wirklich auf den Boden oder knie dich hin.','Etwas im Vordergrund, zum Beispiel Gras oder Pflaster, gibt Tiefe.'],
+  h:['Dreh das Handy auf den Kopf, dann ist die Linse noch näher am Boden.','Auslösen geht auch mit der Lautstärketaste.'],
+  k:['Hat deine Kamera einen klappbaren Bildschirm, klapp ihn aus, dann musst du dich nicht hinlegen.','Blende f/8 hält Vorder- und Hintergrund scharf.'],
+  q:'Was sah von unten ganz anders aus als gedacht?'},
+ {id:'oben',e:2,t:'Senkrecht von oben',n:3,
+  x:'Von oben betrachtet wird die Welt zu einer Fläche aus Formen und Mustern. Das klappt auf dem Küchentisch genauso wie von einer Brücke oder Treppe.',
+  a:'Fotografiere drei Bilder genau senkrecht von oben, zum Beispiel einen gedeckten Tisch, deine Schuhe auf dem Pflaster oder Blätter auf dem Boden.',
+  p:['Halte die Kamera parallel zum Boden, sonst kippt das Bild.','Pass auf deinen eigenen Schatten auf.','Ordne die Dinge ruhig ein bisschen.'],
+  h:['Mit eingeschaltetem Raster zeigt das iPhone beim Blick nach unten zwei Kreuze. Decken sie sich, hältst du genau waagerecht.'],
+  k:['Schalte die elektronische Wasserwaage ein, falls deine Kamera eine hat.','Blende f/5,6 bis f/8, damit die ganze Fläche scharf ist.'],
+  q:'Welches Muster hast du erst von oben gesehen?'},
+ {id:'naeher',e:2,t:'Drei Schritte näher',n:6,
+  x:'Der häufigste Rat in der Fotografie: Geh näher ran. Wer näher rangeht, muss entscheiden, was wichtig ist, und alles andere fällt weg.',
+  a:'Fotografiere ein Motiv aus deiner gewohnten Entfernung. Dann geh drei Schritte näher und fotografiere noch einmal. Mach das mit drei Motiven.',
+  p:['Nicht zoomen, sondern gehen.','Beim zweiten Bild darf etwas angeschnitten sein.','Vergleiche danach die Paare.'],
+  h:['Bleib bei 1×. Manche Handys schalten ganz nah von selbst auf Makro um.'],
+  k:['Bleib bei einer Brennweite und lass den Zoomring in Ruhe.','Wird es nicht mehr scharf, bist du zu nah: einen halben Schritt zurück.'],
+  q:'Bei welchem Paar ist der Unterschied am größten?'},
+
+ {id:'weit',e:3,t:'Weitwinkel ganz nah',n:3,
+  x:'Ein Weitwinkel zeigt viel Umgebung. Seine Stärke zeigt es aber erst ganz nah: Was vorn ist, wird riesig, der Rest rückt weit weg.',
+  a:'Fotografiere drei Bilder mit der kürzesten Brennweite, die du hast, und geh dabei bis auf eine Armlänge an dein Motiv heran.',
+  p:['Etwas Spannendes ganz vorn, die Umgebung dahinter.','Halte die Kamera gerade, sonst kippen Wände und Häuser.','Gesichter am Bildrand werden verzerrt, besser in die Mitte.'],
+  h:x=>[x.uw?'Nimm das Ultraweitwinkel (0,5×).':'Nimm 1×, das ist deine weiteste Einstellung.'],
+  k:x=>[x.ends.length?'Nimm dein kürzestes Ende: '+lpEnds(x,'lo')+'.':'Nimm die kürzeste Brennweite, die dein Objektiv kann.'],
+  q:'Was ist durch die Nähe größer geworden, als es in Wirklichkeit ist?'},
+ {id:'tele',e:3,t:'Tele aus der Ferne',n:3,
+  x:'Ein Tele holt Dinge heran und schneidet alles Störende weg. Der Hintergrund rückt scheinbar dicht an das Motiv heran. Das nennt man Verdichtung.',
+  a:'Fotografiere drei Bilder mit deiner längsten Brennweite: ein Detail an einem Haus, eine Person aus der Entfernung und Dinge hintereinander, die plötzlich zusammenrücken.',
+  p:['Geh weiter weg statt näher ran.','Reihen von Laternen, Bäumen oder Häusern wirken mit Tele dicht gestapelt.','Halte ruhig: Mit langer Brennweite verwackelt es schneller.'],
+  h:x=>[x.tele?'Nimm das Tele (2× oder mehr).':'Ohne Tele-Linse: Bleib bei 1× und schneide das Bild später zu. Das Heranzoomen am Bildschirm macht nichts anderes.'],
+  k:x=>x.ends.length?['Nimm dein längstes Ende: '+lpEnds(x,'hi')+'.','Faustregel gegen Verwackeln: mindestens '+lpShake(x)+' s, mit Bildstabilisator geht auch etwas länger.']:['Nimm die längste Brennweite, die dein Objektiv kann.','Wähle eine kurze Belichtungszeit, damit nichts verwackelt.'],
+  q:'Was ist durch das Tele zusammengerückt?'},
+ {id:'zwei',e:3,t:'Zwei Brennweiten',n:2,
+  x:'Hier zeigt sich, was Brennweite wirklich macht: Nicht das Motiv ändert sich, sondern der Hintergrund. Ein Weitwinkel zeigt viel davon, ein Tele nur ein kleines Stück.',
+  a:'Stell eine Person oder einen Gegenstand vor einen Hintergrund. Mach ein Bild ganz nah mit kurzer Brennweite und eins aus der Ferne mit langer Brennweite. Das Motiv soll in beiden Bildern gleich groß sein.',
+  p:['Erst nah mit der kurzen Brennweite, dann zurückgehen, bis das Motiv mit der langen wieder gleich groß ist.','Schau beim Vergleich nur auf den Hintergrund.'],
+  h:x=>[x.uw&&x.tele?'0,5× ganz nah, dann Tele aus der Ferne.':x.uw?'0,5× ganz nah, dann 1× aus der Ferne.':x.tele?'1× nah, dann Tele aus der Ferne.':'Mit nur einer Linse: einmal nah, einmal aus der Ferne, und das zweite Bild später zuschneiden. Der Effekt ist derselbe.'],
+  k:x=>{const z=x.ends.filter(e=>e.hi>e.lo).sort((a,b)=>b.hi/b.lo-a.hi/a.lo)[0];return z?[(x.ends.length>1?z.n+': ':'')+'kurze Brennweite '+lpMm(z.lo,z.s)+' nah, lange Brennweite '+lpMm(z.hi,z.s)+' aus der Ferne.']:['Mit Festbrennweite: einmal nah, einmal aus der Ferne, und das zweite Bild später zuschneiden. Der Effekt ist derselbe.']},
+  q:'Welcher Hintergrund gefällt dir besser, und warum?'},
+
+ {id:'schaerfe',e:4,t:'Schärfe setzen',n:6,
+  x:'Wo die Schärfe liegt, schaut man zuerst hin. Lass nicht die Kamera entscheiden, sondern leg den Schärfepunkt selbst fest.',
+  a:'Stell zwei Dinge hintereinander, eins nah, eins weiter weg. Mach zwei Bilder: einmal scharf auf vorn, einmal scharf auf hinten. Dann noch zwei solche Paare draußen.',
+  p:['Je näher das vordere Ding, desto deutlicher der Unterschied.','Zwischen den beiden Bildern nicht bewegen.'],
+  h:['Tippe auf das, was scharf werden soll. Lange drücken hält die Schärfe fest, dann kannst du den Ausschnitt noch ändern.'],
+  k:['Stell das Fokusfeld auf einen einzelnen Punkt und schieb ihn aufs Motiv.','Blende so weit offen wie möglich, also die kleinste Blendenzahl, dann ist der Unterschied deutlich.'],
+  q:'Welches der beiden Bilder erzählt mehr?'},
+ {id:'weich',e:4,t:'Hintergrund weich',n:3,
+  x:'Ein weicher Hintergrund lässt dein Motiv herausstechen. Dafür gibt es drei Hebel: offene Blende, nah ans Motiv und viel Abstand zwischen Motiv und Hintergrund.',
+  a:'Fotografiere drei Motive so, dass sie scharf vor einem weichen Hintergrund stehen, zum Beispiel eine Blume, eine Tasse und ein Gesicht.',
+  p:['Such einen Hintergrund, der weit weg ist: lieber ein Park als eine Wand.','Lichter im Hintergrund werden zu weichen Kreisen.','Alle drei Hebel zusammen wirken am stärksten.'],
+  h:['Nimm den Porträtmodus oder geh einfach sehr nah ans Motiv.','Der Porträtmodus rechnet die Unschärfe nur nach. Schau dir Haare und Ränder genau an.'],
+  k:x=>['Stell A oder Av ein und dreh die Blende auf die kleinste Zahl, die dein Objektiv kann.'].concat(x.ends.some(e=>e.hi>=70)?['Ein längeres Ende verstärkt den Effekt zusätzlich.']:[]),
+  q:'Welcher der drei Hebel hat am meisten gebracht?'},
+ {id:'bewegung',e:4,t:'Einfrieren und verwischen',n:2,
+  x:'Die Belichtungszeit entscheidet, ob Bewegung scharf stehen bleibt oder zu einer Spur wird. Beides kann schön sein.',
+  a:'Such dir etwas, das sich bewegt: Wasser, Radfahrer, Blätter im Wind. Mach ein Bild, das die Bewegung einfriert, und eins, das sie verwischt.',
+  p:['Zum Verwischen die Kamera ruhig halten oder abstützen.','Wasser und Menschen in Bewegung eignen sich besonders gut.','Mach mehrere Versuche, die Spur sieht jedes Mal anders aus.'],
+  h:['Einfrieren: Serienbild, je nach Handy den Auslöser gedrückt halten oder zur Seite ziehen.','Verwischen: Auf dem iPhone ein Live Photo machen und danach in der Fotos-App über das Live-Menü „Langzeitbelichtung“ wählen. Andere Handys haben dafür einen Pro- oder Nachtmodus.'],
+  k:['Stell S oder Tv ein.','Einfrieren: 1/1000 s.','Verwischen: 1/15 s oder länger und die Kamera abstützen. Wird es zu hell, ISO so niedrig wie möglich und die Blende weiter schließen.'],
+  q:'Was gefällt dir besser: eingefroren oder verwischt?'},
+
+ {id:'drei',e:5,t:'Übersicht, Mitte, Detail',n:3,
+  x:'Eine Geschichte in Bildern braucht verschiedene Abstände. Die Übersicht zeigt, wo du bist, die Mitte zeigt, was passiert, und das Detail zeigt, wie es sich anfühlt.',
+  a:'Erzähl einen Ort oder eine Tätigkeit in drei Bildern: Übersicht, Mitte, Detail. Zum Beispiel Kochen, einen Markt oder einen Spaziergang.',
+  p:['Alle drei sollen zusammengehören: gleiches Licht, gleiche Stimmung.','Das Detail darf ganz nah sein: Hände, Material, ein Werkzeug.','Leg die drei danach nebeneinander.'],
+  h:x=>[(x.uw?'Übersicht mit 0,5× oder 1×':'Übersicht mit 1×')+', Detail ganz nah.'],
+  k:['Übersicht mit kurzer Brennweite, Detail mit langer Brennweite oder ganz nah.'],
+  q:'Was erzählt das Detail, was die Übersicht nicht kann?'},
+ {id:'farbe',e:5,t:'Eine Farbe',n:5,
+  x:'Eine wiederkehrende Farbe hält eine Serie zusammen, auch wenn die Motive ganz verschieden sind.',
+  a:'Such dir eine Farbe aus und fotografiere fünf Bilder, in denen genau diese Farbe die Hauptrolle spielt.',
+  p:['Die Farbe soll in jedem Bild auffallen, nicht nur irgendwo vorkommen.','Verschiedene Motive, aber eine ähnliche Helligkeit.','Leg die fünf danach als Reihe nebeneinander.'],
+  h:['Tippe auf die Farbe und zieh die Helligkeit etwas runter. Etwas dunkler wirken Farben satter.'],
+  k:['Etwa –0,3 belichten macht Farben satter.','Weißabgleich auf Tageslicht, damit die Farbe echt bleibt.'],
+  q:'Welche Farbe hast du gewählt, und wo hat sie dich überrascht?'},
+ {id:'moment',e:5,t:'Ein Moment in fünf Bildern',n:5,
+  x:'Zum Schluss kommt alles zusammen: Licht, Bildaufbau, Perspektive, Brennweite, Schärfe und Geschichte.',
+  a:'Erzähl einen kleinen Moment aus deinem Alltag in fünf Bildern. Nutze dabei mindestens drei Dinge, die du auf diesem Weg gelernt hast.',
+  p:['Ein Anfang, eine Mitte, ein Ende.','Mindestens eine Übersicht und ein Detail.','Nimm dir Zeit beim Auswählen: Fünf starke Bilder sind besser als zehn gute.'],
+  q:'Welche drei Dinge aus dem Lernpfad hast du genutzt?'}
+];
+const lpId=i=>'l:'+LP[i].id;
+const lpDone=i=>!!entryOf(lpId(i));
+const lpOpen=i=>i===0||lpDone(i)||lpDone(i-1);
+const lpCur=()=>{const i=LP.findIndex((x,j)=>!lpDone(j));return i<0?LP.length-1:i};
+function lpIdx(){const i=st.lesson;return Number.isInteger(i)&&i>=0&&i<LP.length&&lpOpen(i)?i:lpCur()}
+function lctx(){
+  const c=CAP,ends=c&&c.kamera?c.cams.map((x,i,a)=>({n:camName(x,i,a),s:x.s,lo:x.lenses.length?Math.min(...x.lenses.map(l=>l[0])):0,hi:x.lenses.length?Math.max(...x.lenses.map(l=>l[1])):0})).filter(e=>e.lo):[];
+  return{c,uw:c?c.uw:true,tele:c?c.tele:true,ends};
+}
+function lpMm(mm,s){const f=SENS[s]?SENS[s].c:0;return mm+' mm'+(f>1?' (wirkt wie etwa '+Math.round(mm*f)+' mm)':'')}
+function lpEnds(x,w){return x.ends.length===1?lpMm(x.ends[0][w],x.ends[0].s):x.ends.map(e=>e.n+' '+lpMm(e[w],e.s)).join(', ')}
+function lpShake(x){const v=Math.max(...x.ends.map(e=>e.hi*(SENS[e.s]&&SENS[e.s].c>1?SENS[e.s].c:1)));const t=[60,125,250,500,1000,2000].find(n=>n>=v)||2000;return '1/'+t}
+function renderLearn(Q,anim){
+  const i=Q.li,L=LP[i],x=lctx(),done=LP.map((_,j)=>lpDone(j)),n=done.filter(Boolean).length,cur=lpCur();
+  $('count').textContent='Lernpfad · Etappe '+(L.e+1)+' von '+LP_ETAPPEN.length+': '+LP_ETAPPEN[L.e];
+  $('theme').textContent=L.t;fitTheme();$('idea').textContent=L.x;
+  $('film').className='film month learn';
+  const fr=$('frames');fr.style.setProperty('--cols',6);
+  fr.innerHTML=LP.map((y,j)=>{const op=lpOpen(j),dn=done[j];
+    return '<button type="button" class="fr mfr lfr'+(dn?' done':'')+(op?'':' lock')+(j===i?' sel':'')+(j===cur&&!dn?' cur':'')+'" style="--i:'+(anim?j:0)+'" data-lp="'+j+'" aria-label="Aufgabe '+(j+1)+': '+esc(y.t)+(dn?', geschafft':op?', offen':', noch gesperrt')+'"'+(j===i?' aria-current="step"':'')+'>'+(dn?ICON.check:op?'':ICON.lock)+'<span>'+(j+1)+'</span></button>'}).join('');
+  $('edgeL').textContent=n===LP.length?'Gipfel erreicht: alle '+LP.length+' geschafft':n+' von '+LP.length+' geschafft';
+  const ul=a=>'<ul class="lpl">'+a.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>';
+  const tip=v=>typeof v==='function'?v(x):v;
+  let h='<li class="row lrow"><span class="k">Aufgabe</span><span class="v lv">'+esc(L.a)+'</span></li>';
+  h+='<li class="row lrow"><span class="k">Achte auf</span><span class="h">'+ul(L.p)+'</span></li>';
+  const hh=L.h&&(!x.c||x.c.handy)?tip(L.h):null,kk=L.k&&(!x.c||x.c.kamera)?tip(L.k):null;
+  if(hh&&hh.length)h+='<li class="row lrow"><span class="k">Mit dem Handy</span><span class="h">'+ul(hh)+'</span></li>';
+  if(kk&&kk.length)h+='<li class="row lrow"><span class="k">Mit der Kamera</span><span class="h">'+ul(kk)+'</span></li>';
+  $('rows').innerHTML=h;
+  const e=entryOf(Q.id);let d='';
+  if(e){
+    d+='<div class="isdone">'+stamp(e.lv)+'<div><b>Geschafft · Lern-Stempel</b><small>'+(e.d===TODAY?'heute':'am '+dlong(e.d))+(e.note?' · „'+esc(e.note.length>70?e.note.slice(0,68)+'…':e.note)+'“':'')+'</small></div></div>';
+    if(i<LP.length-1)d+='<button class="donebtn lnext" id="lpNext" type="button">Weiter: '+esc(LP[i+1].t)+' '+ICON.next+'</button>';
+    else if(n===LP.length)d+='<p class="tnext"><b>Gipfel erreicht.</b> Du hast den ganzen Lernpfad geschafft. Jetzt wartet das Würfeln auf dich.</p>';
+    if(i<LP.length-1||n<LP.length)d+='<p class="tnext">'+(n===LP.length?'Alle Aufgaben geschafft. Du kannst jede jederzeit wiederholen.':'Noch '+(LP.length-n)+(LP.length-n===1?' Aufgabe':' Aufgaben')+' bis zum Gipfel.')+'</p>';
+  }else{
+    d+='<button class="donebtn" id="doneBtn" type="button">'+ICON.check+' Geschafft</button>';
+    d+='<p class="tnext">'+(n===LP.length-1?'Die letzte Aufgabe vor dem Gipfel.':'Danach öffnet sich: <b>'+esc(LP[i+1].t)+'</b>')+'</p>';
+  }
+  $('donebar').innerHTML=d;
+  $('gearSum').textContent=gearText();
+}
+function lpGo(j){st.lesson=j;save();render(false);const c=document.querySelector('.card');if(c&&c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'})}
+
 const TROPHIES=[
+ {id:'grund',n:'Grundkurs',d:'Den ganzen Lernpfad geschafft: alle 18 Aufgaben.',need:18,have:E=>cnt(E,e=>e.m==='learn'),u:['Aufgabe','Aufgaben']},
  {id:'erste',n:'Erster Stempel',d:'Deine erste geschaffte Quest.',need:1,have:E=>E.length},
  {id:'heute',n:'Tagesaufgabe',d:'Eine Tagesaufgabe geschafft, am selben Tag wie alle anderen.',need:1,have:E=>cnt(E,e=>e.m==='day')},
  {id:'monat',n:'Monatsbuch',d:'Sechs Ideen aus einem Monatsthema. Ohne Eile, der Monat hat Zeit.',need:6,have:E=>{const w={};for(const e of E)if(e.m==='month'){const k=e.id.split(':')[1];w[k]=(w[k]||0)+1}return Math.max(0,...Object.values(w))},u:['Idee','Ideen']},
@@ -1789,18 +1991,22 @@ function renderBook(){
   $('tgrid').innerHTML=ts.map(({t,s})=>'<li class="'+(s.ok?'ok':'')+'">'+trophy(t,s.ok)+'<div><b>'+esc(t.n)+'</b><small>'+esc(s.ok||s.need===1?t.d:s.need===0?'Trag zuerst deine Objektive ein.':s.have+' von '+s.need+' · '+t.d)+'</small></div></li>').join('');
   const E=BOOK.slice().sort((a,b)=>b.d.localeCompare(a.d));
   $('entries').innerHTML=E.length?E.map(e=>{
-    const th=e.rows.find(x=>x.k==='thema'),an=e.rows.find(x=>x.k==='anzahl'),ex=e.rows.filter(x=>x.k!=='thema'&&x.k!=='anzahl');
-    return '<li class="en">'+stamp(e.lv)+'<div><small>'+dlong(e.d)+' · '+(MODEN[e.m]||'')+(e.m==='month'?'':' · '+MEDAL[e.lv].n)+'</small><b>'+esc(th?th.t:'')+'</b><span class="sm">'+esc([an?an.t:''].concat(ex.map(x=>x.t)).join(' · '))+'</span>'+(e.note?'<p class="nq">'+esc(e.q||'')+'</p><p class="nt">'+esc(e.note)+'</p>':'')+'</div><button class="del" type="button" data-delentry="'+esc(e.id)+'" aria-label="Eintrag löschen">×</button></li>';
+    const th=e.rows.find(x=>x.k==='thema'||x.k==='lern'),an=e.rows.find(x=>x.k==='anzahl'),ex=e.rows.filter(x=>x.k!=='thema'&&x.k!=='anzahl'&&x.k!=='lern');
+    return '<li class="en">'+stamp(e.lv)+'<div><small>'+dlong(e.d)+' · '+(MODEN[e.m]||'')+(e.m==='month'||e.m==='learn'?'':' · '+MEDAL[e.lv].n)+'</small><b>'+esc(th?th.t:'')+'</b><span class="sm">'+esc([an?an.t:''].concat(ex.map(x=>x.t)).filter(Boolean).join(' · '))+'</span>'+(e.note?'<p class="nq">'+esc(e.q||'')+'</p><p class="nt">'+esc(e.note)+'</p>':'')+'</div><button class="del" type="button" data-delentry="'+esc(e.id)+'" aria-label="Eintrag löschen">×</button></li>';
   }).join(''):'<li class="about">Noch keine Einträge. Schaff deine erste Quest und tipp auf „Geschafft“.</li>';
 }
 function showDlg(d){if(d.showModal)d.showModal();else d.setAttribute('open','')}
 function openBook(){renderBook();showDlg($('book'));$('book').scrollTop=0}
 // --- Geschafft
 const QS=['Welches Bild ist dein liebstes, und warum?','Was hast du gesehen, das dir sonst entgangen wäre?','Was war schwerer als gedacht?','Welches Bild hättest du fast nicht gemacht?','Was würdest du beim nächsten Mal anders machen?','Welcher Moment ist dir geblieben, mit oder ohne Bild?','Was hat die Einschränkung mit dir gemacht?','Wo hast du am längsten gestanden, und warum?','Welches Bild überrascht dich selbst?','Was hast du über Licht gelernt?','Welches Detail ist dir erst später aufgefallen?','Mit welchem Wort würdest du die Bilder beschreiben?'];
-let pend=null,qi=0;
+let pend=null,qi=0,QL=QS;
 function openDone(si){
-  const Q=curQ();qi=BOOK.length%QS.length;
-  if(Q.m==='month'){
+  const Q=curQ();QL=QS;qi=BOOK.length%QS.length;
+  if(Q.m==='learn'){
+    const L=LP[Q.li];QL=[L.q].concat(QS);qi=0;
+    pend={id:Q.id,d:TODAY,m:'learn',lv:4,rows:[{k:'lern',i:Q.li,t:L.t},{k:'etappe',i:L.e,t:'Etappe '+(L.e+1)+' · '+LP_ETAPPEN[L.e]}],q:'',note:''};
+    $('doneSub').textContent='Lern-Stempel für „'+L.t+'“. Beantworte dafür kurz eine Frage.';
+  }else if(Q.m==='month'){
     const x=MON.s[si];
     pend={id:mid(si),d:TODAY,m:'month',lv:0,rows:[{k:'thema',i:-1,t:MON.t},{k:'idee',i:si,t:x[0]}],q:'',note:''};
     $('doneSub').textContent='Monats-Stempel für „'+x[0]+'“. Beantworte dafür kurz eine Frage.';
@@ -1810,11 +2016,11 @@ function openDone(si){
   }
   $('doneAsk').hidden=false;$('doneYay').hidden=true;
   $('doneStamp').innerHTML=stamp(pend.lv);
-  $('doneQ').textContent=QS[qi];$('doneNote').value='';$('doneGo').disabled=true;
+  $('doneQ').textContent=QL[qi];$('doneNote').value='';$('doneGo').disabled=true;
   showDlg($('doneDlg'));setTimeout(()=>$('doneNote').focus(),60);
 }
-$('donebar').addEventListener('click',e=>{if(e.target.closest('#doneBtn'))openDone()});
-$('doneOther').addEventListener('click',()=>{qi=(qi+1)%QS.length;$('doneQ').textContent=QS[qi];$('doneNote').focus()});
+$('donebar').addEventListener('click',e=>{if(e.target.closest('#doneBtn'))openDone();else if(e.target.closest('#lpNext')){const Q=curQ();if(Q.m==='learn'&&Q.li<LP.length-1)lpGo(Q.li+1)}});
+$('doneOther').addEventListener('click',()=>{qi=(qi+1)%QL.length;$('doneQ').textContent=QL[qi];$('doneNote').focus()});
 $('doneNote').addEventListener('input',()=>{$('doneGo').disabled=$('doneNote').value.trim().length<3});
 $('doneCancel').addEventListener('click',()=>$('doneDlg').close());
 $('yayOk').addEventListener('click',()=>$('doneDlg').close());
@@ -1823,11 +2029,12 @@ $('doneForm').addEventListener('submit',e=>{
   e.preventDefault();
   if(!$('doneYay').hidden){$('doneDlg').close();return}
   const note=$('doneNote').value.trim();if(note.length<3||!pend)return;
-  pend.q=QS[qi];pend.note=note.slice(0,500);
+  pend.q=QL[qi];pend.note=note.slice(0,500);
   const before=tStat(BOOK);BOOK=withEntry(BOOK,pend);saveBook();const after=tStat(BOOK);
   const neu=TROPHIES.filter(t=>after[t.id].ok&&!before[t.id].ok);
   $('yayStamp').innerHTML=stamp(pend.lv);$('yayT').textContent=MEDAL[pend.lv].n+'-Stempel';
   $('yayNew').innerHTML=neu.map(t=>'<li>'+trophy(t,true)+'<div><b>Neue Trophäe: '+esc(t.n)+'</b><small>'+esc(t.d)+'</small></div></li>').join('');
+  if(pend.m==='learn'){st.lesson=pend.rows[0].i;save()}
   $('doneAsk').hidden=true;$('doneYay').hidden=false;pend=null;
   render(false);
 });
@@ -1864,14 +2071,14 @@ $('bkLoad').addEventListener('change',async e=>{
   const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
   try{
     const o=JSON.parse(await f.text());if(!o||!Array.isArray(o.book))throw 0;
-    let n=0;for(const x of o.book){if(!x||!x.id||!x.d||!Array.isArray(x.rows)||![1,2,3].includes(x.lv))continue;const old=entryOf(x.id);if(!old||x.lv>old.lv){BOOK=withEntry(BOOK,x);n++}}
+    let n=0;for(const x of o.book){if(!x||!x.id||!x.d||!Array.isArray(x.rows)||![0,1,2,3,4].includes(x.lv))continue;const old=entryOf(x.id);if(!old||x.lv>old.lv){BOOK=withEntry(BOOK,x);n++}}
     saveBook();
     if(!gear&&o.gear){applyGear(normGear(o.gear))}
     renderBook();render(false);toast(n?n+(n===1?' Eintrag übernommen':' Einträge übernommen'):'Nichts Neues in der Sicherung');
   }catch(err){toast('Diese Datei ist keine Gipfelbuch-Sicherung')}
 });
 // --- Modi
-$('modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;st.mode=b.dataset.m;save();render(true);window.scrollTo({top:0})});
+$('modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;st.mode=b.dataset.m;if(st.mode==='learn')delete st.lesson;save();render(true);window.scrollTo({top:0})});
 $('days').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b||b.disabled)return;wday=+b.dataset.day;render(true)});
 // --- Heute dabei
 function tools(){const g=gear;if(!g)return[];const t=[];if(g.handy)t.push({id:'h',n:'Handy'});if(g.kamera)g.cams.forEach((c,i,a)=>t.push({id:'c'+i,n:camName(c,i,a)}));return t}
@@ -1905,6 +2112,8 @@ document.getElementById('back').addEventListener('click',back);
 document.getElementById('back2').addEventListener('click',back);
 document.getElementById('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.level=+b.dataset.l;save();if((st.mode||'free')==='free')newQuest();else render(true)});
 document.getElementById('frames').addEventListener('click',e=>{
+  const lb=e.target.closest('[data-lp]');
+  if(lb){const j=+lb.dataset.lp;if(lpOpen(j))lpGo(j);else{const k=LP.findIndex((x,i)=>!lpDone(i));toast('Erst „'+LP[k].t+'“ schaffen, dann geht es weiter')}return}
   const b=e.target.closest('[data-st]');if(!b)return;
   const row=$('mrow'+b.dataset.st);if(!row)return;
   row.scrollIntoView({behavior:'smooth',block:'center'});row.classList.add('flash');setTimeout(()=>row.classList.remove('flash'),1200);
@@ -1923,7 +2132,7 @@ document.getElementById('hist').addEventListener('click',e=>{
   st.rows=order(p.map(r=>({k:r.k,i:r.i,lock:false})));save();render(true);
 });
 document.getElementById('copy').addEventListener('click',async()=>{
-  const Q=curQ(),t=Q.m==='month'?'ArtDeRocks Photo Quest · Monatsthema '+MONL[today.getMonth()]+': „'+MON.t+'“. '+MON.h+' Ideen: '+MON.s.map((x,i)=>(i+1)+'. '+x[0]).join(' · '):'ArtDeRocks Photo Quest'+(Q.m==='day'?' · Tagesaufgabe '+dlong(TODAY):'')+': '+text(Q.rows);
+  const Q=curQ(),t=Q.m==='learn'?'ArtDeRocks Photo Quest · Lernpfad, Etappe '+(LP[Q.li].e+1)+' · '+LP_ETAPPEN[LP[Q.li].e]+': „'+LP[Q.li].t+'“. '+LP[Q.li].a:Q.m==='month'?'ArtDeRocks Photo Quest · Monatsthema '+MONL[today.getMonth()]+': „'+MON.t+'“. '+MON.h+' Ideen: '+MON.s.map((x,i)=>(i+1)+'. '+x[0]).join(' · '):'ArtDeRocks Photo Quest'+(Q.m==='day'?' · Tagesaufgabe '+dlong(TODAY):'')+': '+text(Q.rows);
   try{await navigator.clipboard.writeText(t);toast('Aufgabe kopiert')}catch(e){toast('Kopieren hat nicht geklappt')}
 });
 document.addEventListener('keydown',e=>{if(e.key===' '&&e.target===document.body&&(st.mode||'free')==='free'){e.preventDefault();newQuest()}});
