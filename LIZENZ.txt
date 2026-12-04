@@ -1,0 +1,10 @@
+Schriften in diesem Ordner
+==========================
+
+cinzel.woff2  – Cinzel, Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel)
+inter.woff2   – Inter, Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+
+Beide Schriften stehen unter der SIL Open Font License, Version 1.1:
+https://openfontlicense.org/open-font-license-official-text/
+
+Bezogen über Google Fonts (Teilmenge „latin“), unverändert.
