@@ -445,7 +445,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--s
     </details>
   </aside>
 </main>
-<footer>ArtDeRocks Photo Quest · Origins · <span class="ver" title="Version 15 · Stand 4. Dezember 2026" aria-label="Version 15">v15</span> · <button type="button" class="flink" id="privOpen">Datenschutz</button></footer>
+<footer>ArtDeRocks Photo Quest · Origins · <span class="ver" title="Version 16 · Stand 5. Dezember 2026" aria-label="Version 16">v16</span> · <button type="button" class="flink" id="privOpen">Datenschutz</button></footer>
 <dialog id="priv" aria-labelledby="privT">
   <form method="dialog" class="priv">
     <h2 id="privT">Datenschutz</h2>
@@ -597,8 +597,8 @@ const CATS=[
  {k:'anzahl',n:'Anzahl',items:[
   {t:'1 Bild',c:1,h:'Ein einziges Bild. Nimm dir Zeit, bis es sitzt.'},
   {t:'2 Bilder',c:2,h:'Ein Paar. Die beiden sollen nebeneinander mehr sagen als allein.'},
-  {t:'3 Bilder',c:3,h:'Anfang, Mitte, Ende. Die drei sollen zusammen erzählen.'},
-  {t:'4 Bilder',c:4,h:'Vier Seiten einer Sache. Gleichwertig, keins ist nur Füllbild.'},
+  {t:'3 Bilder',c:3,h:'Drei Bilder, die zusammen mehr erzählen als jedes allein.'},
+  {t:'4 Bilder',c:4,h:'Vier gleichwertige Bilder. Keins ist nur Füllbild.'},
   {t:'5 Bilder',c:5,h:'Eine kleine Serie. Achte darauf, dass sie wie aus einem Guss wirkt.'},
   {t:'6 Bilder',c:6,h:'Zwei Reihen zu drei. Denk an Abfolge und Rhythmus.'},
   {t:'9 Bilder',c:9,h:'Ein Raster aus 3 × 3. Denk an das Gesamtbild, nicht nur an jedes einzelne.'},
@@ -641,7 +641,7 @@ const CATS=[
   {t:'Schlüssel und Schlösser',h:'Was verschlossen ist und was öffnet.'},
   {t:'Kabel und Leitungen',h:'Über der Straße, an der Wand, im Knäuel. Verbindungen sichtbar machen.'},
   {t:'Zäune',h:'Was trennt, was schützt, was durchlässt.'},
-  {t:'Dächer',h:'Ziegel, Antennen, Schornsteine. Die Stadt von ihrer Oberseite.',tags:['ort']},
+  {t:'Dächer',h:'Ziegel, Antennen, Schornsteine. Von der Straße, von gegenüber oder von oben.',tags:['ort']},
   {t:'Laternen',h:'Tags wie Skulpturen, nachts wie Bühnenlicht.'},
   {t:'Bänke',h:'Wer sitzt hier sonst? Fotografiere den Ort des Wartens.'},
   {t:'Uhren',h:'Kirchturm, Bahnhof, Küche. Zeit, die man sehen kann.'},
@@ -704,7 +704,7 @@ const CATS=[
   {t:'Freude',h:'Etwas, das dich lächeln lässt. Ohne Kitsch.'},
   {t:'Einsamkeit',h:'Ein einzelnes Ding, ein einzelner Mensch, ein Ort ohne Gegenüber.'},
   {t:'Vergänglichkeit',h:'Welkes, Zerfallendes, Schmelzendes. Was gerade verschwindet.'},
-  {t:'Wachstum',h:'Was wächst, sprießt, sich ausbreitet. Auch gegen Widerstand.'},
+  {t:'Wachstum',h:'Was wächst oder mehr wird: Pflanzen, Moos, Eiszapfen, Stapel, Baustellen. Auch gegen Widerstand.'},
   {t:'Gleichgewicht',h:'Etwas, das gerade so hält. Balance im Bild oder im Motiv.'},
   {t:'Schwer und leicht',h:'Gewicht, das man sieht. Stein neben Feder, Last neben Luft.'},
   {t:'Schutz',h:'Dächer, Schirme, Hüllen, Hände. Was bewahrt etwas vor etwas?'},
@@ -725,7 +725,7 @@ const CATS=[
   {t:'Geheimnis',h:'Ein Bild, das eine Frage stellt und sie nicht beantwortet.'},
   {t:'Jemand war hier',h:'Kein Mensch im Bild, aber man spürt, dass gerade jemand da war.',not:['menschen']},
   {t:'Das Ende von etwas',h:'Letzte Seite, Sackgasse, Endstation, leeres Glas.'},
-  {t:'Neuanfang',h:'Frisch gestrichen, neu gepflanzt, gerade eröffnet.'},
+  {t:'Neuanfang',h:'Was gerade beginnt: ein frischer Kalender, ein leeres Heft, erste Spuren im Schnee, ein Keimling, ein neues Schild.'},
   // Erzählungen
   {t:'Ein Ding, viele Blicke',h:'Ein einziger Gegenstand, jedes Bild aus einem anderen Blickwinkel.',min:3},
   {t:'Ein Tag im Viertel',h:'Deine Straße vom Morgen bis zum Abend. Eine kleine Reportage.',min:5,tags:['ort']},
@@ -839,7 +839,7 @@ const CATS=[
   {t:'Nur Quadrat',h:'Denk quadratisch, schon beim Fotografieren.',fmt:'quad'},
   {t:'Nur Querformat',h:'Jedes Bild im Querformat. Auch wenn das Motiv hoch ist.',fmt:'quer'},
   {t:'Jedes Motiv nur einmal',h:'Ein Auslösen pro Motiv. Keine Serie, kein „noch eins zur Sicherheit“.'},
-  {t:'Höchstens doppelt so viele Auslösungen',h:'Für 5 Bilder hast du 10 Versuche. Nicht mehr.'},
+  {t:'Höchstens doppelt so viele Auslösungen',h:'Doppelt so viele Versuche wie Bilder. Für 5 Bilder also 10, nicht mehr.'},
   {t:'Kein Blick aufs Display',h:'Erst ganz am Ende anschauen.'},
   {t:'Nichts zuschneiden',h:'Das Bild bleibt, wie es aufgenommen ist. Der Ausschnitt entsteht vor Ort.'},
   {t:'Keine Nachbearbeitung',h:'Kein Filter, kein Regler. Was aus der Kamera kommt, zählt.'},
@@ -946,7 +946,7 @@ const CATS=[
   {t:'Zweimal hinschauen',h:'Das Thema ist versteckt. Man soll es erst beim zweiten Blick finden.'},
   {t:'Ein Gegenstand reist mit',h:'Nimm einen kleinen Gegenstand mit. Er ist in jedem Bild.',min:2},
   {t:'Immer links abbiegen',h:'An jeder Ecke links. Fotografiere, wo du landest.',tags:['draussen','unterwegs','ort']},
-  {t:'Folge der Farbe',h:'Wo du die Farbe siehst, gehst du hin.',not:['sw']},
+  {t:'Folge der Farbe',h:'Such dir eine Farbe aus. Wo du sie siehst, gehst du hin.',not:['sw']},
   {t:'Hundert Schritte',h:'Geh hundert Schritte in eine Richtung. Erst dann fängst du an.',tags:['draussen','unterwegs']},
   {t:'Erst zeichnen',h:'Skizziere das Bild auf Papier, bevor du es suchst.'},
   {t:'Wie ein Kind',h:'Was würde ein Kind hier spannend finden?'},
@@ -1019,12 +1019,94 @@ const LOGIK={
  'zeit/Ein Bild pro Tag':{not:['wtag']},'zeit/Nach Einbruch der Dunkelheit':{not:['morgen']},'zeit/Auf dem Heimweg':{not:['morgen']},
  'zeit/Bevor du das Haus verlässt':{not:['abend','unterwegs']}
 };
+// ===== Logik, zweite Runde (Dezember 2026): Gegensätze, die die erste Runde nicht kannte
+const ABSTRAKT=['Kurven','Leere','Symmetrie','Flach','Minimalismus','Transparenz','Muster','Wiederholung','Texturen','Patina','Stille','Ruhe','Sehnsucht','Neugier','Erwartung','Geborgenheit','Ungeduld','Müdigkeit','Freude','Einsamkeit','Vergänglichkeit','Wachstum','Gleichgewicht','Schutz','Verbindungen','Bewegung','Versteckt','Unvollständig','Das Ende von etwas','Neuanfang','Das Unscheinbare','Zuhause','Feierabend','Hitze','Wärme im Winter','Aufbruch'];
+const GROSS=['Türen','Treppen','Fenster','Stühle','Dächer','Laternen','Bänke','Fassaden','Hinterhöfe','Parkplätze','Baustellen','Straßenmöbel','Horizont','Wolken','Wege','Leere','Allein','Ein Tag im Viertel','Von A nach B','Heimweg','Draußen leben','Adventsfenster','Erste Lichter','Ecken'];
+const STILL=['Straßenmöbel','Fassaden','Dächer','Hinterhöfe','Kabel und Leitungen','Quadrate und Rechtecke','Muster','Symmetrie','Rahmen im Rahmen','Leere','Flach','Minimalismus','Spiegelbild','Transparenz','Gesichter in Dingen','Schuhe','Wäsche','Mein Tisch','Adventsfenster'];
+const LEUTE=['Wartende','Bei der Arbeit','Begegnungen','Allein','Rücken','Gesten'];
+const WINKEL=['Froschperspektive','Von oben','Vom höchsten Punkt','Kinderhöhe','Hundehöhe','Liegend','Genau frontal','Augenhöhe mit dem Motiv'];
+const FIX_MM=['Nur 18 mm','Nur 24 mm','Nur 28 mm','Nur 35 mm','Nur 50 mm','Nur 70 mm','Nur 85 mm','Nur 135 mm','Nur 200 mm','Nur das kurze Ende','Nur das lange Ende','Eine Brennweite, frei gewählt'];
+const LOGIK2={
+ // Zuhause, auswärts, Arbeit
+ 'zeit/Bevor du das Haus verlässt':{wo:'IHKF',tags:['eng']},'thema/Zuhause':{tags:['eng']},
+ 'ort/Wo du noch nie warst':{tags:['auswaerts','neu']},'zeit/Auf einem Alltagsweg':{not:['neu'],noK:['ort']},'zeit/Auf dem Heimweg':{not:['neu'],noK:['ort']},
+ 'ort/Badezimmer':{tags:['bad']},'thema/Brot und Obst':{not:['bad']},'thema/Mein Tisch':{not:['bad'],tags:['innen']},'thema/Gesten':{not:['bad'],tags:['nahmensch']},
+ 'thema/Bei der Arbeit':{not:['bad']},'thema/Stühle':{not:['bad']},'thema/Kabel und Leitungen':{wo:'IHKOSAPG'},
+ 'ort/Arbeitsplatz':{tags:['arbeit']},'zeit/In der Mittagspause':{tags:['arbeit']},'thema/Sonntag':{not:['arbeit']},'zeit/Ein Wochenende':{not:['arbeit']},
+ 'ort/Alter Friedhof':{not:['nacht']},'technik/Lichtmalen':{nwo:'OC'},'thema/Heimweg':{not:['morgen']},
+ // Tageszeit, Sonne, Regen
+ 'licht/Blaue Stunde':{tags:['kalt','tageszeit'],not:['tag']},'licht/Goldene Stunde':{tags:['warm','sonnig','tageszeit']},
+ 'licht/Hartes Mittagslicht':{tags:['schatten','sonnig','grell','tageszeit']},'licht/Licht durch Blätter':{tags:['sonnig'],s:[4,5,6,7,8,9,10]},
+ 'licht/Nachts':{tags:['tageszeit']},'licht/Kerzenlicht':{tags:['warm','dunkel','tageszeit','innen']},'licht/Nur Kunstlicht':{tags:['tageszeit'],not:['himmel']},
+ 'licht/Nur Fensterlicht':{tags:['innen'],not:['lampen']},'thema/Erste Lichter':{tags:['lampen'],wo:'SFGPWM'},
+ 'licht/Bei Regen':{tags:['regen'],not:['schatten','sonnig']},'licht/Graues Wetter':{not:['sonnig']},
+ 'thema/Hitze':{tags:['sonnig','tag','schatten','grell']},'thema/Sommerabend':{tags:['sonnig','tag']},'thema/Aprilwetter':{tags:['tag']},
+ 'thema/Nebel':{tags:['diffus'],not:['sonnig']},
+ 'thema/Ein Tag im Viertel':{not:['tageszeit','nacht','mittag'],noK:['zeit']},'zeit/Ein Bild pro Woche':{not:['saison']},
+ // Technik
+ 'technik/Zoomen beim Auslösen':{tags:['zoomen']},'technik/Langzeitbelichtung':{not:['grell']},'technik/Genau 1/10 Sekunde':{not:['grell']},
+ 'technik/Mitzieher':{tags:['weit'],not:['nah']},'technik/Lichtspuren':{tags:['weit']},
+ 'technik/Doppelbelichtung':{tags:['nachher']},'regel/Keine Nachbearbeitung':{not:['nachher']},
+ 'technik/Silhouette':{not:['textur']},'thema/Texturen':{tags:['textur','voll']},
+ 'technik/High-Key':{not:['schatten','nacht','dunkel']},'technik/Low-Key':{not:['hell']},'farbe/Pastell':{tags:['hell'],not:['dunkel','nacht']},
+ 'technik/Bewusst überbelichten':{not:['schwarz']},'technik/Bewusst unterbelichten':{not:['weiss','hell']},
+ 'technik/Bokeh':{not:['weit','uw']},'technik/Selektive Schärfe':{not:['weit','uw']},'brennweite/Handy: nur 0,5×':{tags:['uw']},
+ 'technik/Naheinstellgrenze':{not:['gross','leute']},'technik/Spiegelung in Pfützen':{tags:['boden']},
+ // Perspektive
+ 'blick/Ganz nah':{not:['gross','leute']},'blick/Mit Abstand':{tags:['weit'],not:['klein','textur','boden']},
+ 'blick/Vom höchsten Punkt':{not:['boden','textur']},'blick/Liegend':{not:['boden','horizont','leute','regen','spiegelnur']},
+ 'blick/Aus einem Fenster':{tags:['fenster'],not:['nah','innen']},'ort/Am Fenster':{tags:['fenster']},
+ 'thema/Tassen und Gläser':{tags:['innen']},'thema/Bücher und Papier':{tags:['innen','klein']},'thema/Ein Meter um mich':{tags:['innen'],not:['weit','unterwegs','gehen','leute']},
+ 'thema/Schuhe':{tags:['klein','boden']},'thema/Werkzeug':{tags:['klein']},'thema/Verpackungen':{tags:['klein']},'thema/Briefkästen und Klingeln':{tags:['klein']},
+ 'blick/Schräg':{not:['mitte']},'blick/Augenhöhe mit dem Motiv':{not:['wolken']},'thema/Wolken':{tags:['wolken']},
+ 'blick/Über die Schulter':{not:['flach']},'blick/Durch etwas hindurch':{not:['flach']},'regel/Immer ein Vordergrund':{not:['flach']},'thema/Flach':{tags:['flach']},
+ // Regeln
+ 'regel/Halb leer':{not:['voll']},'thema/Muster':{tags:['voll']},'regel/Bildfüllend':{not:['leer']},'thema/Leere':{tags:['leer']},'thema/Allein':{tags:['leer']},
+ 'regel/Horizont genau in der Mitte':{tags:['horizont'],not:['nah']},'regel/Genau ein Mensch, ganz klein':{not:['paar','nahmensch']},'thema/Begegnungen':{tags:['paar']},
+ 'regel/Ein Standort':{not:['gehen']},'regel/Ein Fleck, alle Richtungen':{not:['fenster','gehen','mehrseitig']},
+ 'kniff/Hör hin':{tags:['gehen']},'kniff/Folge der Farbe':{tags:['gehen']},'kniff/Langsamer':{tags:['gehen']},
+ 'ort/Im Auto':{not:['gehen','unterwegs']},'kniff/Dreh dich um':{not:['fenster']},
+ 'thema/Ein Ding, viele Blicke':{tags:['mehrfach','mehrseitig'],not:['winkel','unterwegs']},'thema/Vorher und nachher':{tags:['mehrfach']},
+ 'kniff/Nah, mittel, weit':{tags:['mehrfach','dreifach']},'kniff/Das erste Bild zählt nicht':{tags:['mehrfach']},
+ 'regel/Jedes Motiv nur einmal':{not:['mehrfach']},'regel/Höchstens doppelt so viele Auslösungen':{not:['dreifach']},
+ // Farbe
+ 'farbe/Nur warme Töne':{not:['kalt','misch']},'farbe/Nur kalte Töne':{not:['warm','misch']},'licht/Mischlicht':{tags:['misch'],wo:'IHKOCAPSMGF'},
+ 'thema/Frost':{tags:['kalt']},'thema/Schnee':{tags:['kalt']},'thema/Laub':{tags:['warm']},'thema/Ernte':{tags:['warm']},'thema/Wärme im Winter':{tags:['warm']},
+ // Brennweite
+ 'brennweite/Handy: nur Tele':{not:['eng'],tags:['tele']},'brennweite/Nur 135 mm':{tags:['tele']},'brennweite/Nur 200 mm':{tags:['tele']},
+ 'technik/Blitz bei Tag':{not:['weit','tele']},'technik/Blendenstern':{not:['regen']},'thema/Wartende':{tags:['still']},'regel/Nur Spiegelungen':{tags:['spiegelnur']},'brennweite/Jedes Bild eine andere':{vielN:true},
+ 'kniff/Das Gegenteil':{reqThema:['abstrakt']},
+ // Jahreszeit auf den Tag genau
+ 'thema/Nach dem Fest':{von:'12-25',bis:'01-31'},'thema/Adventsfenster':{s:[11,12,1],von:'11-25',bis:'01-06'}
+};
+for(const t of ABSTRAKT)LOGIK2['thema/'+t]=Object.assign(LOGIK2['thema/'+t]||{},{tags:((LOGIK2['thema/'+t]||{}).tags||[]).concat('abstrakt')});
+for(const t of GROSS)LOGIK2['thema/'+t]=Object.assign(LOGIK2['thema/'+t]||{},{tags:((LOGIK2['thema/'+t]||{}).tags||[]).concat('gross')});
+for(const t of STILL)LOGIK2['thema/'+t]=Object.assign(LOGIK2['thema/'+t]||{},{tags:((LOGIK2['thema/'+t]||{}).tags||[]).concat('still')});
+for(const t of LEUTE)LOGIK2['thema/'+t]=Object.assign(LOGIK2['thema/'+t]||{},{tags:((LOGIK2['thema/'+t]||{}).tags||[]).concat('leute')});
+for(const t of WINKEL)LOGIK2['blick/'+t]=Object.assign(LOGIK2['blick/'+t]||{},{tags:((LOGIK2['blick/'+t]||{}).tags||[]).concat('winkel')});
+for(const t of FIX_MM)LOGIK2['brennweite/'+t]=Object.assign(LOGIK2['brennweite/'+t]||{},{not:((LOGIK2['brennweite/'+t]||{}).not||[]).concat('zoomen')});
 const LOGIK_MISS=[];
-for(const [key,v] of Object.entries(LOGIK)){
-  const [k,t]=key.split('/'),it=cat(k)&&cat(k).items.find(x=>x.t===t);
+for(const [key,v] of [...Object.entries(LOGIK),...Object.entries(LOGIK2)]){
+  const sl=key.indexOf('/'),k=key.slice(0,sl),t=key.slice(sl+1),it=cat(k)&&cat(k).items.find(x=>x.t===t);
   if(!it){LOGIK_MISS.push(key);continue}
   for(const p in v)it[p]=(p==='tags'||p==='not')?(it[p]||[]).concat(v[p]):v[p];
 }
+for(const it of cat('thema').items)if(it.s)it.tags=(it.tags||[]).concat('saison');
+// Echte Ortstypen. Ein Ort hat alle seine Buchstaben gleichzeitig (Park = Natur und Bäume).
+// Ohne festen Ort muss es mindestens einen dieser Ortstypen geben, an dem alle Bausteine gehen.
+const PLACES=['I','IF','H','K','O','OC','A','P','OS','S','SM','SW','SP','SNB','NB','NW','N','W','GB','G'];
+const IN_L='IHKOCAF',OUT_L='SGNBWM';
+function ioOf(o){if(o.includes('P'))return 'beides';const i=[...o].some(c=>IN_L.includes(c)),a=[...o].some(c=>OUT_L.includes(c));return i&&!a?'drinnen':a&&!i?'draussen':'beides'}
+function placeOk(items){
+  const fix=items.find(x=>x.o&&x.o!=='*');
+  const cand=fix?[fix.o]:PLACES;
+  return cand.some(o=>{const io=ioOf(o);return items.every(x=>{
+    if(!fix||x!==fix){const t=x.tags||[];if(io==='drinnen'&&t.includes('draussen'))return false;if(io==='draussen'&&t.includes('drinnen'))return false}
+    return woOk(x,o)})});
+}
+const MD=d=>pad(d.getMonth()+1)+'-'+pad(d.getDate());
+function inWin(it){if(!it.von)return true;const t=MD(new Date());return it.von<=it.bis?(t>=it.von&&t<=it.bis):(t>=it.von||t<=it.bis)}
+function focN(){const c=CAP;if(!c||c.zoom)return 99;const p=new Set(c.L.filter(l=>l[0]===l[1]).map(l=>l[0])).size;return p+(c.handy?1+(c.uw?1:0)+(c.tele?1:0):0)}
 function woOk(it,o){
   if(!o||o==='*')return true;
   if(it.wo&&![...it.wo].some(c=>o.includes(c)))return false;
@@ -1230,10 +1312,16 @@ function fits(it,rows,k){
   if(k==='ort'&&tags.includes('ort'))return false;
   if(mine.includes('ort')&&oth.some(r=>r.k==='ort'))return false;
   if(mine.includes('ort')&&tags.includes('ort'))return false;
-  if(it.o){if(others.some(o=>!woOk(o,it.o)))return false}
-  else{const pl=others.find(o=>o.o);if(pl&&!woOk(it,pl.o))return false}
+  if(!placeOk(others.concat(it)))return false;
+  if(!inWin(it))return false;
+  if(it.noK&&oth.some(r=>it.noK.includes(r.k)))return false;
+  if(others.some(o=>o.noK&&o.noK.includes(k)))return false;
+  if(it.reqThema){const th=oth.find(r=>r.k==='thema');if(th&&!(item(th).tags||[]).some(t=>it.reqThema.includes(t)))return false}
+  if(k==='thema'&&others.some(o=>o.reqThema&&!o.reqThema.some(t=>mine.includes(t))))return false;
   const an=others.find(o=>o.c);
   if(an&&it.min&&an.c<it.min)return false;
+  if(an&&it.vielN&&an.c>focN())return false;
+  if(it.c&&others.some(o=>o.vielN)&&it.c>focN())return false;
   if(it.c&&others.some(o=>o.min&&o.min>it.c))return false;
   if(it.fmt&&others.some(o=>o.fmt))return false;
   return true;
