@@ -445,7 +445,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--s
     </details>
   </aside>
 </main>
-<footer>ArtDeRocks Photo Quest · Origins · <span class="ver" title="Version 16 · Stand 5. Dezember 2026" aria-label="Version 16">v16</span> · <button type="button" class="flink" id="privOpen">Datenschutz</button></footer>
+<footer>ArtDeRocks Photo Quest · Origins · <span class="ver" title="Version 17 · Stand 5. Dezember 2026" aria-label="Version 17">v17</span> · <button type="button" class="flink" id="privOpen">Datenschutz</button></footer>
 <dialog id="priv" aria-labelledby="privT">
   <form method="dialog" class="priv">
     <h2 id="privT">Datenschutz</h2>
@@ -971,7 +971,7 @@ const LOGIK={
  'ort/Garten oder Balkon':{o:'GB'},'ort/Feld und Feldweg':{o:'NW'},'ort/Dorfstraße':{o:'S'},'ort/Alter Friedhof':{o:'NB'},'ort/Tankstelle':{o:'S'},
  'ort/Supermarkt-Parkplatz':{o:'S'},'ort/Am Fenster':{o:'IF'},'ort/Wo du noch nie warst':{o:'*'},
  // Themen, die selbst ein Ort sind
- 'thema/Dächer':{o:'SW',tags:['weit']},'thema/Fassaden':{o:'S',tags:['weit']},'thema/Hinterhöfe':{o:'S'},'thema/Parkplätze':{o:'SP',tags:['weit']},
+ 'thema/Dächer':{o:'SW',tags:['weit']},'thema/Fassaden':{o:'S',tags:['weit','wand']},'thema/Hinterhöfe':{o:'S'},'thema/Parkplätze':{o:'SP',tags:['weit']},
  'thema/Baustellen':{o:'S',tags:['weit']},'thema/Straßenmöbel':{o:'S'},'thema/Natur in der Stadt':{o:'SNB'},'thema/Horizont':{o:'NW',tags:['weit']},
  'thema/Bäume':{o:'NB'},'thema/Zuhause':{o:'I'},'thema/Ein Tag im Viertel':{o:'S',tags:['lang']},'thema/Bekannter Ort, neuer Blick':{o:'*'},
  'thema/Von A nach B':{o:'*'},'thema/Heimweg':{o:'S'},'thema/Mein Tisch':{o:'IO',tags:['nah']},'thema/Ein Meter um mich':{o:'*',tags:['nah']},
@@ -983,8 +983,8 @@ const LOGIK={
  'thema/Zäune':{wo:'SNG',tags:['still']},'thema/Laternen':{wo:'SNP',tags:['still']},'thema/Bänke':{wo:'SNGO',tags:['still']},'thema/Uhren':{wo:'IOSHAK',tags:['still']},
  'thema/Werkzeug':{wo:'IKGOS',tags:['still']},'thema/Verpackungen':{wo:'IOSKA',tags:['still']},'thema/Pflanzen im Topf':{wo:'IOGHSF',tags:['still']},
  'thema/Bücher und Papier':{wo:'IOKA',tags:['still']},'thema/Wäsche':{wo:'IGK'},'thema/Brot und Obst':{wo:'IOMG',tags:['nah','still']},
- 'thema/Steine':{wo:'SNGW',tags:['still']},'thema/Blätter':{wo:'NBGS'},'thema/Plakate und Aushänge':{wo:'HOSP',tags:['still']},
- 'thema/Graffiti und Aufkleber':{wo:'HOSP',tags:['still']},'thema/Pfeile':{wo:'HOSPAN'},'thema/Ecken':{nwo:'N',tags:['still']},
+ 'thema/Steine':{wo:'SNGW',tags:['still']},'thema/Blätter':{wo:'NBGS'},'thema/Plakate und Aushänge':{wo:'HOSP',tags:['still','wand']},
+ 'thema/Graffiti und Aufkleber':{wo:'HOSP',tags:['still','wand']},'thema/Pfeile':{wo:'HOSPAN'},'thema/Ecken':{nwo:'N',tags:['still']},
  'thema/Laub':{wo:'NBGS'},'thema/Blüten':{wo:'NBGSF'},'thema/Frost':{wo:'SNGAF',tags:['frost']},'thema/Schnee':{wo:'SNGAF',tags:['frost']},'thema/Nebel':{wo:'SNGF'},
  'thema/Aprilwetter':{wo:'SNGAF'},'thema/Ernte':{wo:'IGNM'},'thema/Wolken':{tags:['weit']},'thema/Texturen':{tags:['still']},'thema/Patina':{tags:['still']},
  // Menschen trifft man nicht überall
@@ -1047,7 +1047,7 @@ const LOGIK2={
  'technik/Zoomen beim Auslösen':{tags:['zoomen']},'technik/Langzeitbelichtung':{not:['grell']},'technik/Genau 1/10 Sekunde':{not:['grell']},
  'technik/Mitzieher':{tags:['weit'],not:['nah']},'technik/Lichtspuren':{tags:['weit']},
  'technik/Doppelbelichtung':{tags:['nachher']},'regel/Keine Nachbearbeitung':{not:['nachher']},
- 'technik/Silhouette':{not:['textur']},'thema/Texturen':{tags:['textur','voll']},
+ 'technik/Silhouette':{not:['textur','wand']},'licht/Gegenlicht':{not:['wand']},'thema/Texturen':{tags:['textur','voll']},
  'technik/High-Key':{not:['schatten','nacht','dunkel']},'technik/Low-Key':{not:['hell']},'farbe/Pastell':{tags:['hell'],not:['dunkel','nacht']},
  'technik/Bewusst überbelichten':{not:['schwarz']},'technik/Bewusst unterbelichten':{not:['weiss','hell']},
  'technik/Bokeh':{not:['weit','uw']},'technik/Selektive Schärfe':{not:['weit','uw']},'brennweite/Handy: nur 0,5×':{tags:['uw']},
@@ -1057,7 +1057,7 @@ const LOGIK2={
  'blick/Vom höchsten Punkt':{not:['boden','textur']},'blick/Liegend':{not:['boden','horizont','leute','regen','spiegelnur']},
  'blick/Aus einem Fenster':{tags:['fenster'],not:['nah','innen']},'ort/Am Fenster':{tags:['fenster']},
  'thema/Tassen und Gläser':{tags:['innen']},'thema/Bücher und Papier':{tags:['innen','klein']},'thema/Ein Meter um mich':{tags:['innen'],not:['weit','unterwegs','gehen','leute']},
- 'thema/Schuhe':{tags:['klein','boden']},'thema/Werkzeug':{tags:['klein']},'thema/Verpackungen':{tags:['klein']},'thema/Briefkästen und Klingeln':{tags:['klein']},
+ 'thema/Schuhe':{tags:['klein','boden']},'thema/Werkzeug':{tags:['klein']},'thema/Verpackungen':{tags:['klein']},'thema/Briefkästen und Klingeln':{tags:['klein','wand']},
  'blick/Schräg':{not:['mitte']},'blick/Augenhöhe mit dem Motiv':{not:['wolken']},'thema/Wolken':{tags:['wolken']},
  'blick/Über die Schulter':{not:['flach']},'blick/Durch etwas hindurch':{not:['flach']},'regel/Immer ein Vordergrund':{not:['flach']},'thema/Flach':{tags:['flach']},
  // Regeln
