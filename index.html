@@ -445,7 +445,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--s
     </details>
   </aside>
 </main>
-<footer>ArtDeRocks Photo Quest · Origins · <span class="ver" title="Version 17 · Stand 5. Dezember 2026" aria-label="Version 17">v17</span> · <button type="button" class="flink" id="privOpen">Datenschutz</button></footer>
+<footer>ArtDeRocks Photo Quest · Origins · <span class="ver" title="Version 18 · Stand 5. Dezember 2026" aria-label="Version 18">v18</span> · <button type="button" class="flink" id="privOpen">Datenschutz</button></footer>
 <dialog id="priv" aria-labelledby="privT">
   <form method="dialog" class="priv">
     <h2 id="privT">Datenschutz</h2>
@@ -955,7 +955,7 @@ const CATS=[
   {t:'Ein Gefühl, kein Ding',h:'Fotografiere nicht, was du siehst, sondern wie es sich anfühlt.'}]}];
 const EXTRA=['ort','brennweite','farbe','regel','licht','blick','technik','zeit','kniff'];
 const OPP=[['drinnen','draussen'],['handy','kamera'],['offen','zu'],['tag','nacht']];
-const LEVEL={1:{n:1,txt:'Anzahl, Thema und ein weiterer Baustein.'},2:{n:2,txt:'Anzahl, Thema und zwei weitere Bausteine.'},3:{n:4,txt:'Anzahl, Thema und vier weitere Bausteine.'}};
+const LEVEL={1:{n:1,txt:'Bis 5 Bilder, ein Thema und ein einfacher Baustein.'},2:{n:2,txt:'Bis 9 Bilder, ein Thema und zwei weitere Bausteine.'},3:{n:4,txt:'Anzahl, Thema und vier weitere Bausteine. Alles ist dabei.'}};
 const ICON={lock:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',open:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg>',roll:'<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>'};
 const cat=k=>CATS.find(c=>c.k===k);
 
@@ -1092,6 +1092,12 @@ for(const [key,v] of [...Object.entries(LOGIK),...Object.entries(LOGIK2)]){
   for(const p in v)it[p]=(p==='tags'||p==='not')?(it[p]||[]).concat(v[p]):v[p];
 }
 for(const it of cat('thema').items)if(it.s)it.tags=(it.tags||[]).concat('saison');
+// Schwierigkeit pro Baustein: 1 = ab Leicht, 2 = ab Mittel, 3 = nur Knifflig. Anzahl: Leicht bis 5, Mittel bis 9 Bilder.
+const STUFE2={thema:['Ein Ding, viele Blicke','Von A nach B','Der Weg des Wassers','Farbspaziergang','Buchstaben','Vorher und nachher','Das gestörte Muster','Transparenz','Gesichter in Dingen','Selbstporträt ohne Gesicht','Begegnungen','Bei der Arbeit','Gesten','Wartende','Sehnsucht','Ungeduld','Erwartung','Einsamkeit','Vergänglichkeit','Geheimnis','Zufall','Rhythmus','Dazwischen','Zeit'],ort:['Wo du noch nie warst','Im Auto','Bibliothek'],brennweite:['Nur 70 mm','Nur 85 mm','Nur das lange Ende','Jedes Bild eine andere','Handy: nur Tele'],farbe:['Violett','Türkis','Pink','Orange und Blau','Rot und Grün','Fast farblos','Eine Farbe pro Bild','Ein roter Faden'],regel:['Ein Standort','Ein Fleck, alle Richtungen','Genau ein Mensch, ganz klein','Jedes Motiv nur einmal','Kein Blick aufs Display','Halb leer','Immer ein Vordergrund','Horizont genau in der Mitte','Unscharf mit Absicht','Nur Ausschnitte'],licht:['Blaue Stunde','Kerzenlicht','Nachts','Ein einziges Licht','Reflektiertes Licht','Bei Regen'],blick:['Vom höchsten Punkt','Aus der Hüfte','Liegend','Über die Schulter','Durch eine Lücke'],technik:['Bewegte Kamera','High-Key','Low-Key','Blendenstern'],zeit:['5 Minuten','Bevor du das Haus verlässt','Ein Wochenende','Nach Einbruch der Dunkelheit'],kniff:['Das Gegenteil','Bild für Bild weiter','Erst der Titel','Was du nie fotografierst','Hör hin','Eine Frage stellen','Andeuten statt zeigen','Ein Gegenstand reist mit','Erst zeichnen']};
+const STUFE3={thema:['Ein Tag im Viertel','ABC'],brennweite:['Nur 135 mm','Nur 200 mm'],farbe:['Rot, Gelb, Blau'],regel:['Höchstens doppelt so viele Auslösungen','Nur Spiegelungen','Alles auf gleicher Entfernung','Manueller Fokus'],licht:['Mischlicht'],technik:['Langzeitbelichtung','Mitzieher','Zoomen beim Auslösen','Genau 1/10 Sekunde','Doppelbelichtung','Lichtmalen','Lichtspuren','Blitz bei Tag'],zeit:['Ein Bild pro Tag','Ein Bild pro Woche'],kniff:['Ein Gefühl, kein Ding']};
+for(const [S,n] of [[STUFE2,2],[STUFE3,3]])for(const k in S)for(const t of S[k]){const it=cat(k)&&cat(k).items.find(x=>x.t===t);if(it)it.stufe=n;else LOGIK_MISS.push('stufe '+k+'/'+t)}
+const MAXC={1:5,2:9,3:99};let LVQ=null;
+function lvCur(){const l=LVQ??st.level;return l>=1&&l<=3?l:3}
 // Echte Ortstypen. Ein Ort hat alle seine Buchstaben gleichzeitig (Park = Natur und Bäume).
 // Ohne festen Ort muss es mindestens einen dieser Ortstypen geben, an dem alle Bausteine gehen.
 const PLACES=['I','IF','H','K','O','OC','A','P','OS','S','SM','SW','SP','SNB','NB','NW','N','W','GB','G'];
@@ -1301,6 +1307,7 @@ function gearOk(it){
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function fits(it,rows,k){
   if(it.s&&!it.s.includes(month))return false;
+  {const L=lvCur();if((it.stufe||1)>L)return false;if(k==='anzahl'&&it.c>MAXC[L])return false}
   if(!gearOk(it))return false;
   const oth=rows.filter(r=>r.k!==k),others=oth.map(item);
   const tags=others.flatMap(o=>o.tags||[]),nots=others.flatMap(o=>o.not||[]),mine=it.tags||[];
@@ -1391,7 +1398,8 @@ function fill(rows){
     const i=rollOne(rows,k,-1);rows.push({k,i:i<0?0:i,lock:false});
   }
   let n=rows.filter(r=>EXTRA.includes(r.k)).length;
-  const free=EXTRA.filter(k=>!rows.some(r=>r.k===k)).sort(()=>Math.random()-.5);
+  const free=EXTRA.filter(k=>!rows.some(r=>r.k===k));
+  for(let i=free.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[free[i],free[j]]=[free[j],free[i]]}
   for(const k of free){
     if(n>=want)break;
     const i=rollOne(rows,k,-1);
@@ -1614,7 +1622,8 @@ function sRoll(rows,k,R,only){
   const c=cat(k),ok=c.items.map((_,i)=>i).filter(i=>!LONG.includes(c.items[i].t)&&(!only||only(c.items[i]))&&fits(c.items[i],rows,k));
   return ok.length?ok[Math.floor(R()*ok.length)]:-1;
 }
-function sQuest(seed,lv,base,maxC){
+function sQuest(seed,lv,base,maxC){LVQ=lv;try{return sQuest0(seed,lv,base,maxC)}finally{LVQ=null}}
+function sQuest0(seed,lv,base,maxC){
   const R=rng(seed),rows=base.map(r=>({k:r.k,i:r.i,lock:false}));
   for(const k of ['thema','anzahl']){if(rows.some(r=>r.k===k))continue;let i=sRoll(rows,k,R,maxC?(k==='anzahl'?it=>it.c<=maxC:it=>!it.min||it.min<=maxC):null);if(i<0)i=sRoll(rows,k,R);rows.push({k,i:i<0?0:i,lock:false})}
   const ex=EXTRA.slice();for(let i=ex.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[ex[i],ex[j]]=[ex[j],ex[i]]}
