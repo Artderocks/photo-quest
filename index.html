@@ -470,6 +470,35 @@ h1{font-size:42px}
 .topbtns{top:50px}
 @media(min-width:561px){.topbtns{top:84px}.brand img{width:84px}}
 .en b{font:400 24px/1.2 var(--hand)}
+/* ===== v20 Aufräumen: weniger Handschrift, weniger Deko */
+/* Inhalte und Knöpfe wieder in klarer Schrift; Caveat nur für Notizen (Wetter, Heute dabei, Kopieren, Bildnummern) */
+.row .v{font:600 16px/1.3 Inter,system-ui,sans-serif}
+.carry button{font:500 13.5px/1 Inter,system-ui,sans-serif!important}
+.carry button[aria-pressed=true]{border-color:var(--acc)!important;color:var(--acc)!important;background:var(--bg)!important}
+.seg button{font:500 15px/1 Inter,system-ui,sans-serif!important}
+.dice{font:600 17px/1 Inter,system-ui,sans-serif!important}
+.donebtn{font:600 17px/1 Inter,system-ui,sans-serif!important}
+.how summary{font:600 17px/1.2 Inter,system-ui,sans-serif!important}
+/* Bleistift-Kreis statt grauem Fleck, etwas größer als der Knopf */
+.tabs button[aria-selected=true],.seg button[aria-pressed=true]{background:none!important;color:var(--acc)!important;font-weight:600!important;position:relative}
+.tabs button[aria-selected=true]::after,.seg button[aria-pressed=true]::after{content:"";position:absolute;inset:-3px -7px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80' preserveAspectRatio='none'%3E%3Cpath d='M64 6 C 30 4, 6 14, 7 38 C 8 64, 40 75, 70 73 C 100 71, 115 56, 113 36 C 111 14, 86 4, 52 8' fill='none' stroke='%231e788c' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.seg button[aria-pressed=true]::after{inset:2px -6px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60' preserveAspectRatio='none'%3E%3Cpath d='M66 5 C 30 3, 7 12, 8 30 C 9 50, 40 57, 68 55 C 98 53, 114 44, 112 28 C 110 12, 86 4, 50 8' fill='none' stroke='%231e788c' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+.seg{overflow:visible!important}
+/* Tab-Leiste schlicht: kein Papierstreifen mehr */
+.modes{filter:none}
+.tabs{background:none!important;clip-path:none!important;padding:0 0 4px!important;border-bottom:1px solid var(--line)!important;border-radius:0!important}
+.tabs button{font-size:15px!important;color:var(--soft)!important;gap:3px;padding:8px 2px!important}
+.tabs button::before{width:24px;height:24px}
+/* Kamera-Zeichnung weg, Knöpfe oben rechts nach oben */
+.brand::after{display:none}
+.topbtns{top:6px}
+@media(min-width:561px){.topbtns{top:14px}}
+/* Spirale auf dem Handy schmaler */
+@media(max-width:560px){
+ body::before{width:21px;background-size:21px auto!important}
+ .top,main{padding-left:calc(max(5vw,16px) + 12px)!important}
+ .ctrl,footer{padding-left:calc(max(5vw,16px) + 14px)!important}
+}
 </style>
 </head>
 <body>
@@ -554,7 +583,7 @@ h1{font-size:42px}
     </details>
   </aside>
 </main>
-<footer>ArtDeRocks Photo Quest · Origins · <span class="ver" title="Version 19 · Stand 6. Dezember 2026" aria-label="Version 19">v19</span> · <button type="button" class="flink" id="privOpen">Datenschutz</button></footer>
+<footer>ArtDeRocks Photo Quest · Origins · <span class="ver" title="Version 20 · Stand 6. Dezember 2026" aria-label="Version 20">v20</span> · <button type="button" class="flink" id="privOpen">Datenschutz</button></footer>
 <dialog id="priv" aria-labelledby="privT">
   <form method="dialog" class="priv">
     <h2 id="privT">Datenschutz</h2>
