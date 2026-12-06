@@ -536,6 +536,27 @@ fieldset{border:1px solid #d6cdb9;border-radius:4px;background:rgba(255,255,255,
 .chk.big{font:400 25px/1 var(--note)}
 .sens summary{color:var(--acc)}
 .newt li{border-radius:4px;border-style:dashed;background:rgba(255,255,255,.4)}
+/* ===== v23 Anzahl − / + */
+.ib.step:disabled{opacity:.28;cursor:default}
+/* ===== v23 Mac und iPad quer: aufgeschlagenes Notizbuch */
+@media(min-width:900px){
+ body{background-color:#ddd2bf}
+ body::before{display:none}
+ .top,footer{padding-left:max(4vw,24px)!important;padding-right:max(4vw,24px)!important;max-width:1240px;margin-left:auto;margin-right:auto}
+ .top .brand{padding-bottom:14px}
+ main{--rp:clamp(300px,30vw,370px);--gut:72px;--px:clamp(24px,3vw,44px);position:relative;width:calc(100% - 2*max(4vw,24px));max-width:1240px;margin:6px auto 28px;padding:34px var(--px) 44px!important;grid-template-columns:minmax(0,1fr) var(--rp);column-gap:var(--gut);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(90deg,var(--bg) 0,var(--bg) calc(100% - var(--px) - var(--rp) - var(--gut)/2),#f6f2e8 calc(100% - var(--px) - var(--rp) - var(--gut)/2),#f6f2e8 100%);
+  border-radius:6px 6px 10px 10px;box-shadow:0 1px 0 #cfc4ad,0 3px 0 #efe9dc,0 4px 0 #cfc4ad,0 6px 0 #ebe4d5,0 7px 0 #c8bca4,0 18px 40px rgba(60,45,20,.22)}
+ main::before{content:"";position:absolute;top:0;bottom:0;width:var(--gut);right:calc(var(--px) + var(--rp));z-index:2;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='34'%3E%3Cellipse cx='13' cy='18' rx='3.1' ry='3.4' fill='%233b342a' opacity='.6'/%3E%3Cellipse cx='51' cy='18' rx='3.1' ry='3.4' fill='%233b342a' opacity='.6'/%3E%3Cpath d='M13 18 C 15 8.5, 49 8.5, 51 18' fill='none' stroke='%23171717' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M15 15.6 C 20 11.2, 44 11.2, 49 15.6' fill='none' stroke='%23ffffff' stroke-width='.8' stroke-linecap='round' opacity='.35'/%3E%3C/svg%3E") repeat-y center 14px/64px 34px,linear-gradient(90deg,transparent,rgba(60,45,20,.07) 30%,rgba(60,45,20,.2) 50%,rgba(60,45,20,.07) 70%,transparent)}
+ /* rechte Seite: Inhalte direkt aufs Papier, keine Kästen */
+ .side{gap:0}
+ .side .panel{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:4px 0 22px!important;margin-bottom:22px;border-bottom:1px dashed #cfc6b3!important}
+ .side .panel:last-child{border-bottom:0!important;margin-bottom:0}
+ .side .panel h2{font:400 27px/1.1 var(--note);display:inline-block;padding:0 14px 6px 0;margin:0 0 12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5 C 30 2, 70 2, 99 3 C 70 5, 30 6, 4 7Z' fill='%231e788c'/%3E%3C/svg%3E") no-repeat 0 100%/100% 5px}
+ .side .how summary{font:400 27px/1.1 var(--note)!important}
+ .card{margin-top:22px}
+}
 </style>
 </head>
 <body>
@@ -615,13 +636,13 @@ fieldset{border:1px solid #d6cdb9;border-radius:4px;background:rgba(255,255,255,
     </div>
     <details class="panel how">
       <summary>Wie funktioniert's?</summary>
-      <p class="about"><strong>Würfeln</strong> gibt dir eine neue Aufgabe. Mit dem <strong>Schloss</strong> behältst du einen Baustein, der Rest wird neu gewürfelt. <strong>Heute</strong> ist die Tagesaufgabe, für alle gleich. <strong>Monat</strong> ist ein großes Thema mit zwölf Ideen, ganz ohne Zeitdruck. <strong>Lernen</strong> ist ein Weg in 18 Schritten für den Einstieg: Licht, Bildaufbau, Perspektive, Brennweite, Schärfe und kleine Bildgeschichten. Die nächste Aufgabe öffnet sich, wenn du die vorige geschafft hast.</p>
+      <p class="about"><strong>Würfeln</strong> gibt dir eine neue Aufgabe. Mit dem <strong>Schloss</strong> behältst du einen Baustein, der Rest wird neu gewürfelt. Die Anzahl stellst du mit <strong>−</strong> und <strong>+</strong> selbst ein, sie bleibt dann beim nächsten Würfeln. <strong>Heute</strong> ist die Tagesaufgabe, für alle gleich. <strong>Monat</strong> ist ein großes Thema mit zwölf Ideen, ganz ohne Zeitdruck. <strong>Lernen</strong> ist ein Weg in 18 Schritten für den Einstieg: Licht, Bildaufbau, Perspektive, Brennweite, Schärfe und kleine Bildgeschichten. Die nächste Aufgabe öffnet sich, wenn du die vorige geschafft hast.</p>
       <p class="about" style="margin-top:8px">Geschafft? Tipp auf <strong>Geschafft</strong>, beantworte eine kurze Frage und hol dir den Stempel fürs Gipfelbuch: Bronze für Leicht, Silber für Mittel, Gold für Knifflig, Grün für den Lernpfad. Keine Punkte, keine Rangliste.</p>
       <p class="about" id="stats"></p>
     </details>
   </aside>
 </main>
-<footer>ArtDeRocks Photo Quest · Origins · <span class="ver" title="Version 22 · Stand 6. Dezember 2026" aria-label="Version 22">v22</span> · <button type="button" class="flink" id="privOpen">Datenschutz</button></footer>
+<footer>ArtDeRocks Photo Quest · Origins · <span class="ver" title="Version 23 · Stand 6. Dezember 2026" aria-label="Version 23">v23</span> · <button type="button" class="flink" id="privOpen">Datenschutz</button></footer>
 <dialog id="priv" aria-labelledby="privT">
   <form method="dialog" class="priv">
     <h2 id="privT">Datenschutz</h2>
@@ -1132,7 +1153,7 @@ const CATS=[
 const EXTRA=['ort','brennweite','farbe','regel','licht','blick','technik','zeit','kniff'];
 const OPP=[['drinnen','draussen'],['handy','kamera'],['offen','zu'],['tag','nacht']];
 const LEVEL={1:{n:1,txt:'Bis 5 Bilder, ein Thema und ein einfacher Baustein.'},2:{n:2,txt:'Bis 9 Bilder, ein Thema und zwei weitere Bausteine.'},3:{n:4,txt:'Anzahl, Thema und vier weitere Bausteine. Alles ist dabei.'}};
-const ICON={lock:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',open:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg>',roll:'<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>'};
+const ICON={minus:'<svg viewBox="0 0 24 24"><path d="M6 12.2c4-.4 8-.3 12 .1"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M6 12.2c4-.4 8-.3 12 .1M12.1 6c-.3 4-.2 8 .1 12"/></svg>',lock:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',open:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg>',roll:'<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>'};
 const cat=k=>CATS.find(c=>c.k===k);
 
 // ===== Logik: was passt wo zusammen
@@ -1600,6 +1621,11 @@ function rerollRow(k){
   const r=st.rows.find(x=>x.k===k);if(!r)return;
   r.i=rollOne(st.rows,k,r.i);SPIN=new Set([k]);save();render(k==='anzahl'||k==='regel'||k==='farbe');
 }
+// Anzahl − / +: nächste passende Anzahl in die Richtung d, sonst -1
+function anzNext(d){const r=st.rows.find(x=>x.k==='anzahl');if(!r)return -1;const it=cat('anzahl').items;
+  for(let j=r.i+d;j>=0&&j<it.length;j+=d)if(fits(it[j],st.rows,'anzahl'))return j;return -1}
+function stepAnz(d){const r=st.rows.find(x=>x.k==='anzahl'),j=anzNext(d);if(!r||j<0)return;r.i=j;r.lock=true;SPIN=new Set();save();render(false);
+  const b=document.querySelector('[data-step="'+d+'"]');if(b&&!b.disabled)b.focus();else{const o=document.querySelector('[data-step]:not([disabled])');if(o)o.focus()}}
 function toggleLock(k){const r=st.rows.find(x=>x.k===k);if(r){r.lock=!r.lock;save();render(false)}}
 function back(){
   const prev=st.past.shift();if(!prev)return;
@@ -1681,7 +1707,7 @@ function render(anim){
   document.getElementById('rows').innerHTML=Q.rows.map(r=>{
     const it=item(r),c=cat(r.k);
     return '<li class="row"><span class="k">'+esc(c.n)+'</span><span class="v">'+esc(it.t)+'</span>'+(r.k==='thema'?'':'<span class="h">'+esc(mmHint(it))+'</span>')+tipHTML(it)+(Q.fixed?'':'<span class="acts">'+
-      '<button class="ib" type="button" data-roll="'+r.k+'" aria-label="'+esc(c.n)+' neu würfeln">'+ICON.roll+'</button>'+
+      (r.k==='anzahl'?'<button class="ib step" type="button" data-step="-1" aria-label="Weniger Bilder"'+(anzNext(-1)<0?' disabled':'')+'>'+ICON.minus+'</button><button class="ib step" type="button" data-step="1" aria-label="Mehr Bilder"'+(anzNext(1)<0?' disabled':'')+'>'+ICON.plus+'</button>':'<button class="ib" type="button" data-roll="'+r.k+'" aria-label="'+esc(c.n)+' neu würfeln">'+ICON.roll+'</button>')+
       '<button class="ib" type="button" data-lock="'+r.k+'" aria-pressed="'+(r.lock?'true':'false')+'" aria-label="'+esc(c.n)+(r.lock?' entsperren':' sperren')+'">'+(r.lock?ICON.lock:ICON.open)+'</button></span>')+'</li>';
   }).join('');
   for(const b of document.querySelectorAll('#seg button'))b.setAttribute('aria-pressed',String(+b.dataset.l===st.level));
@@ -2394,7 +2420,8 @@ document.getElementById('frames').addEventListener('click',e=>{
 document.getElementById('rows').addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('tip'))TIP_OPEN=e.target.open},true);
 document.getElementById('rows').addEventListener('click',e=>{
   const md=e.target.closest('[data-mdone]');if(md){openDone(+md.dataset.mdone);return}
-  const r=e.target.closest('[data-roll]'),l=e.target.closest('[data-lock]');
+  const r=e.target.closest('[data-roll]'),l=e.target.closest('[data-lock]'),sp=e.target.closest('[data-step]');
+  if(sp&&!sp.disabled){stepAnz(+sp.dataset.step);return}
   if(r)rerollRow(r.dataset.roll);if(l)toggleLock(l.dataset.lock);
 });
 document.getElementById('hist').addEventListener('click',e=>{
