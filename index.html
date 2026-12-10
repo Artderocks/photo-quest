@@ -693,6 +693,30 @@ body[data-mode=atelier] footer{padding-bottom:calc(24px + env(safe-area-inset-bo
 .xd{margin:2px 0 0 34px;font-size:15px;line-height:1.45;color:var(--soft)}
 .xlist .tip{margin-left:34px}
 .ib.sm svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== v28 Atelier: Fotos + Ausstellungsblatt */
+.fth{all:unset;cursor:pointer;flex:none;width:44px;height:44px;border-radius:3px;overflow:hidden;background:#e9e2d2;box-shadow:0 1px 2px rgba(60,45,20,.25)}
+.fth img,.oth img,.wcov img,.wph img{display:block;width:100%;height:100%;object-fit:cover}
+.fth:focus-visible,.wph:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.fbar{display:flex;align-items:center;gap:12px;margin:12px 0 2px}
+.fbar span{font-size:13px;line-height:1.4;color:var(--soft)}
+.fbar .copy{display:inline-flex;align-items:center;gap:6px;flex:none}
+.fbar svg,.fadd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.oth{flex:none;width:36px;height:36px;border-radius:2px;overflow:hidden;background:#e9e2d2}
+.ablatt{display:block;width:100%;margin-top:14px;text-align:center}
+.wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 4px}
+.wph{all:unset;cursor:pointer;aspect-ratio:1;background:#fffdf8;padding:4px;box-sizing:border-box;box-shadow:0 1px 3px rgba(60,45,20,.22)}
+.wlist button.hascov{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}
+.wcov{width:64px;height:64px;background:#fffdf8;padding:3px;box-sizing:border-box;box-shadow:0 1px 3px rgba(60,45,20,.22);transform:rotate(-1.5deg)}
+.fviewf img{display:block;width:100%;max-height:62svh;object-fit:contain;background:#eee7d8;border-radius:2px}
+#blImg{max-height:58svh}
+#fvTitle{display:block;width:100%;box-sizing:border-box;font:400 16px/1.3 Inter,system-ui,sans-serif;padding:10px 12px;border:1px solid #cfc6b3;border-radius:6px;background:var(--bg);color:var(--ink)}
+.blist li.ok.hasf .chk span{text-decoration:none;color:var(--ink)}
+.fviewf .bkbtns{margin-top:12px}
+.fviewf .bkbtns .dice{flex:1 1 100%;min-height:48px}
+#blDl{text-decoration:none;display:inline-flex;align-items:center}
+.bkf{margin-top:10px;font-size:15px}
+.bkf small{color:var(--soft);font-size:13px}
 </style>
 </head>
 <body>
@@ -742,6 +766,7 @@ body[data-mode=atelier] footer{padding-bottom:calc(24px + env(safe-area-inset-bo
     <div class="donebar" id="donebar"></div>
   </section>
   <section class="card atl" id="atl" aria-live="polite"><span class="tape" aria-hidden="true"></span><div id="atlIn"></div></section>
+  <input type="file" id="fpick" accept="image/*" hidden>
   </div>
 
   <aside class="side">
@@ -785,13 +810,13 @@ body[data-mode=atelier] footer{padding-bottom:calc(24px + env(safe-area-inset-bo
     <ul class="mlist">
       <li><button type="button" class="mi" id="gearOpen" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>Ausrüstung</b><small>Handy, Kameras, Objektive, Blitz</small></span><i aria-hidden="true">›</i></button></li>
       <li><details class="mhow"><summary class="mi"><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6c.2-1.5 1.3-2.3 2.6-2.3 1.4 0 2.5.9 2.5 2.2 0 1.9-2.6 2-2.6 3.9"/><path d="M12.1 16.3v.4"/></svg><span><b>So funktioniert’s</b><small>Würfeln, Heute, Monat, Lernen, Stempel</small></span><i aria-hidden="true">+</i></summary>
-        <div class="mtext"><p class="about"><strong>Würfeln</strong> gibt dir eine neue Aufgabe. Mit dem <strong>Schloss</strong> behältst du einen Baustein, der Rest wird neu gewürfelt. Die Anzahl stellst du mit <strong>−</strong> und <strong>+</strong> selbst ein, sie bleibt dann beim nächsten Würfeln. <strong>Heute</strong> ist die Tagesaufgabe, für alle gleich. <strong>Monat</strong> ist ein großes Thema mit zwölf Ideen, ganz ohne Zeitdruck. <strong>Lernen</strong> ist ein Weg in 18 Schritten für den Einstieg: Licht, Bildaufbau, Perspektive, Brennweite, Schärfe und kleine Bildgeschichten. Die nächste Aufgabe öffnet sich, wenn du die vorige geschafft hast. Im <strong>Atelier</strong> arbeitest du an einem Meisterstück: einer Serie über Wochen, in fünf Phasen, ohne Zeitdruck. Du kannst eins der vorbereiteten Meisterstücke nehmen oder dir ein eigenes ausdenken. In der Experiment-Phase helfen dir Würfel-Ideen. Fertige Werke hängen in „Meine Werke“.</p>
+        <div class="mtext"><p class="about"><strong>Würfeln</strong> gibt dir eine neue Aufgabe. Mit dem <strong>Schloss</strong> behältst du einen Baustein, der Rest wird neu gewürfelt. Die Anzahl stellst du mit <strong>−</strong> und <strong>+</strong> selbst ein, sie bleibt dann beim nächsten Würfeln. <strong>Heute</strong> ist die Tagesaufgabe, für alle gleich. <strong>Monat</strong> ist ein großes Thema mit zwölf Ideen, ganz ohne Zeitdruck. <strong>Lernen</strong> ist ein Weg in 18 Schritten für den Einstieg: Licht, Bildaufbau, Perspektive, Brennweite, Schärfe und kleine Bildgeschichten. Die nächste Aufgabe öffnet sich, wenn du die vorige geschafft hast. Im <strong>Atelier</strong> arbeitest du an einem Meisterstück: einer Serie über Wochen, in fünf Phasen, ohne Zeitdruck. Du kannst eins der vorbereiteten Meisterstücke nehmen oder dir ein eigenes ausdenken. In der Experiment-Phase helfen dir Würfel-Ideen. In der Bildliste kannst du deine Fotos zuordnen. Sie bleiben verkleinert nur auf diesem Gerät. Fertige Werke hängen in „Meine Werke“, und das Ausstellungsblatt fasst ein Werk als Bild zum Teilen zusammen.</p>
       <p class="about" style="margin-top:8px">Geschafft? Tipp auf <strong>Geschafft</strong>, beantworte eine kurze Frage und hol dir den Stempel fürs Gipfelbuch: Bronze für Leicht, Silber für Mittel, Gold für Knifflig, Grün für den Lernpfad. Keine Punkte, keine Rangliste.</p>
       <p class="about" id="stats"></p></div>
       </details></li>
       <li><button type="button" class="mi" id="privOpen2" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M12 3.5 5 6.3v5.2c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6.3z"/><path d="M9.2 12.2l2 2 3.7-4"/></svg><span><b>Datenschutz</b><small>Was mit deinen Angaben passiert</small></span><i aria-hidden="true">›</i></button></li>
     </ul>
-    <p class="mver">ArtDeRocks Photo Quest · Origins<br>Version 27 · Stand 10. Dezember 2026</p>
+    <p class="mver">ArtDeRocks Photo Quest · Origins<br>Version 28 · Stand 10. Dezember 2026</p>
   </form>
 </dialog>
 <dialog id="priv" aria-labelledby="privT">
@@ -804,6 +829,7 @@ body[data-mode=atelier] footer{padding-bottom:calc(24px + env(safe-area-inset-bo
     <p>Die App setzt keine Cookies, zählt nichts mit, zeigt keine Werbung und lädt nichts von fremden Anbietern. Die Schriften kommen mit der App. Deine Eingaben bleiben bei dir.</p>
     <h3>Was auf deinem Gerät gespeichert wird</h3>
     <p>Deine Ausrüstung, die aktuelle Quest, das Wetter von heute und dein Gipfelbuch liegen im Speicher deines Browsers (Local Storage) auf deinem Gerät. Sie werden nicht an mich übertragen. Ohne diesen Speicher könnte sich die App nichts merken (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+    <p>Fotos, die du einem Meisterstück zuordnest, werden verkleinert nur auf deinem Gerät gespeichert (IndexedDB). Sie gehen nicht an mich und auch nicht in dein Claude-Konto. In eine Sicherungsdatei kommen sie nur, wenn du das ausdrücklich ankreuzt.</p>
     <p>Für den Offline-Modus legt der Browser außerdem die Dateien der App selbst ab, also Seite, Schriften und Symbole. Persönliche Daten sind darin nicht enthalten.</p>
     <p>Löschen kannst du alles, indem du die Websitedaten im Browser löschst oder die App vom Home-Bildschirm entfernst.</p>
     <p data-cl hidden><b>In Claude:</b> Wenn du die App in Claude öffnest, werden deine Eingaben zusätzlich in deinem Claude-Konto gespeichert, damit Mac und iPhone denselben Stand haben. Nur du kannst sie sehen. Dafür gilt die <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Anthropic</a>.</p>
@@ -875,7 +901,23 @@ body[data-mode=atelier] footer{padding-bottom:calc(24px + env(safe-area-inset-bo
     <h3>Sicherung</h3>
     <p class="about">Speichere dein Gipfelbuch als Datei, zum Beispiel vor einem Handywechsel. Beim Laden kommt nichts abhanden, Einträge werden nur ergänzt.</p>
     <div class="bkbtns" style="margin-top:10px"><button class="copy" id="bkSave" type="button">Sicherung speichern</button><label class="copy filebtn">Sicherung laden<input type="file" id="bkLoad" accept=".json,application/json" hidden></label></div>
+    <label class="chk bkf" id="bkfRow" hidden><input type="checkbox" id="bkFotos"> <span>Fotos der Meisterstücke mitsichern <small id="bkfInfo"></small></span></label>
   </div>
+</dialog>
+<dialog id="fview" aria-labelledby="fvT">
+  <form method="dialog" class="fviewf">
+    <img id="fvImg" alt="">
+    <label class="nlab" for="fvTitle" id="fvT">Name des Bildes</label><input id="fvTitle" type="text" maxlength="120" autocomplete="off">
+    <div class="bkbtns"><button class="copy" type="button" id="fvNew">Anderes Foto</button><button class="copy adel" type="button" id="fvDel">Foto entfernen</button><button class="copy" value="x">Schließen</button></div>
+  </form>
+</dialog>
+<dialog id="blatt" aria-labelledby="blT">
+  <form method="dialog" class="fviewf">
+    <h2 id="blT">Ausstellungsblatt</h2>
+    <img id="blImg" alt="Ausstellungsblatt deines Werks">
+    <p class="about" id="blHint">Zum Speichern lang auf das Bild drücken und „Zu Fotos hinzufügen“ wählen.</p>
+    <div class="bkbtns"><button class="dice" type="button" id="blShare">Teilen oder sichern</button><a class="copy" id="blDl" download="ausstellungsblatt.jpg" href="#">Herunterladen</a><button class="copy" value="x">Schließen</button></div>
+  </form>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
 
@@ -2278,7 +2320,8 @@ function xEnsure(x){let ch=false;if(!Array.isArray(x.exp)||x.exp.length!==3){x.e
   x.exp.forEach(e=>{if(!xItem(e)){e.t=xRoll(e.k);e.ok=false;ch=true}});if(ch)saveAtl()}
 const phSteps=(x,i)=>i===4?['Die stärksten Bilder auswählen ('+msOf(x).b+')','Eine Reihenfolge festlegen','Titel und kurzen Text schreiben']:PH[i].s;
 let ATL={v:1,p:[]};
-function atlNorm(x){if(x&&x.s==='eig'&&!(x.own&&typeof x.own.t==='string'))return null;return x&&typeof x.id==='string'&&typeof x.s==='string'?Object.assign({start:TODAY,upd:TODAY,ph:0,pause:false,chk:{},n:{},list:[],wt:'',wx:'',done:null},x):null}
+const rid=()=>Math.random().toString(36).slice(2,9);
+function atlNorm(x){if(x&&x.s==='eig'&&!(x.own&&typeof x.own.t==='string'))return null;if(!(x&&typeof x.id==='string'&&typeof x.s==='string'))return null;const y=Object.assign({start:TODAY,upd:TODAY,ph:0,pause:false,chk:{},n:{},list:[],wt:'',wx:'',done:null},x);y.list=(Array.isArray(y.list)?y.list:[]).filter(b=>b&&typeof b.t==='string').map(b=>b.id?b:Object.assign({id:rid()},b));return y}
 function loadAtl(){try{const o=JSON.parse(LS.getItem('fq-atelier')||'null');ATL={v:1,p:o&&Array.isArray(o.p)?o.p.map(atlNorm).filter(Boolean):[]}}catch(e){ATL={v:1,p:[]}}}
 loadAtl();
 const saveAtl=()=>{try{LS.setItem('fq-atelier',JSON.stringify(ATL))}catch(e){toast('Speichern hat nicht geklappt')}};
@@ -2319,9 +2362,10 @@ function atlForm(x){
    '<button class="dice abtn" type="submit">'+(x?ICON.check+'Speichern':ICON.next+'Meisterstück beginnen')+'</button></form>';
 }
 function atlProject(x){
-  const m=msOf(x),sel=x.list.map((b,k)=>({b,k})).filter(o=>o.b.ok);
+  const m=msOf(x),sel=x.list.map((b,k)=>({b,k})).filter(o=>o.b.ok),selF=sel.filter(o=>FDB.keys.has(fk(x,o.b)));
   let h=atlHead(m);
-  if(x.done)h+='<div class="werk"><p class="wk">Dein Werk · vollendet am '+dlong(x.done)+'</p><h3 class="wt">'+esc(x.wt||m.t)+'</h3>'+(x.wx?'<p class="wx">'+esc(x.wx)+'</p>':'')+(sel.length?'<ol class="wl">'+sel.map(o=>'<li>'+esc(o.b.t)+'</li>').join('')+'</ol>':'')+'</div>';
+  if(x.done)h+='<div class="werk"><p class="wk">Dein Werk · vollendet am '+dlong(x.done)+'</p><h3 class="wt">'+esc(x.wt||m.t)+'</h3>'+(x.wx?'<p class="wx">'+esc(x.wx)+'</p>':'')+(selF.length?'<div class="wgrid">'+selF.map(o=>'<button type="button" class="wph" data-fview="'+o.k+'" aria-label="'+esc(o.b.t)+' ansehen"><img data-f="'+fk(x,o.b)+'" alt=""></button>').join('')+'</div>':'')+
+   (sel.length&&!selF.length?'<ol class="wl">'+sel.map(o=>'<li>'+esc(o.b.t)+'</li>').join('')+'</ol>':'')+(selF.length?'<button class="copy ablatt" type="button" data-blatt>Ausstellungsblatt</button>':'')+'</div>';
   h+='<p class="ameta">Begonnen am '+dlong(x.start)+(x.pause?' · pausiert':'')+'</p><div class="phases">';
   PH.forEach((P,i)=>{const S=phSteps(x,i),dn=phDone(x,i);
     h+='<details class="aph'+(dn?' done':'')+'" data-ph="'+i+'"'+(i===x.ph&&!x.done?' open':'')+'><summary><span class="pn">'+(dn?ICON.check:(i+1))+'</span><span class="pt"><b>'+P.n+'</b><small data-cnt="'+i+'">'+phCnt(x,i)+' von '+S.length+' erledigt</small></span></summary><div class="pb">'+
@@ -2329,13 +2373,14 @@ function atlProject(x){
       '<ul class="steps">'+S.map((t,j)=>'<li><label class="chk"><input type="checkbox" data-chk="'+i+'.'+j+'"'+(x.chk[i+'.'+j]?' checked':'')+'> '+esc(t)+'</label></li>').join('')+'</ul>';
     if(i===2){xEnsure(x);h+='<h4 class="ah4">Würfel-Ideen</h4><ul class="xlist">'+x.exp.map((e,q)=>{const it=xItem(e),n=XK[q][1];
       return '<li'+(e.ok?' class="ok"':'')+'><div class="xh"><label class="chk"><input type="checkbox" data-xok="'+q+'"'+(e.ok?' checked':'')+'><span><small>'+n+'</small><b>'+esc(it.t)+'</b></span></label><button class="ib sm" type="button" data-xr="'+q+'" aria-label="Andere Idee für '+n+'">'+ICON.roll+'</button></div><p class="xd">'+esc(it.h)+'</p>'+tipHTML(it)+'</li>'}).join('')+'</ul><p class="tnext">Hak ab, was du ausprobiert hast. Mit dem Pfeil würfelst du eine andere Idee.</p>'}
-    if(i===3)h+='<h4 class="ah4">Bildliste</h4>'+(x.list.length?'<ol class="blist">'+x.list.map((b,k)=>'<li'+(b.ok?' class="ok"':'')+'><label class="chk"><input type="checkbox" data-lok="'+k+'"'+(b.ok?' checked':'')+'><span>'+esc(b.t)+'</span></label><button class="ib sm" type="button" data-ldel="'+k+'" aria-label="„'+esc(b.t)+'“ aus der Liste nehmen">'+XSVG+'</button></li>').join('')+'</ol>':'<p class="about">Noch leer. Schreib auf, welche Bilder dein Werk braucht, und hak sie ab, wenn sie im Kasten sind.</p>')+
+    if(i===3)h+='<h4 class="ah4">Bildliste</h4>'+(x.list.length?'<ol class="blist">'+x.list.map((b,k)=>'<li class="'+(b.ok?'ok':'')+(FDB.keys.has(fk(x,b))?' hasf':'')+'"><label class="chk"><input type="checkbox" data-lok="'+k+'"'+(b.ok?' checked':'')+'><span>'+esc(b.t)+'</span></label>'+fBtn(x,b,k)+'<button class="ib sm" type="button" data-ldel="'+k+'" aria-label="„'+esc(b.t)+'“ aus der Liste nehmen">'+XSVG+'</button></li>').join('')+'</ol>':'<p class="about">Noch leer. Schreib auf, welche Bilder dein Werk braucht, und hak sie ab, wenn sie im Kasten sind.</p>')+
+      '<div class="fbar"><button class="copy" type="button" data-fmulti>'+CAMSVG+'Fotos wählen</button><span>Jedes Foto wird ein Eintrag in der Bildliste. Es bleibt verkleinert nur auf diesem Gerät.</span></div>'+
       '<form class="badd" data-ladd><input type="text" maxlength="120" placeholder="Ein Bild für die Liste" aria-label="Neues Bild für die Bildliste"><button class="copy" type="submit">Hinzufügen</button></form>';
     if(i===4){
-      h+='<h4 class="ah4">Reihenfolge</h4>'+(sel.length?'<ol class="blist ord">'+sel.map((o,q)=>'<li><span class="on">'+esc(o.b.t)+'</span><button class="ib sm" type="button" data-up="'+o.k+'"'+(q?'':' disabled')+' aria-label="„'+esc(o.b.t)+'“ nach vorn">'+UPSVG+'</button><button class="ib sm" type="button" data-dn="'+o.k+'"'+(q<sel.length-1?'':' disabled')+' aria-label="„'+esc(o.b.t)+'“ nach hinten">'+DNSVG+'</button></li>').join('')+'</ol>':'<p class="about">Hak in der Bildliste ab, was fotografiert ist. Dann legst du hier die Reihenfolge fest.</p>')+
+      h+='<h4 class="ah4">Reihenfolge</h4>'+(sel.length?'<ol class="blist ord">'+sel.map((o,q)=>'<li>'+fThumb(x,o.b,'oth')+'<span class="on">'+esc(o.b.t)+'</span><button class="ib sm" type="button" data-up="'+o.k+'"'+(q?'':' disabled')+' aria-label="„'+esc(o.b.t)+'“ nach vorn">'+UPSVG+'</button><button class="ib sm" type="button" data-dn="'+o.k+'"'+(q<sel.length-1?'':' disabled')+' aria-label="„'+esc(o.b.t)+'“ nach hinten">'+DNSVG+'</button></li>').join('')+'</ol>':'<p class="about">Hak in der Bildliste ab, was fotografiert ist. Dann legst du hier die Reihenfolge fest.</p>')+
         '<label class="nlab" for="awt">Titel deines Werks</label><input id="awt" type="text" data-wt maxlength="80" value="'+esc(x.wt||'')+'" placeholder="'+esc(m.t)+'">'+
         '<label class="nlab" for="awx">Beschreibung</label><textarea id="awx" data-wx maxlength="1500" rows="4" placeholder="Was willst du über dein Werk sagen?">'+esc(x.wx||'')+'</textarea>'+
-        (x.done?'':'<button class="dice abtn" type="button" data-finish>'+ICON.check+'Werk vollenden</button><p class="tnext">Du entscheidest, wann es fertig ist. Dein Werk kommt zu „Meine Werke“ und bekommt ein Siegel im Gipfelbuch.</p>');
+        (x.list.some(b=>b.ok&&FDB.keys.has(fk(x,b)))?'<button class="copy ablatt" type="button" data-blatt>Ausstellungsblatt erstellen</button>':'')+(x.done?'':'<button class="dice abtn" type="button" data-finish>'+ICON.check+'Werk vollenden</button><p class="tnext">Du entscheidest, wann es fertig ist. Dein Werk kommt zu „Meine Werke“ und bekommt ein Siegel im Gipfelbuch.</p>');
     }else h+='<label class="nlab" for="an'+i+'">Notizen</label><textarea id="an'+i+'" data-note="'+i+'" maxlength="2000" rows="4" placeholder="'+esc(P.ph)+'">'+esc(x.n[i]||'')+'</textarea>';
     h+='</div></details>';
   });
@@ -2344,20 +2389,122 @@ function atlProject(x){
 }
 function renderWerke(){
   const W=ATL.p.filter(x=>x.done).sort((a,b)=>b.done.localeCompare(a.done));
-  $('werke').innerHTML=W.length?'<ul class="wlist">'+W.map(x=>{const m=msOf(x);return '<li><button type="button" data-open="'+esc(x.id)+'"><b>'+esc(x.wt||m.t)+'</b><small>'+msLabel(m)+(x.wt&&x.wt!==m.t?' · '+esc(m.t):'')+' · '+dlong(x.done)+'</small></button></li>'}).join('')+'</ul>':'<p class="about">Noch leer. Wenn du ein Meisterstück vollendest, hängt es hier.</p>';
+  setTimeout(()=>fFill($('werke')));
+  $('werke').innerHTML=W.length?'<ul class="wlist">'+W.map(x=>{const m=msOf(x);const cv=x.list.find(b=>b.ok&&FDB.keys.has(fk(x,b)));return '<li><button type="button" data-open="'+esc(x.id)+'"'+(cv?' class="hascov"':'')+'>'+(cv?fThumb(x,cv,'wcov'):'')+'<span><b>'+esc(x.wt||m.t)+'</b><small>'+msLabel(m)+(x.wt&&x.wt!==m.t?' · '+esc(m.t):'')+' · '+dlong(x.done)+'</small></span></button></li>'}).join('')+'</ul>':'<p class="about">Noch leer. Wenn du ein Meisterstück vollendest, hängt es hier.</p>';
 }
 function renderAtelier(){
   const v=atlV(),x=v.pid&&prj(v.pid),pm=!x&&v.pre&&MS.find(m=>m.n===v.pre),ed=v.edit&&prj(v.edit);
   if(v.neu||ed){$('atlIn').innerHTML=atlForm(ed||null);renderWerke();return}
   if(v.pid&&!x)delete v.pid;
   $('atlIn').innerHTML=x?atlProject(x):pm?atlPreview(pm):atlHome();
-  renderWerke();
+  renderWerke();fFill($('atlIn'));
 }
 function atlGo(o){st.atl=o;save();render(false);const c=$('atl');if(c&&c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'})}
 function atlRe(focus){const y=window.scrollY,op=[...$('atl').querySelectorAll('.aph[open]')].map(d=>d.dataset.ph);render(false);op.forEach(i=>{const d=$('atl').querySelector('.aph[data-ph="'+i+'"]');if(d)d.open=true});window.scrollTo(0,y);if(focus){const f=$('atl').querySelector(focus);if(f)f.focus()}}
 function atlCur(){const v=atlV();return v.pid&&prj(v.pid)}
 function atlTouch(x){x.upd=TODAY}
 let atlT=null;
+// ===== Fotos fürs Meisterstück (v28): nur auf diesem Gerät, verkleinert, in IndexedDB – nie in der Cloud
+const FDB={db:null,ok:null,keys:new Set(),url:new Map()};
+const fk=(x,b)=>x.id+'/'+b.id;
+const CAMSVG='<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M3.5 8.2h3.6l1.7-2.4h6.4l1.7 2.4h3.6v11h-17z"/><circle cx="12" cy="13.5" r="3.4"/></svg>';
+function fOpen(){if(FDB.db)return Promise.resolve(FDB.db);return new Promise((res,rej)=>{try{const r=indexedDB.open('pq-fotos',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>{FDB.db=r.result;FDB.ok=true;res(FDB.db)};r.onerror=()=>{FDB.ok=false;rej(r.error)};r.onblocked=()=>{FDB.ok=false;rej(0)}}catch(e){FDB.ok=false;rej(e)}})}
+function fTx(mode,fn){return fOpen().then(db=>new Promise((res,rej)=>{const t=db.transaction('img',mode),q=fn(t.objectStore('img'));t.oncomplete=()=>res(q?q.result:undefined);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}))}
+function fUrl(k){if(FDB.url.has(k))return Promise.resolve(FDB.url.get(k));return fTx('readonly',s=>s.get(k)).then(r=>{if(!r)return null;const u=URL.createObjectURL(new Blob([r.a],{type:r.t||'image/jpeg'}));FDB.url.set(k,u);return u}).catch(()=>null)}
+function fDrop(k){const u=FDB.url.get(k);if(u){URL.revokeObjectURL(u);FDB.url.delete(k)}}
+function fDelKey(k){if(!FDB.keys.has(k))return;FDB.keys.delete(k);fDrop(k);fTx('readwrite',s=>s.delete(k)).catch(()=>{})}
+function fShrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const M=1400,sc=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*sc)),h=Math.max(1,Math.round(im.naturalHeight*sc)),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(0),'image/jpeg',.82)};
+  im.onerror=()=>{URL.revokeObjectURL(u);rej(0)};im.src=u})}
+function fSave(k,file){return fShrink(file).then(b=>b.arrayBuffer()).then(a=>fTx('readwrite',s=>s.put({a,t:'image/jpeg',d:TODAY},k))).then(()=>{fDrop(k);FDB.keys.add(k)})}
+function fFill(root){if(!root)return;root.querySelectorAll('img[data-f]').forEach(img=>{fUrl(img.dataset.f).then(u=>{if(u)img.src=u;else{const b=img.closest('[data-fbox]');if(b)b.hidden=true}})})}
+function fThumb(x,b,cls){const k=fk(x,b);return FDB.keys.has(k)?'<span class="'+cls+'" data-fbox aria-hidden="true"><img data-f="'+k+'" alt=""></span>':''}
+function fBtn(x,b,k){const key=fk(x,b);return FDB.keys.has(key)?'<button class="fth" type="button" data-fview="'+k+'" aria-label="Foto zu „'+esc(b.t)+'“ ansehen" data-fbox><img data-f="'+key+'" alt=""></button>':'<button class="ib sm fadd" type="button" data-fadd="'+k+'" aria-label="Foto für „'+esc(b.t)+'“ wählen">'+CAMSVG+'</button>'}
+let FPICK=null,FV=null;
+function fPick(x,k){
+  if(FDB.ok===false){toast('Fotos lassen sich hier nicht speichern. Öffne die App vom Home-Bildschirm.');return}
+  FPICK={id:x.id,k};const inp=$('fpick');inp.multiple=k==null;inp.value='';inp.click();
+}
+async function fPicked(files){
+  const P=FPICK;FPICK=null;const x=P&&prj(P.id);if(!x||!files.length)return;
+  let n=0;toast(files.length>1?'Fotos werden eingelesen …':'Foto wird eingelesen …');
+  try{
+    if(P.k!=null){const b=x.list[P.k];if(!b)return;await fSave(fk(x,b),files[0]);b.ok=true;n=1}
+    else for(const f of files){const b={id:rid(),t:'Bild '+(x.list.length+1),ok:true};await fSave(fk(x,b),f);x.list.push(b);n++}
+  }catch(e){toast(n?'Nicht alle Fotos ließen sich speichern':'Das Foto ließ sich nicht speichern')}
+  if(n){x.chk['3.0']=true;atlTouch(x);saveAtl();if(P.k==null||n)toast(n===1?'Foto gespeichert':n+' Fotos gespeichert')}
+  if(atlCur()===x)atlRe();
+}
+function fView(x,k){const b=x.list[k];if(!b)return;FV={id:x.id,k};$('fvTitle').value=b.t;$('fvTitle').disabled=!!x.done;$('fvImg').removeAttribute('src');fUrl(fk(x,b)).then(u=>{if(u)$('fvImg').src=u});$('fvNew').hidden=$('fvDel').hidden=!!x.done;showDlg($('fview'))}
+async function fImport(F){let n=0;for(const [k,v] of Object.entries(F)){if(FDB.keys.has(k)||typeof v!=='string'||!v.startsWith('data:image/'))continue;
+  try{const a=await (await fetch(v)).arrayBuffer();await fTx('readwrite',s=>s.put({a,t:'image/jpeg',d:TODAY},k));FDB.keys.add(k);n++}catch(e){}}
+  if(n&&st.mode==='atelier')atlRe();return n}
+let BKF=null;
+function bkfShow(){const keys=[...FDB.keys].filter(k=>ATL.p.some(x=>k.startsWith(x.id+'/')));$('bkfRow').hidden=!keys.length;if(!keys.length)$('bkFotos').checked=false;$('bkfInfo').textContent=keys.length?'('+keys.length+(keys.length===1?' Foto)':' Fotos)'):''}
+async function bkfLoad(){const keys=[...FDB.keys].filter(k=>ATL.p.some(x=>k.startsWith(x.id+'/'))),o={};let size=0;
+  for(const k of keys){const r=await fTx('readonly',s=>s.get(k)).catch(()=>null);if(!r)continue;
+    o[k]=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=()=>res(null);fr.readAsDataURL(new Blob([r.a],{type:'image/jpeg'}))});size+=r.a.byteLength}
+  BKF=o;return size}
+// --- Ausstellungsblatt
+let BLURL=null,BLFILE=null;
+function wrapLines(g,t,w,max){const words=String(t).replace(/\s+/g,' ').trim().split(' '),L=[];let cur='';
+  for(const wd of words){const tr=cur?cur+' '+wd:wd;if(g.measureText(tr).width<=w)cur=tr;else{if(cur)L.push(cur);cur=wd}if(L.length===max)break}
+  if(L.length<max&&cur)L.push(cur);
+  if(L.length===max&&words.join(' ').length>L.join(' ').length){let z=L[max-1];while(z&&g.measureText(z+' …').width>w)z=z.slice(0,-1);L[max-1]=z.replace(/[\s,.;:]+$/,'')+' …'}
+  return L}
+async function blatt(x){
+  const m=msOf(x),sel=x.list.filter(b=>b.ok&&FDB.keys.has(fk(x,b)));
+  if(!sel.length){toast('Ordne zuerst in der Bildliste Fotos zu');return}
+  toast('Ausstellungsblatt wird gebaut …');
+  try{await Promise.all([document.fonts.load("400 80px Damion"),document.fonts.load("400 40px Caveat"),document.fonts.load("400 26px Inter"),document.fonts.load("600 26px Inter")])}catch(e){}
+  const imgs=(await Promise.all(sel.map(b=>fUrl(fk(x,b)).then(u=>u&&new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=u}))))).filter(Boolean);
+  if(!imgs.length){toast('Die Fotos ließen sich nicht laden');return}
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  g.fillStyle='#f4efe3';g.fillRect(0,0,W,H);
+  for(let i=0;i<9000;i++){g.fillStyle='rgba(90,75,50,'+(Math.random()*.05).toFixed(3)+')';g.fillRect(Math.random()*W,Math.random()*H,1.5,1.5)}
+  g.fillStyle='rgba(214,196,150,.75)';g.save();g.translate(W/2,34);g.rotate(-.02);g.fillRect(-90,-22,180,44);g.restore();
+  const PX=76,CW=W-2*PX;
+  g.textBaseline='alphabetic';g.fillStyle='#1e788c';g.font="400 36px Caveat, Noteworthy, cursive";
+  g.fillText(msLabel(m)+(x.done?' · vollendet am '+dlong(x.done):''),PX,118);
+  const title=x.wt||m.t;let fs=92;g.fillStyle='#1d2124';
+  do{g.font="400 "+fs+"px Damion, 'Snell Roundhand', cursive";fs-=4}while(g.measureText(title).width>CW&&fs>44);
+  g.fillText(title,PX,212);
+  const tw=Math.min(CW,g.measureText(title).width+30);
+  g.strokeStyle='#1e788c';g.lineWidth=6;g.lineCap='round';g.beginPath();g.moveTo(PX+8,240);g.quadraticCurveTo(PX+tw*.5,228,PX+tw,236);g.stroke();
+  let y0=286;const text=(x.wx||m.c||'').trim();
+  if(text){g.fillStyle='#4a4f54';g.font="400 27px Inter, system-ui, sans-serif";const L=wrapLines(g,text,CW,3);L.forEach((l,i)=>g.fillText(l,PX,y0+14+i*38));y0+=L.length*38+22}
+  const y1=H-120,AH=y1-y0,n=imgs.length,GAP=22;
+  let best=null;for(let cols=1;cols<=4;cols++){const rows=Math.ceil(n/cols);let cw=(CW-GAP*(cols-1))/cols,ch=(AH-GAP*(rows-1))/rows;ch=Math.min(ch,cw*1.3);cw=Math.min(cw,ch*1.3);const sc=cw*ch*n;if(!best||sc>best.sc)best={cols,rows,cw,ch,sc}}
+  const {cols,rows,cw,ch}=best,gh=rows*ch+(rows-1)*GAP,top=y0+(AH-gh)/2;
+  imgs.forEach((im,i)=>{const r=Math.floor(i/cols),inRow=r===rows-1?n-r*cols:cols,rw=inRow*cw+(inRow-1)*GAP,x0=PX+(CW-rw)/2+(i-r*cols)*(cw+GAP),yy=top+r*(ch+GAP);
+    g.save();g.translate(x0+cw/2,yy+ch/2);g.rotate(((i*37)%7-3)*.0035);g.shadowColor='rgba(60,45,20,.22)';g.shadowBlur=14;g.shadowOffsetY=5;g.fillStyle='#fffdf8';g.fillRect(-cw/2,-ch/2,cw,ch);g.shadowColor='transparent';
+    const pad=Math.max(8,Math.round(cw*.035)),iw=cw-2*pad,ih=ch-2*pad,s=Math.max(iw/im.naturalWidth,ih/im.naturalHeight),sw=iw/s,sh=ih/s;
+    g.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)/2,sw,sh,-cw/2+pad,-ch/2+pad,iw,ih);g.restore()});
+  g.strokeStyle='rgba(120,105,80,.35)';g.lineWidth=1.5;g.setLineDash([7,6]);g.beginPath();g.moveTo(PX,H-86);g.lineTo(W-PX,H-86);g.stroke();g.setLineDash([]);
+  g.fillStyle='#1d2124';g.font="400 34px Caveat, Noteworthy, cursive";g.fillText('ArtDeRocks Photo Quest',PX,H-42);
+  g.textAlign='right';g.fillStyle='#1e788c';g.fillText('Atelier · '+n+(n===1?' Bild':' Bilder'),W-PX,H-42);g.textAlign='left';
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));if(!blob){toast('Das Blatt ließ sich nicht erstellen');return}
+  if(BLURL)URL.revokeObjectURL(BLURL);BLURL=URL.createObjectURL(blob);
+  const name='ausstellungsblatt-'+(title.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'werk')+'.jpg';
+  BLFILE=new File([blob],name,{type:'image/jpeg'});
+  $('blImg').src=BLURL;$('blDl').href=BLURL;$('blDl').download=name;
+  const canSh=!!(navigator.canShare&&navigator.canShare({files:[BLFILE]}));$('blShare').hidden=!canSh;$('blDl').hidden=canSh&&!INCLAUDE;
+  showDlg($('blatt'));
+}
+function fEvents(){
+  $('fpick').addEventListener('change',e=>{const f=[...(e.target.files||[])];fPicked(f)});
+  $('fvNew').addEventListener('click',()=>{const P=FV,x=P&&prj(P.id);$('fview').close();if(x)fPick(x,P.k)});
+  $('fvDel').addEventListener('click',()=>{const P=FV,x=P&&prj(P.id);if(!x)return;const b=x.list[P.k];
+    if(!$('fvDel').dataset.sure){$('fvDel').dataset.sure='1';$('fvDel').textContent='Wirklich entfernen?';setTimeout(()=>{delete $('fvDel').dataset.sure;$('fvDel').textContent='Foto entfernen'},4000);return}
+    delete $('fvDel').dataset.sure;$('fvDel').textContent='Foto entfernen';if(b)fDelKey(fk(x,b));atlTouch(x);saveAtl();$('fview').close();atlRe();toast('Foto entfernt')});
+  $('fvTitle').addEventListener('input',e=>{const P=FV,x=P&&prj(P.id),b=x&&x.list[P.k];if(!b)return;b.t=e.target.value.slice(0,120)||'Bild';atlTouch(x);clearTimeout(atlT);atlT=setTimeout(saveAtl,400)});
+  $('fview').addEventListener('close',()=>{const x=FV&&prj(FV.id);if(x){saveAtl();if(atlCur()===x)atlRe()}});
+  $('blShare').addEventListener('click',()=>{if(!BLFILE)return;navigator.share({files:[BLFILE],title:'Ausstellungsblatt'}).catch(err=>{if(err&&err.name!=='AbortError')toast('Teilen hat nicht geklappt. Lang aufs Bild drücken zum Sichern.')})});
+  $('bkFotos').addEventListener('change',e=>{if(!e.target.checked){BKF=null;return}$('bkfInfo').textContent='(wird vorbereitet …)';
+    bkfLoad().then(sz=>{$('bkfInfo').textContent='('+Object.keys(BKF).length+' Fotos, etwa '+Math.max(1,Math.round(sz*1.37/1048576))+' MB)'})});
+  fOpen().then(()=>fTx('readonly',s=>s.getAllKeys())).then(ks=>{(ks||[]).forEach(k=>FDB.keys.add(String(k)));if(ks&&ks.length&&st.mode==='atelier')atlRe()}).catch(()=>{FDB.ok=false});
+}
+
 function atlEvents(){
   const A=$('atl'),go=e=>{const b=e.target.closest('[data-open]');if(b)atlGo({pid:b.dataset.open})};
   $('werke').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;st.mode='atelier';atlGo({pid:b.dataset.open});window.scrollTo({top:0})});
@@ -2375,13 +2522,17 @@ function atlEvents(){
     if(!x)return;
     if('edit' in d)return atlGo({edit:x.id});
     if(d.xr){const e=x.exp[+d.xr];e.t=xRoll(e.k,e.t);e.ok=false;atlTouch(x);saveAtl();return atlRe('[data-xr="'+d.xr+'"]')}
+    if(d.fadd)return fPick(x,+d.fadd);
+    if('fmulti' in d)return fPick(x,null);
+    if(d.fview)return fView(x,+d.fview);
+    if('blatt' in d)return blatt(x);
     if('pause' in d){x.pause=!x.pause;atlTouch(x);saveAtl();toast(x.pause?'Pausiert. Es wartet auf dich.':'Weiter geht’s');return atlRe('[data-pause]')}
     if('reopen' in d){x.done=null;atlTouch(x);saveAtl();return atlRe('[data-pause]')}
     if('drop' in d){
       if(!d.sure){d.sure='1';b.textContent='Wirklich? Nochmal tippen';clearTimeout(atlT);atlT=setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=x.done?'Werk löschen':'Aufgeben'}},4000);return}
-      ATL.p=ATL.p.filter(y=>y!==x);saveAtl();if(entryOf('a:'+x.id)){BOOK=BOOK.filter(e=>e.id!=='a:'+x.id);saveBook()}toast(x.done?'Werk gelöscht':'Meisterstück beendet');return atlGo({});
+      [...FDB.keys].filter(k=>k.startsWith(x.id+'/')).forEach(fDelKey);ATL.p=ATL.p.filter(y=>y!==x);saveAtl();if(entryOf('a:'+x.id)){BOOK=BOOK.filter(e=>e.id!=='a:'+x.id);saveBook()}toast(x.done?'Werk gelöscht':'Meisterstück beendet');return atlGo({});
     }
-    if(d.ldel){x.list.splice(+d.ldel,1);atlTouch(x);saveAtl();return atlRe('[data-ladd] input')}
+    if(d.ldel){fDelKey(fk(x,x.list[+d.ldel]));x.list.splice(+d.ldel,1);atlTouch(x);saveAtl();return atlRe('[data-ladd] input')}
     if(d.up||d.dn){const k=+(d.up||d.dn),idx=x.list.map((b2,j)=>b2.ok?j:-1).filter(j=>j>=0),q=idx.indexOf(k),o=d.up?idx[q-1]:idx[q+1];
       if(o==null)return;[x.list[k],x.list[o]]=[x.list[o],x.list[k]];atlTouch(x);saveAtl();return atlRe('[data-'+(d.up?'up':'dn')+'="'+o+'"]')}
     if('finish' in d){const m=msOf(x);x.done=TODAY;x.ph=4;atlTouch(x);saveAtl();
@@ -2408,7 +2559,7 @@ function atlEvents(){
       if(ex){ex.own=own;atlTouch(ex);saveAtl();toast('Gespeichert');return atlGo({pid:ex.id})}
       const x2={id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),s:'eig',own,start:TODAY,upd:TODAY,ph:0,pause:false,chk:{},n:{},list:[],wt:'',wx:'',done:null};ATL.p.push(x2);saveAtl();toast('Viel Freude mit deinem Meisterstück');return atlGo({pid:x2.id})}
     const f=e.target.closest('[data-ladd]'),x=atlCur();if(!f||!x)return;e.preventDefault();
-    const v=f.querySelector('input').value.trim();if(!v)return;x.list.push({t:v.slice(0,120),ok:false});if(!x.chk['3.0'])x.chk['3.0']=true;atlTouch(x);saveAtl();atlRe('[data-ladd] input');
+    const v=f.querySelector('input').value.trim();if(!v)return;x.list.push({id:rid(),t:v.slice(0,120),ok:false});if(!x.chk['3.0'])x.chk['3.0']=true;atlTouch(x);saveAtl();atlRe('[data-ladd] input');
   });
 }
 
@@ -2671,7 +2822,7 @@ function renderBook(){
   }).join(''):'<li class="about">Noch keine Einträge. Schaff deine erste Quest und tipp auf „Geschafft“.</li>';
 }
 function showDlg(d){if(d.showModal)d.showModal();else d.setAttribute('open','')}
-function openBook(){renderBook();showDlg($('book'));$('book').scrollTop=0}
+function openBook(){renderBook();bkfShow();showDlg($('book'));$('book').scrollTop=0}
 // --- Geschafft
 const QS=['Welches Bild ist dein liebstes, und warum?','Was hast du gesehen, das dir sonst entgangen wäre?','Was war schwerer als gedacht?','Welches Bild hättest du fast nicht gemacht?','Was würdest du beim nächsten Mal anders machen?','Welcher Moment ist dir geblieben, mit oder ohne Bild?','Was hat die Einschränkung mit dir gemacht?','Wo hast du am längsten gestanden, und warum?','Welches Bild überrascht dich selbst?','Was hast du über Licht gelernt?','Welches Detail ist dir erst später aufgefallen?','Mit welchem Wort würdest du die Bilder beschreiben?'];
 let pend=null,qi=0,QL=QS;
@@ -2722,7 +2873,7 @@ $('entries').addEventListener('click',e=>{
   if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='Löschen?';setTimeout(()=>{if(b.isConnected){b.classList.remove('armed');b.textContent='×'}},3500);return}
   BOOK=BOOK.filter(x=>x.id!==b.dataset.delentry);saveBook();renderBook();render(false);toast('Eintrag gelöscht');
 });
-function backupData(){return JSON.stringify({app:'ArtDeRocks Photo Quest',v:1,saved:TODAY,book:BOOK,gear,atelier:ATL},null,1)}
+function backupData(){const o={app:'ArtDeRocks Photo Quest',v:1,saved:TODAY,book:BOOK,gear,atelier:ATL};if($('bkFotos').checked&&BKF)o.fotos=BKF;return JSON.stringify(o,null,1)}
 function plainDownload(data,name){
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Sicherung gespeichert')}
   catch(e){navigator.clipboard.writeText(data).then(()=>toast('Sicherung als Text kopiert'),()=>toast('Speichern ist hier nicht möglich'))}
@@ -2749,13 +2900,14 @@ $('bkLoad').addEventListener('change',async e=>{
     let n=0;for(const x of o.book){if(!x||!x.id||!x.d||!Array.isArray(x.rows)||![0,1,2,3,4,5].includes(x.lv))continue;const old=entryOf(x.id);if(!old||x.lv>old.lv){BOOK=withEntry(BOOK,x);n++}}
     saveBook();
     n+=atlMerge(o.atelier);
+    if(o.fotos&&typeof o.fotos==='object')n+=await fImport(o.fotos);
     if(!gear&&o.gear){applyGear(normGear(o.gear))}
     renderBook();render(false);toast(n?n+(n===1?' Eintrag übernommen':' Einträge übernommen'):'Nichts Neues in der Sicherung');
   }catch(err){toast('Diese Datei ist keine Gipfelbuch-Sicherung')}
 });
 // --- Modi
 $('modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;st.mode=b.dataset.m;if(st.mode==='learn')delete st.lesson;if(st.mode==='atelier')st.atl={};save();render(true);window.scrollTo({top:0})});
-atlEvents();
+atlEvents();fEvents();
 $('days').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b||b.disabled)return;wday=+b.dataset.day;render(true)});
 // --- Heute dabei
 function tools(){const g=gear;if(!g)return[];const t=[];if(g.handy)t.push({id:'h',n:'Handy'});if(g.kamera)g.cams.forEach((c,i,a)=>t.push({id:'c'+i,n:camName(c,i,a)}));return t}
