@@ -581,6 +581,118 @@ summary.mi{list-style:none}
 .mtext #stats{margin-top:8px}
 .mver{margin:14px 0 0;padding-top:12px;border-top:1px dashed #cfc6b3;font:400 19px/1.35 var(--note);color:var(--soft)}
 @media(hover:hover){.mi:hover b{color:var(--acc)}}
+
+/* ===== v26 Atelier (Meisterstück) */
+.tabs button[data-m=atelier]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cdefs%3E%3Cfilter id='p' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09' numOctaves='2' seed='5'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='2' xChannelSelector='R' yChannelSelector='G' result='d'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' seed='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1 1.4'/%3E%3CfeComposite in='d' operator='in'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23p)'%3E%3Cpath d='M5.5 4.5h13v9.5h-13z'/%3E%3Cpath d='M8.3 7.5c1.6 2 2.6 2.3 4 1.2s2.6-.9 3.5.9'/%3E%3Cpath d='M9 14 6.5 21.5M15 14l2.5 7.5M12 14v5M12 2.5v2'/%3E%3C/g%3E%3C/svg%3E")}
+.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:420px){.tabs button{font-size:14px!important;letter-spacing:-.1px}}
+#atl,.werkpanel{display:none}
+body[data-mode=atelier] #atl,body[data-mode=atelier] .werkpanel{display:block}
+body[data-mode=atelier] .col>.card:not(#atl),body[data-mode=atelier] .wetter,body[data-mode=atelier] .carry,body[data-mode=atelier] .ctrl,body[data-mode=atelier] .histpanel{display:none!important}
+body[data-mode=atelier] .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+body[data-mode=atelier] footer{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}
+#atl svg{filter:url(#pqp);overflow:visible}
+.atlintro{margin:12px 0 0;font-size:15px}
+.ah{font:400 27px/1.1 var(--note);display:inline-block;padding:0 14px 6px 0;margin:28px 0 4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5 C 30 2, 70 2, 99 3 C 70 5, 30 6, 4 7Z' fill='%231e788c'/%3E%3C/svg%3E") no-repeat 0 100%/100% 5px}
+.alist{list-style:none;margin:0;padding:0}
+.alist>li{border-bottom:1px dashed #cfc6b3}
+.alist>li:last-child{border-bottom:0}
+.acard{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) 16px;gap:12px;align-items:start;padding:14px 0;color:var(--ink)}
+.acard:focus-visible,.atlback:focus-visible,.wlist button:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.anr{font:400 22px/1.15 var(--note);color:var(--acc)}
+.abody b{display:block;font:600 17px/1.3 Inter,system-ui,sans-serif}
+.abody small{display:block;font-size:14px;line-height:1.4;color:var(--soft);margin-top:2px}
+.ac{display:block;font-size:15px;line-height:1.45;margin-top:6px}
+.ago{font:400 24px/1 var(--note);color:var(--acc);align-self:center;text-align:center}
+@media(hover:hover){.acard:hover b{color:var(--acc)}}
+.pdots{display:flex;gap:5px;margin-top:8px}
+.pdots i{display:block;width:10px;height:10px;border-radius:50%;border:1.4px solid #9b9384;box-sizing:border-box}
+.pdots i.on{background:var(--acc);border-color:var(--acc)}
+.pdots i.cur{border:2px solid var(--acc)}
+.atlback{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:2px;font:400 22px/1 var(--note);color:var(--acc);padding:6px 6px 6px 0;margin:-6px 0 8px}
+.atlback svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.plist{margin:6px 0 14px;padding-left:22px}
+.plist li{padding:5px 0;font-size:15px;line-height:1.45}
+.plist b{display:block;font:600 16px/1.3 Inter,system-ui,sans-serif}
+.plist span{color:var(--soft)}
+.abtn{width:100%;margin-top:16px}
+.abtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ameta{font:400 19px/1.3 var(--note);color:var(--soft);margin:12px 0 0}
+.phases{margin-top:10px;border-top:1px solid var(--line)}
+.aph{border-bottom:1px dashed #cfc6b3}
+.aph>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:32px minmax(0,1fr) 20px;gap:12px;align-items:center;padding:14px 0}
+.aph>summary::-webkit-details-marker{display:none}
+.aph>summary::after{content:"+";font:400 26px/1 var(--note);color:var(--acc);text-align:center}
+.aph[open]>summary::after{content:"–"}
+.aph>summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+.pn{width:30px;height:30px;border-radius:50%;border:1.6px solid var(--ink);display:grid;place-items:center;font:600 14px/1 Inter,system-ui,sans-serif;box-sizing:border-box}
+.aph.done .pn{background:var(--acc);border-color:var(--acc);color:#fff}
+.pn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pt b{display:block;font:600 17px/1.25 Inter,system-ui,sans-serif}
+.pt small{display:block;font-size:13px;color:var(--soft);margin-top:1px}
+.pb{padding:0 0 20px 44px}
+@media(max-width:560px){.pb{padding-left:0}}
+.ptip{margin:12px 0 8px;padding:10px 12px;background:rgba(30,120,140,.07);border-left:3px solid var(--acc);font-size:15px;line-height:1.45}
+.ptip span{display:block;font:400 19px/1.1 var(--note);color:var(--acc);margin-bottom:3px}
+.steps{list-style:none;margin:6px 0 2px;padding:0}
+.steps .chk{min-height:40px;line-height:1.35}
+.nlab{display:block;font:400 21px/1.2 var(--note);margin:14px 0 4px}
+.ah4{font:400 21px/1.2 var(--note);margin:18px 0 4px}
+#atl .idea+.about{margin-top:8px}
+.blist{list-style:none;margin:2px 0;padding:0}
+.blist li{display:flex;align-items:center;gap:6px;border-bottom:1px dashed #e0d8c6;min-height:44px}
+.blist .chk{flex:1;min-width:0;min-height:40px}
+.blist .chk span,.blist .on{overflow-wrap:anywhere}
+.blist .on{flex:1;min-width:0;font-size:16px}
+.blist li.ok .chk span{text-decoration:line-through;text-decoration-color:var(--acc);text-decoration-thickness:2px;color:var(--soft)}
+.blist.ord{counter-reset:o;padding-left:0}
+.blist.ord li::before{counter-increment:o;content:counter(o) ".";font:400 20px/1 var(--note);color:var(--acc);min-width:22px}
+.ib.sm{width:36px;height:36px;flex:none}
+.ib.sm svg{width:18px;height:18px}
+.ib.sm:disabled{opacity:.25}
+.badd{display:flex;gap:10px;align-items:center;margin-top:10px}
+#atl input[type=text]{min-width:0;font:400 16px/1.3 Inter,system-ui,sans-serif;padding:10px 12px;border:1px solid #cfc6b3;border-radius:6px;background:var(--bg);color:var(--ink);box-sizing:border-box}
+.badd input{flex:1}
+#awt{display:block;width:100%}
+#atl input[type=text]:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 2px rgba(30,120,140,.18)}
+#atl textarea{width:100%;box-sizing:border-box}
+.aacts{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px}
+.adel{color:#9a3b2b!important}
+.werk{margin:18px 0 6px;padding:16px 18px 14px;background:var(--bg);box-shadow:0 1px 1px rgba(60,45,20,.12),0 6px 14px rgba(60,45,20,.08);transform:rotate(-.4deg)}
+.wk{font:400 19px/1.1 var(--note);color:var(--acc);margin:0}
+.wt{font:400 38px/1.1 var(--hand);margin:6px 0 8px}
+.wx{font-size:16px;line-height:1.5;margin:0 0 6px;white-space:pre-line}
+.wl{margin:6px 0 0;padding-left:22px;font-size:15px;line-height:1.5;color:var(--soft)}
+.wlist{list-style:none;margin:0;padding:0}
+.wlist button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:10px 0 12px;border-bottom:1px dashed #cfc6b3;color:var(--ink)}
+.wlist li:last-child button{border-bottom:0}
+.wlist b{display:block;font:400 28px/1.15 var(--hand)}
+.wlist small{display:block;font-size:13px;line-height:1.4;color:var(--soft);margin-top:2px}
+
+/* ===== v27 Atelier: eigenes Meisterstück + Würfel-Ideen */
+.acard.own .anr{font-size:19px}
+.acard.own{border-top:0}
+.ownf{margin-top:6px}
+.ownf .nlab small{font:400 13px/1 Inter,system-ui,sans-serif;color:var(--soft)}
+#ot{display:block;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.chip{border:1px solid #cfc6b3;background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:38px;font:400 15px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.steps .chk{align-items:flex-start;padding:5px 0}
+.steps .chk input{margin-top:0}
+.aacts{gap:10px 12px}
+.xlist{list-style:none;margin:4px 0 0;padding:0}
+.xlist>li{border-bottom:1px dashed #e0d8c6;padding:6px 0 10px}
+.xh{display:flex;align-items:center;gap:6px}
+.xh .chk{flex:1;min-width:0;align-items:flex-start}
+.xh .chk input{margin-top:3px}
+.xh .chk small{display:block;font:400 18px/1.1 var(--note);color:var(--acc)}
+.xh .chk b{display:block;font:600 16px/1.3 Inter,system-ui,sans-serif}
+.xlist li.ok .chk b{text-decoration:line-through;text-decoration-color:var(--acc);text-decoration-thickness:2px;color:var(--soft)}
+.xd{margin:2px 0 0 34px;font-size:15px;line-height:1.45;color:var(--soft)}
+.xlist .tip{margin-left:34px}
+.ib.sm svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -610,6 +722,7 @@ summary.mi{list-style:none}
       <button type="button" role="tab" data-m="day">Heute</button>
       <button type="button" role="tab" data-m="month">Monat</button>
       <button type="button" role="tab" data-m="learn">Lernen</button>
+      <button type="button" role="tab" data-m="atelier">Atelier</button>
     </div>
   </div>
   <div class="wetter" id="wetter" role="group" aria-label="Wetter heute"></div>
@@ -628,6 +741,7 @@ summary.mi{list-style:none}
     <ul class="rows" id="rows"></ul>
     <div class="donebar" id="donebar"></div>
   </section>
+  <section class="card atl" id="atl" aria-live="polite"><span class="tape" aria-hidden="true"></span><div id="atlIn"></div></section>
   </div>
 
   <aside class="side">
@@ -654,6 +768,10 @@ summary.mi{list-style:none}
       <p class="about" id="gearSum"></p>
       <button class="copy gearchg" id="gearOpen2" type="button">Ausrüstung einstellen</button>
     </div>
+    <div class="panel werkpanel">
+      <h2>Meine Werke</h2>
+      <div id="werke"></div>
+    </div>
     <div class="panel histpanel">
       <h2>Zuletzt gewürfelt</h2>
       <ul class="hist" id="hist"></ul>
@@ -667,13 +785,13 @@ summary.mi{list-style:none}
     <ul class="mlist">
       <li><button type="button" class="mi" id="gearOpen" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>Ausrüstung</b><small>Handy, Kameras, Objektive, Blitz</small></span><i aria-hidden="true">›</i></button></li>
       <li><details class="mhow"><summary class="mi"><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6c.2-1.5 1.3-2.3 2.6-2.3 1.4 0 2.5.9 2.5 2.2 0 1.9-2.6 2-2.6 3.9"/><path d="M12.1 16.3v.4"/></svg><span><b>So funktioniert’s</b><small>Würfeln, Heute, Monat, Lernen, Stempel</small></span><i aria-hidden="true">+</i></summary>
-        <div class="mtext"><p class="about"><strong>Würfeln</strong> gibt dir eine neue Aufgabe. Mit dem <strong>Schloss</strong> behältst du einen Baustein, der Rest wird neu gewürfelt. Die Anzahl stellst du mit <strong>−</strong> und <strong>+</strong> selbst ein, sie bleibt dann beim nächsten Würfeln. <strong>Heute</strong> ist die Tagesaufgabe, für alle gleich. <strong>Monat</strong> ist ein großes Thema mit zwölf Ideen, ganz ohne Zeitdruck. <strong>Lernen</strong> ist ein Weg in 18 Schritten für den Einstieg: Licht, Bildaufbau, Perspektive, Brennweite, Schärfe und kleine Bildgeschichten. Die nächste Aufgabe öffnet sich, wenn du die vorige geschafft hast.</p>
+        <div class="mtext"><p class="about"><strong>Würfeln</strong> gibt dir eine neue Aufgabe. Mit dem <strong>Schloss</strong> behältst du einen Baustein, der Rest wird neu gewürfelt. Die Anzahl stellst du mit <strong>−</strong> und <strong>+</strong> selbst ein, sie bleibt dann beim nächsten Würfeln. <strong>Heute</strong> ist die Tagesaufgabe, für alle gleich. <strong>Monat</strong> ist ein großes Thema mit zwölf Ideen, ganz ohne Zeitdruck. <strong>Lernen</strong> ist ein Weg in 18 Schritten für den Einstieg: Licht, Bildaufbau, Perspektive, Brennweite, Schärfe und kleine Bildgeschichten. Die nächste Aufgabe öffnet sich, wenn du die vorige geschafft hast. Im <strong>Atelier</strong> arbeitest du an einem Meisterstück: einer Serie über Wochen, in fünf Phasen, ohne Zeitdruck. Du kannst eins der vorbereiteten Meisterstücke nehmen oder dir ein eigenes ausdenken. In der Experiment-Phase helfen dir Würfel-Ideen. Fertige Werke hängen in „Meine Werke“.</p>
       <p class="about" style="margin-top:8px">Geschafft? Tipp auf <strong>Geschafft</strong>, beantworte eine kurze Frage und hol dir den Stempel fürs Gipfelbuch: Bronze für Leicht, Silber für Mittel, Gold für Knifflig, Grün für den Lernpfad. Keine Punkte, keine Rangliste.</p>
       <p class="about" id="stats"></p></div>
       </details></li>
       <li><button type="button" class="mi" id="privOpen2" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M12 3.5 5 6.3v5.2c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6.3z"/><path d="M9.2 12.2l2 2 3.7-4"/></svg><span><b>Datenschutz</b><small>Was mit deinen Angaben passiert</small></span><i aria-hidden="true">›</i></button></li>
     </ul>
-    <p class="mver">ArtDeRocks Photo Quest · Origins<br>Version 25 · Stand 6. Dezember 2026</p>
+    <p class="mver">ArtDeRocks Photo Quest · Origins<br>Version 27 · Stand 10. Dezember 2026</p>
   </form>
 </dialog>
 <dialog id="priv" aria-labelledby="privT">
@@ -764,7 +882,7 @@ summary.mi{list-style:none}
 <script>
 {
 // ===== Speichern: auf dem Gerät und (in Claude) im eigenen Claude-Konto, damit nichts verloren geht und Mac + iPhone gleich sind
-const SYNC_KEYS=['fq-state2','fq-gear','fq-gear-asked','fq-book','fq-carry','fq-wetter'];
+const SYNC_KEYS=['fq-state2','fq-gear','fq-gear-asked','fq-book','fq-carry','fq-wetter','fq-atelier'];
 let CCOL=null,cTimer=null,cBusy=false,cFails=0,BOOT=true;const CPEND=new Set();
 const LS=(()=>{
   const mem={};let ok=true;try{localStorage.setItem('fq-probe','1');localStorage.removeItem('fq-probe')}catch(e){ok=false}
@@ -1721,6 +1839,7 @@ function render(anim){
   const Q=curQ();
   if(Q.m==='month'){renderMonth(Q,anim);renderMode(Q);renderMini();return}
   if(Q.m==='learn'){renderLearn(Q,anim);renderMode(Q);renderMini();return}
+  if(Q.m==='atelier'){renderAtelier();renderMode(Q);renderMini();return}
   const g=k=>{const r=Q.rows.find(x=>x.k===k);return r?item(r):null};
   const an=g('anzahl'),th=g('thema'),fb=g('farbe'),rg=g('regel'),bw=g('brennweite');
   document.getElementById('count').textContent=Q.m==='day'?'Heute, '+dlong(TODAY)+' · '+an.t:Q.m==='week'?'Woche '+isoWeek(today)+' · '+WDL[Q.di]+' · '+an.t:an.t;
@@ -2033,12 +2152,13 @@ function curQ(){
   if(m==='day')return{m,lv,rows:sQuest('d'+TODAY,lv,[]),id:'d:'+TODAY,fixed:true};
   if(m==='month'||m==='week')return{m:'month',lv:0,rows:[],id:'m:'+MKEY,fixed:true};
   if(m==='learn'){const li=lpIdx();return{m,lv:4,rows:[],id:lpId(li),li,fixed:true}}
+  if(m==='atelier')return{m,lv:5,rows:[],id:'atl',fixed:true};
   return{m:'free',lv,rows:st.rows,id:'f:'+st.rows.map(r=>r.k+'='+item(r).t).sort().join('|'),fixed:false};
 }
 ICON.check='<svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"/></svg>';
 ICON.next='<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
-const LVN={1:'Leicht',2:'Mittel',3:'Knifflig'},MODEN={free:'Gewürfelt',day:'Tagesaufgabe',week:'Wochen-Quest',month:'Monatsthema',learn:'Lernpfad'};
-const MEDAL={0:{n:'Monats',f:'#a9d3dc',r:'#1e6b7c'},1:{n:'Bronze',f:'#b7834f',r:'#7a5027'},2:{n:'Silber',f:'#bcc4cb',r:'#68737d'},3:{n:'Gold',f:'#d9b062',r:'#8f6a26'},4:{n:'Lern',f:'#a9d4b2',r:'#2f6e43'}};
+const LVN={1:'Leicht',2:'Mittel',3:'Knifflig'},MODEN={free:'Gewürfelt',day:'Tagesaufgabe',week:'Wochen-Quest',month:'Monatsthema',learn:'Lernpfad',atelier:'Meisterstück'};
+const MEDAL={5:{n:'Meisterstück',f:'#cf7a5c',r:'#7b2f1d'},0:{n:'Monats',f:'#a9d3dc',r:'#1e6b7c'},1:{n:'Bronze',f:'#b7834f',r:'#7a5027'},2:{n:'Silber',f:'#bcc4cb',r:'#68737d'},3:{n:'Gold',f:'#d9b062',r:'#8f6a26'},4:{n:'Lern',f:'#a9d4b2',r:'#2f6e43'}};
 function stamp(lv){const m=MEDAL[lv]||MEDAL[1];return '<svg class="stamp" viewBox="0 0 64 64" role="img" aria-label="'+m.n+'-Stempel"><circle cx="32" cy="32" r="30.5" fill="'+m.f+'"/><circle cx="32" cy="32" r="26" fill="none" stroke="'+m.r+'" stroke-width="1.6" stroke-dasharray="2.3 2.4"/><path d="M12.5 43.5 22.5 30.5l5 5.2 7.5-12.2 9.4 12.4 3.6-3.9 5.5 11.5z" fill="'+m.r+'"/><path d="M35 23.5l3 4.1-1.9-.5-1.6 1.6-1.4-1z" fill="'+m.f+'"/>'+(lv===3?'<circle cx="46.5" cy="19.5" r="3.4" fill="'+m.r+'"/>':lv===2?'<path d="M15 47h34" stroke="'+m.r+'" stroke-width="1.6"/>':'')+'</svg>'}
 const IC={
  grund:'<path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.3V16c3.5 2.4 8.5 2.4 12 0v-4.7"/><path d="M22 9.5V15"/>',
@@ -2069,6 +2189,229 @@ const IC={
 let BOOK=[];
 try{const b=JSON.parse(LS.getItem('fq-book')||'null');if(b&&Array.isArray(b.done))BOOK=b.done.filter(e=>e&&e.id&&e.d&&Array.isArray(e.rows))}catch(e){}
 const saveBook=()=>{try{LS.setItem('fq-book',JSON.stringify({v:1,done:BOOK}))}catch(e){toast('Speichern hat nicht geklappt')}};
+// ===== Atelier: Meisterstücke (v26) – Serien über Wochen, fünf Phasen, ohne Zeit und ohne Bewertung
+const MS=[
+ {n:'001',t:'Wenn die Welt verstummt',g:'Fine Art / Urban',b:'6–10',
+  c:'Erschaffe eine Serie über die Stille an Orten, die normalerweise voller Leben sind.',
+  x:'Ein leerer Bahnsteig, ein Spielplatz im Regen, ein Marktplatz früh um sechs. Nicht die Leere ist das Motiv, sondern das Leben, das gerade fehlt.',
+  p:['Woran merkt man, dass hier sonst Leben ist? An Spuren, Stühlen, Schildern?',
+     'Geh hin, wenn niemand da ist: früh am Morgen, sonntags, bei Regen.',
+     'Probier viel Raum um ein kleines Detail. Und eine lange Belichtung, in der Menschen verschwinden.',
+     'Achte auf Ruhe im Bild: klare Linien, wenige Farben, kein Gewusel.',
+     'Fang mit dem weitesten Bild an und hör mit dem stillsten Detail auf.']},
+ {n:'002',t:'Spuren',g:'Detail / Dokumentar',b:'6–9',
+  c:'Zeige, was Menschen hinterlassen, ohne dass ein Mensch im Bild ist.',
+  x:'Fußabdrücke im Schnee, ein abgegriffenes Geländer, Kaffeeringe auf dem Tisch. Jede Spur erzählt von jemandem, der gerade nicht da ist.',
+  p:['Welche Geschichte sollen deine Spuren erzählen: Alltag, Abschied, Arbeit?',
+     'Schau nach unten und auf Dinge, die oft berührt werden: Klinken, Stufen, Bänke.',
+     'Licht von der Seite macht Abnutzung und Abdrücke sichtbar.',
+     'Geh nah ran, aber lass erkennbar, was die Spur ist.',
+     'Ordne die Bilder wie einen Tagesablauf oder wie einen Weg.']},
+ {n:'003',t:'Der Heimweg',g:'Street / Persönlich',b:'8–12',
+  c:'Fotografiere einen Weg, den du oft gehst, so, als würdest du ihn zum ersten Mal sehen.',
+  x:'Der Weg zur Arbeit, zum Bäcker, nach Hause. Gerade weil du ihn kennst, siehst du ihn kaum noch. Diese Serie ändert das.',
+  p:['Was bedeutet dir dieser Weg: Ankommen, Pflicht, Pause?',
+     'Geh ihn einmal ohne zu fotografieren und notiere fünf Stellen, die dir nie aufgefallen sind.',
+     'Probier andere Tageszeiten und einmal den Blick zurück statt nach vorn.',
+     'Fotografiere in der Reihenfolge des Weges, vom Losgehen bis zum Ankommen.',
+     'Die Reihenfolge des Weges ist deine Geschichte. Das letzte Bild ist das Ankommen.']},
+ {n:'004',t:'Hinter Fenstern',g:'Urban / Stimmung',b:'6–9',
+  c:'Erzähle mit Fenstern: als Rahmen, als Grenze, als Bühne.',
+  x:'Fenster trennen drinnen und draußen, sie zeigen und verbergen. Von außen hinein oder von innen hinaus, beides zählt. Fotografiere keine Menschen in ihren Wohnungen.',
+  p:['Was soll das Fenster sein: Sehnsucht, Schutz, Neugier?',
+     'Schaufenster, Cafés, Zugfenster, dein eigenes Fenster bei Regen.',
+     'Spiel mit Spiegelungen: Was draußen ist, legt sich auf das, was drinnen ist.',
+     'Nimm den Rahmen ernst: Fensterkreuz und Kanten gehören zum Bild.',
+     'Wechsle zwischen drinnen und draußen, oder bleib konsequent auf einer Seite.']},
+ {n:'005',t:'Blau',g:'Farbe / Abstrakt',b:'6–9',
+  c:'Eine Serie, die nur von einer Farbe zusammengehalten wird.',
+  x:'Türen, Himmel, Planen, Schatten im Schnee. Die Motive dürfen völlig verschieden sein. Blau ist der Faden.',
+  p:['Welches Blau meinst du: kühl und ruhig, kräftig und laut, oder blaue Stunde?',
+     'Sammle eine Woche lang jedes Blau, das dir begegnet, erst mal nur als Notiz.',
+     'Mal füllt Blau das ganze Bild, mal ist es nur ein kleiner Fleck. Was wirkt stärker?',
+     'Bleib bei einer Lichtstimmung, damit das Blau von Bild zu Bild zusammenpasst.',
+     'Ordne von hell nach dunkel oder von wenig nach viel Blau.']},
+ {n:'006',t:'Vergessene Dinge',g:'Stillleben / Fine Art',b:'6–8',
+  c:'Fotografiere Gegenstände, die niemand mehr beachtet.',
+  x:'Der Schlüssel ohne Schloss, die Kiste im Keller, der Handschuh auf dem Zaun. Gib ihnen das Bild, das sie nie bekommen haben.',
+  p:['Sollen die Dinge traurig wirken, würdevoll oder komisch?',
+     'Schubladen, Dachböden, Flohmärkte, Straßenränder.',
+     'Probier einfaches Licht vom Fenster und einen ruhigen Hintergrund.',
+     'Ein Ding pro Bild. Lass es liegen, wie du es gefunden hast, oder setz es bewusst in Szene.',
+     'Gleicher Ausschnitt und gleiches Licht machen aus Einzelstücken eine Sammlung.']},
+ {n:'007',t:'Ein Ort, vier Lichter',g:'Landschaft / Licht',b:'4–8',
+  c:'Fotografiere denselben Ort in verschiedenen Lichtstimmungen.',
+  x:'Morgens, mittags, zur blauen Stunde, bei Nebel oder Regen. Der Ort bleibt, das Licht erzählt.',
+  p:['Was soll sich verändern: die Stimmung, die Farben, die Formen?',
+     'Such einen Ort, den du leicht und oft erreichst. Notiere, woher das Licht zu welcher Zeit kommt.',
+     'Probier mehrere Standpunkte und entscheide dich dann für einen.',
+     'Merk dir Standort und Ausschnitt genau, damit alle Bilder vergleichbar sind.',
+     'Zeig die Bilder als Reihe, in der Reihenfolge des Tages oder des Jahres.']},
+ {n:'008',t:'Hände bei der Arbeit',g:'Porträt / Reportage',b:'6–10',
+  c:'Erzähle von Menschen nur über ihre Hände.',
+  x:'Hände, die backen, reparieren, malen, Kaffee machen. Frag vorher, ob du fotografieren darfst, und zeig die Bilder gern danach.',
+  p:['Was sollen die Hände erzählen: Kraft, Können, Geduld, Zärtlichkeit?',
+     'Wer arbeitet mit den Händen? Frag Familie, Freunde, Menschen im Viertel.',
+     'Geh ganz nah ran, und probier auch, das Werkzeug mit ins Bild zu nehmen.',
+     'Fotografiere während der Arbeit, nicht gestellt. Viele Bilder, dann ist eins richtig.',
+     'Wechsle zwischen ganz nah und etwas weiter, damit man die Arbeit versteht.']}
+];
+const PH=[
+ {n:'Vision',i:'Entwickle deine eigene Bildidee und überleg, was sie beim Anschauen auslösen soll.',s:['Drei Wörter: Was soll man beim Anschauen fühlen?','Ein Satz: „Mein Werk zeigt …“'],ph:'Drei Wörter, ein Satz, erste Bilder im Kopf …'},
+ {n:'Entdeckung',i:'Erkunde Motive, Orte und Lichtstimmungen. Noch ganz ohne Druck.',s:['Drei Orte oder Motive notieren','Herausfinden, wann das Licht dort passt'],ph:'Orte, Uhrzeiten, Licht …'},
+ {n:'Experiment',i:'Probier Perspektiven, Licht, Farben und Bildaufbau aus. Fehler sind hier ausdrücklich erlaubt.',s:['Die drei Würfel-Ideen ausprobieren','Notieren, was funktioniert hat und was nicht'],ph:'Was hat funktioniert, was nicht?'},
+ {n:'Erschaffung',i:'Jetzt machst du gezielt die Bilder für dein Werk.',s:['Eine Bildliste anlegen','Gezielt fotografieren und abhaken'],ph:'Gedanken während der Aufnahmen …'},
+ {n:'Ausstellung',i:'Wähle aus, bring die Bilder in eine Reihenfolge und gib deinem Werk einen Namen.',s:null}
+];
+const OWNTIPS=['Was ist der Kern deiner Idee? Wenn du ihn nicht in einem Satz sagen kannst, ist er vielleicht noch zu groß.',
+ 'Sammle mehr Orte und Motive, als du brauchst. Aussortieren kommt später.',
+ 'Die Würfel-Ideen unten holen dich aus deinen Gewohnheiten. Nicht jede muss passen.',
+ 'Halte Licht, Farbe oder Ausschnitt ähnlich, damit die Bilder zusammengehören.',
+ 'Ein starkes erstes und ein ruhiges letztes Bild halten eine Serie zusammen.'];
+const GENRES=['Street','Fine Art','Urban','Landschaft','Natur','Porträt','Reportage','Dokumentar','Detail','Architektur','Stillleben','Farbe / Abstrakt','Persönlich'];
+const BZ=['3–5','6–9','8–12','10–15'];
+const XK=[['blick','Perspektive'],['licht','Licht'],['technik','Technik']];
+function xPool(k){return cat(k).items.filter(it=>gearOk(it)&&(!it.s||it.s.includes(month)))}
+function xRoll(k,not){const p=xPool(k).filter(it=>it.t!==not);return(p.length?pick(p):cat(k).items[0]).t}
+function xItem(e){return cat(e.k).items.find(it=>it.t===e.t)}
+function xEnsure(x){let ch=false;if(!Array.isArray(x.exp)||x.exp.length!==3){x.exp=XK.map(([k])=>({k,t:xRoll(k),ok:false}));ch=true}
+  x.exp.forEach(e=>{if(!xItem(e)){e.t=xRoll(e.k);e.ok=false;ch=true}});if(ch)saveAtl()}
+const phSteps=(x,i)=>i===4?['Die stärksten Bilder auswählen ('+msOf(x).b+')','Eine Reihenfolge festlegen','Titel und kurzen Text schreiben']:PH[i].s;
+let ATL={v:1,p:[]};
+function atlNorm(x){if(x&&x.s==='eig'&&!(x.own&&typeof x.own.t==='string'))return null;return x&&typeof x.id==='string'&&typeof x.s==='string'?Object.assign({start:TODAY,upd:TODAY,ph:0,pause:false,chk:{},n:{},list:[],wt:'',wx:'',done:null},x):null}
+function loadAtl(){try{const o=JSON.parse(LS.getItem('fq-atelier')||'null');ATL={v:1,p:o&&Array.isArray(o.p)?o.p.map(atlNorm).filter(Boolean):[]}}catch(e){ATL={v:1,p:[]}}}
+loadAtl();
+const saveAtl=()=>{try{LS.setItem('fq-atelier',JSON.stringify(ATL))}catch(e){toast('Speichern hat nicht geklappt')}};
+function atlMerge(o){if(!o||!Array.isArray(o.p))return 0;let n=0;for(const y of o.p.map(atlNorm).filter(Boolean)){const i=ATL.p.findIndex(x=>x.id===y.id);if(i<0){ATL.p.push(y);n++}else if((y.upd||'')>(ATL.p[i].upd||'')){ATL.p[i]=y;n++}}if(n)saveAtl();return n}
+const msOf=x=>{if(x.s==='eig'){const o=x.own;return{n:'',own:true,t:o.t,g:o.g||'Eigenes Thema',b:o.b||'6–9',c:o.c||'',x:'',p:OWNTIPS}}return MS.find(m=>m.n===x.s)||MS[0]};
+const msLabel=m=>m.own?'Eigenes Meisterstück':'Meisterstück '+m.n;
+const prj=id=>ATL.p.find(x=>x.id===id);
+const phCnt=(x,i)=>phSteps(x,i).filter((_,j)=>x.chk[i+'.'+j]).length;
+const phDone=(x,i)=>phCnt(x,i)===phSteps(x,i).length;
+const atlV=()=>st.atl||(st.atl={});
+function dots5(x){return '<span class="pdots" aria-hidden="true">'+PH.map((_,i)=>'<i class="'+(phDone(x,i)?'on':i===x.ph?'cur':'')+'"></i>').join('')+'</span>'}
+const XSVG='<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M7 7l10 10M17 7 7 17"/></svg>';
+const UPSVG='<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M6.5 14.5 12 9l5.5 5.5"/></svg>';
+const DNSVG='<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M6.5 9.5 12 15l5.5-5.5"/></svg>';
+function atlHead(m){return '<button class="atlback" type="button" data-home><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M14.5 6 8.5 12l6 6"/></svg>Atelier</button><p class="count">'+msLabel(m)+' · '+esc(m.g)+' · '+m.b+' Bilder</p><h2 class="theme">'+esc(m.t)+'</h2>'+(m.c?'<p class="idea">'+esc(m.c)+'</p>':'')+(m.x?'<p class="about">'+esc(m.x)+'</p>':'')}
+function atlHome(){
+  const run=ATL.p.filter(x=>!x.done).sort((a,b)=>(a.pause-b.pause)||(b.upd||'').localeCompare(a.upd||''));
+  let h='<p class="count">Atelier</p><h2 class="theme">Meisterstück</h2><p class="idea">Eine Quest gibt dir eine Aufgabe. Ein Meisterstück gibt dir eine Vision.</p><p class="about atlintro">Eine Serie, an der du arbeitest, so lange du willst. Fünf Phasen begleiten dich, ohne Zeitdruck und ohne Bewertung. Handy und Kamera zählen gleich, und du entscheidest, wann dein Werk fertig ist.</p>';
+  if(run.length)h+='<h3 class="ah">In Arbeit</h3><ul class="alist">'+run.map(x=>{const m=msOf(x);return '<li><button type="button" class="acard" data-open="'+esc(x.id)+'"><span class="anr">'+(m.own?'eig.':m.n)+'</span><span class="abody"><b>'+esc(m.t)+'</b><small>'+(x.pause?'Pausiert · ':'')+'Phase '+(x.ph+1)+' von 5: '+PH[x.ph].n+'</small>'+dots5(x)+'</span><span class="ago" aria-hidden="true">›</span></button></li>'}).join('')+'</ul>';
+  h+='<h3 class="ah">Neues Meisterstück</h3><ul class="alist">'+MS.map(m=>{const r=ATL.p.find(x=>x.s===m.n&&!x.done);
+    return '<li><button type="button" class="acard" '+(r?'data-open="'+esc(r.id)+'"':'data-pre="'+m.n+'"')+'><span class="anr">'+m.n+'</span><span class="abody"><b>'+esc(m.t)+'</b><small>'+esc(m.g)+' · '+m.b+' Bilder'+(r?' · in Arbeit':'')+'</small><span class="ac">'+esc(m.c)+'</span></span><span class="ago" aria-hidden="true">›</span></button></li>'}).join('')+
+   '<li><button type="button" class="acard own" data-neu><span class="anr">eig.</span><span class="abody"><b>Eigenes Meisterstück</b><small>Dein Thema, dein Umfang</small><span class="ac">Du hast schon eine Idee für eine Serie? Gib ihr einen Namen, und die fünf Phasen begleiten dich wie bei den anderen.</span></span><span class="ago" aria-hidden="true">›</span></button></li></ul>';
+  return h;
+}
+function atlPreview(m){
+  return atlHead(m)+'<h3 class="ah">So läuft es ab</h3><ol class="plist">'+PH.map(P=>'<li><b>'+P.n+'</b><span>'+esc(P.i)+'</span></li>').join('')+'</ol>'+
+   '<p class="about">Keine Zeit, keine Bewertung. Du kannst pausieren, mehrere Meisterstücke gleichzeitig haben und selbst entscheiden, wann dein Werk fertig ist.</p>'+
+   '<button class="dice abtn" type="button" data-begin="'+m.n+'">'+ICON.next+'Meisterstück beginnen</button>';
+}
+function atlForm(x){
+  const o=x?x.own:{t:'',c:'',g:'',b:'6–9'},gs=(o.g||'').split(' · ').filter(Boolean);
+  return '<button class="atlback" type="button" '+(x?'data-open="'+esc(x.id)+'"':'data-home')+'><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M14.5 6 8.5 12l6 6"/></svg>'+(x?'Zurück':'Atelier')+'</button><p class="count">'+(x?'Bearbeiten':'Neu')+'</p><h2 class="theme">Eigenes Meisterstück</h2>'+
+   '<form class="ownf" data-own'+(x?' data-pid="'+esc(x.id)+'"':'')+' novalidate>'+
+   '<label class="nlab" for="ot">Titel</label><input id="ot" type="text" maxlength="60" value="'+esc(o.t)+'" placeholder="Zum Beispiel: Mein Viertel bei Nacht" autocomplete="off">'+
+   '<label class="nlab" for="oc">Was willst du zeigen?</label><textarea id="oc" maxlength="240" rows="3" placeholder="Ein Satz reicht. Zum Beispiel: Wie sich die Straßen verändern, wenn alle schlafen.">'+esc(o.c||'')+'</textarea>'+
+   '<p class="nlab" id="ogl">Genre <small>(bis zu zwei, freiwillig)</small></p><div class="chips" role="group" aria-labelledby="ogl">'+GENRES.map(g=>'<button type="button" class="chip" data-gen="'+esc(g)+'" aria-pressed="'+gs.includes(g)+'">'+esc(g)+'</button>').join('')+'</div>'+
+   '<p class="nlab" id="obl">Wie viele Bilder etwa?</p><div class="chips" role="group" aria-labelledby="obl">'+BZ.map(b=>'<button type="button" class="chip" data-bz="'+b+'" aria-pressed="'+(o.b===b)+'">'+b+'</button>').join('')+'</div>'+
+   '<button class="dice abtn" type="submit">'+(x?ICON.check+'Speichern':ICON.next+'Meisterstück beginnen')+'</button></form>';
+}
+function atlProject(x){
+  const m=msOf(x),sel=x.list.map((b,k)=>({b,k})).filter(o=>o.b.ok);
+  let h=atlHead(m);
+  if(x.done)h+='<div class="werk"><p class="wk">Dein Werk · vollendet am '+dlong(x.done)+'</p><h3 class="wt">'+esc(x.wt||m.t)+'</h3>'+(x.wx?'<p class="wx">'+esc(x.wx)+'</p>':'')+(sel.length?'<ol class="wl">'+sel.map(o=>'<li>'+esc(o.b.t)+'</li>').join('')+'</ol>':'')+'</div>';
+  h+='<p class="ameta">Begonnen am '+dlong(x.start)+(x.pause?' · pausiert':'')+'</p><div class="phases">';
+  PH.forEach((P,i)=>{const S=phSteps(x,i),dn=phDone(x,i);
+    h+='<details class="aph'+(dn?' done':'')+'" data-ph="'+i+'"'+(i===x.ph&&!x.done?' open':'')+'><summary><span class="pn">'+(dn?ICON.check:(i+1))+'</span><span class="pt"><b>'+P.n+'</b><small data-cnt="'+i+'">'+phCnt(x,i)+' von '+S.length+' erledigt</small></span></summary><div class="pb">'+
+      '<p class="about">'+esc(P.i)+'</p><p class="ptip"><span>'+(m.own?'Tipp':'Für dieses Meisterstück')+'</span>'+esc(m.p[i])+'</p>'+
+      '<ul class="steps">'+S.map((t,j)=>'<li><label class="chk"><input type="checkbox" data-chk="'+i+'.'+j+'"'+(x.chk[i+'.'+j]?' checked':'')+'> '+esc(t)+'</label></li>').join('')+'</ul>';
+    if(i===2){xEnsure(x);h+='<h4 class="ah4">Würfel-Ideen</h4><ul class="xlist">'+x.exp.map((e,q)=>{const it=xItem(e),n=XK[q][1];
+      return '<li'+(e.ok?' class="ok"':'')+'><div class="xh"><label class="chk"><input type="checkbox" data-xok="'+q+'"'+(e.ok?' checked':'')+'><span><small>'+n+'</small><b>'+esc(it.t)+'</b></span></label><button class="ib sm" type="button" data-xr="'+q+'" aria-label="Andere Idee für '+n+'">'+ICON.roll+'</button></div><p class="xd">'+esc(it.h)+'</p>'+tipHTML(it)+'</li>'}).join('')+'</ul><p class="tnext">Hak ab, was du ausprobiert hast. Mit dem Pfeil würfelst du eine andere Idee.</p>'}
+    if(i===3)h+='<h4 class="ah4">Bildliste</h4>'+(x.list.length?'<ol class="blist">'+x.list.map((b,k)=>'<li'+(b.ok?' class="ok"':'')+'><label class="chk"><input type="checkbox" data-lok="'+k+'"'+(b.ok?' checked':'')+'><span>'+esc(b.t)+'</span></label><button class="ib sm" type="button" data-ldel="'+k+'" aria-label="„'+esc(b.t)+'“ aus der Liste nehmen">'+XSVG+'</button></li>').join('')+'</ol>':'<p class="about">Noch leer. Schreib auf, welche Bilder dein Werk braucht, und hak sie ab, wenn sie im Kasten sind.</p>')+
+      '<form class="badd" data-ladd><input type="text" maxlength="120" placeholder="Ein Bild für die Liste" aria-label="Neues Bild für die Bildliste"><button class="copy" type="submit">Hinzufügen</button></form>';
+    if(i===4){
+      h+='<h4 class="ah4">Reihenfolge</h4>'+(sel.length?'<ol class="blist ord">'+sel.map((o,q)=>'<li><span class="on">'+esc(o.b.t)+'</span><button class="ib sm" type="button" data-up="'+o.k+'"'+(q?'':' disabled')+' aria-label="„'+esc(o.b.t)+'“ nach vorn">'+UPSVG+'</button><button class="ib sm" type="button" data-dn="'+o.k+'"'+(q<sel.length-1?'':' disabled')+' aria-label="„'+esc(o.b.t)+'“ nach hinten">'+DNSVG+'</button></li>').join('')+'</ol>':'<p class="about">Hak in der Bildliste ab, was fotografiert ist. Dann legst du hier die Reihenfolge fest.</p>')+
+        '<label class="nlab" for="awt">Titel deines Werks</label><input id="awt" type="text" data-wt maxlength="80" value="'+esc(x.wt||'')+'" placeholder="'+esc(m.t)+'">'+
+        '<label class="nlab" for="awx">Beschreibung</label><textarea id="awx" data-wx maxlength="1500" rows="4" placeholder="Was willst du über dein Werk sagen?">'+esc(x.wx||'')+'</textarea>'+
+        (x.done?'':'<button class="dice abtn" type="button" data-finish>'+ICON.check+'Werk vollenden</button><p class="tnext">Du entscheidest, wann es fertig ist. Dein Werk kommt zu „Meine Werke“ und bekommt ein Siegel im Gipfelbuch.</p>');
+    }else h+='<label class="nlab" for="an'+i+'">Notizen</label><textarea id="an'+i+'" data-note="'+i+'" maxlength="2000" rows="4" placeholder="'+esc(P.ph)+'">'+esc(x.n[i]||'')+'</textarea>';
+    h+='</div></details>';
+  });
+  h+='</div><div class="aacts">'+(x.s==='eig'?'<button class="copy" type="button" data-edit>Bearbeiten</button>':'')+(x.done?'<button class="copy" type="button" data-reopen>Wieder öffnen</button>':'<button class="copy" type="button" data-pause>'+(x.pause?'Fortsetzen':'Pausieren')+'</button>')+'<button class="copy adel" type="button" data-drop>'+(x.done?'Werk löschen':'Aufgeben')+'</button></div>';
+  return h;
+}
+function renderWerke(){
+  const W=ATL.p.filter(x=>x.done).sort((a,b)=>b.done.localeCompare(a.done));
+  $('werke').innerHTML=W.length?'<ul class="wlist">'+W.map(x=>{const m=msOf(x);return '<li><button type="button" data-open="'+esc(x.id)+'"><b>'+esc(x.wt||m.t)+'</b><small>'+msLabel(m)+(x.wt&&x.wt!==m.t?' · '+esc(m.t):'')+' · '+dlong(x.done)+'</small></button></li>'}).join('')+'</ul>':'<p class="about">Noch leer. Wenn du ein Meisterstück vollendest, hängt es hier.</p>';
+}
+function renderAtelier(){
+  const v=atlV(),x=v.pid&&prj(v.pid),pm=!x&&v.pre&&MS.find(m=>m.n===v.pre),ed=v.edit&&prj(v.edit);
+  if(v.neu||ed){$('atlIn').innerHTML=atlForm(ed||null);renderWerke();return}
+  if(v.pid&&!x)delete v.pid;
+  $('atlIn').innerHTML=x?atlProject(x):pm?atlPreview(pm):atlHome();
+  renderWerke();
+}
+function atlGo(o){st.atl=o;save();render(false);const c=$('atl');if(c&&c.getBoundingClientRect().top<0)c.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'})}
+function atlRe(focus){const y=window.scrollY,op=[...$('atl').querySelectorAll('.aph[open]')].map(d=>d.dataset.ph);render(false);op.forEach(i=>{const d=$('atl').querySelector('.aph[data-ph="'+i+'"]');if(d)d.open=true});window.scrollTo(0,y);if(focus){const f=$('atl').querySelector(focus);if(f)f.focus()}}
+function atlCur(){const v=atlV();return v.pid&&prj(v.pid)}
+function atlTouch(x){x.upd=TODAY}
+let atlT=null;
+function atlEvents(){
+  const A=$('atl'),go=e=>{const b=e.target.closest('[data-open]');if(b)atlGo({pid:b.dataset.open})};
+  $('werke').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;st.mode='atelier';atlGo({pid:b.dataset.open});window.scrollTo({top:0})});
+  A.addEventListener('click',e=>{
+    const sm=e.target.closest('.aph>summary');if(sm){const det=sm.parentNode,x=atlCur();if(x&&!x.done&&!det.open){const i=+det.dataset.ph;if(x.ph!==i){x.ph=i;saveAtl()}}return}
+    const b=e.target.closest('button');if(!b)return;const d=b.dataset,x=atlCur();
+    if('home' in d)return atlGo({});
+    if(d.open)return go(e);
+    if(d.pre)return atlGo({pre:d.pre});
+    if('neu' in d)return atlGo({neu:1});
+    if(d.gen){const on=b.getAttribute('aria-pressed')==='true',all=[...A.querySelectorAll('[data-gen][aria-pressed=true]')];
+      if(!on&&all.length>=2)all[0].setAttribute('aria-pressed','false');b.setAttribute('aria-pressed',String(!on));return}
+    if(d.bz){A.querySelectorAll('[data-bz]').forEach(y=>y.setAttribute('aria-pressed',String(y===b)));return}
+    if(d.begin){const x2={id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),s:d.begin,start:TODAY,upd:TODAY,ph:0,pause:false,chk:{},n:{},list:[],wt:'',wx:'',done:null};ATL.p.push(x2);saveAtl();toast('Viel Freude mit deinem Meisterstück');return atlGo({pid:x2.id})}
+    if(!x)return;
+    if('edit' in d)return atlGo({edit:x.id});
+    if(d.xr){const e=x.exp[+d.xr];e.t=xRoll(e.k,e.t);e.ok=false;atlTouch(x);saveAtl();return atlRe('[data-xr="'+d.xr+'"]')}
+    if('pause' in d){x.pause=!x.pause;atlTouch(x);saveAtl();toast(x.pause?'Pausiert. Es wartet auf dich.':'Weiter geht’s');return atlRe('[data-pause]')}
+    if('reopen' in d){x.done=null;atlTouch(x);saveAtl();return atlRe('[data-pause]')}
+    if('drop' in d){
+      if(!d.sure){d.sure='1';b.textContent='Wirklich? Nochmal tippen';clearTimeout(atlT);atlT=setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=x.done?'Werk löschen':'Aufgeben'}},4000);return}
+      ATL.p=ATL.p.filter(y=>y!==x);saveAtl();if(entryOf('a:'+x.id)){BOOK=BOOK.filter(e=>e.id!=='a:'+x.id);saveBook()}toast(x.done?'Werk gelöscht':'Meisterstück beendet');return atlGo({});
+    }
+    if(d.ldel){x.list.splice(+d.ldel,1);atlTouch(x);saveAtl();return atlRe('[data-ladd] input')}
+    if(d.up||d.dn){const k=+(d.up||d.dn),idx=x.list.map((b2,j)=>b2.ok?j:-1).filter(j=>j>=0),q=idx.indexOf(k),o=d.up?idx[q-1]:idx[q+1];
+      if(o==null)return;[x.list[k],x.list[o]]=[x.list[o],x.list[k]];atlTouch(x);saveAtl();return atlRe('[data-'+(d.up?'up':'dn')+'="'+o+'"]')}
+    if('finish' in d){const m=msOf(x);x.done=TODAY;x.ph=4;atlTouch(x);saveAtl();
+      BOOK=withEntry(BOOK,{id:'a:'+x.id,d:TODAY,m:'atelier',lv:5,rows:[{k:'thema',i:-1,t:x.wt||m.t},{k:'stueck',i:m.own?0:+m.n,t:msLabel(m)+' · '+m.t}],q:'',note:(x.wx||'').slice(0,500)});saveBook();
+      toast('Vollendet. Dein Werk hängt jetzt in „Meine Werke“.');return atlGo({pid:x.id})}
+  });
+  A.addEventListener('change',e=>{
+    const t=e.target,x=atlCur();if(!x)return;
+    if(t.dataset.chk){const k=t.dataset.chk,i=+k.split('.')[0];if(t.checked)x.chk[k]=true;else delete x.chk[k];if(t.checked&&i===x.ph&&i<4&&phDone(x,i))x.ph=i+1;atlTouch(x);saveAtl();
+      const det=t.closest('.aph'),dn=phDone(x,i);det.classList.toggle('done',dn);det.querySelector('[data-cnt]').textContent=phCnt(x,i)+' von '+phSteps(x,i).length+' erledigt';det.querySelector('.pn').innerHTML=dn?ICON.check:(i+1);return}
+    if(t.dataset.xok){x.exp[+t.dataset.xok].ok=t.checked;if(t.checked&&x.exp.every(e=>e.ok))x.chk['2.0']=true;atlTouch(x);saveAtl();return atlRe('[data-xok="'+t.dataset.xok+'"]')}
+    if(t.dataset.lok){const k=+t.dataset.lok;x.list[k].ok=t.checked;atlTouch(x);saveAtl();return atlRe('[data-lok="'+k+'"]')}
+  });
+  A.addEventListener('input',e=>{
+    const t=e.target,x=atlCur();if(!x)return;
+    if(t.dataset.note!=null)x.n[t.dataset.note]=t.value;else if('wt' in t.dataset)x.wt=t.value;else if('wx' in t.dataset)x.wx=t.value;else return;
+    atlTouch(x);clearTimeout(atlT);atlT=setTimeout(saveAtl,400);
+  });
+  A.addEventListener('submit',e=>{
+    const of=e.target.closest('[data-own]');
+    if(of){e.preventDefault();const t=of.querySelector('#ot').value.trim();if(!t){toast('Gib deinem Meisterstück einen Namen');of.querySelector('#ot').focus();return}
+      const own={t:t.slice(0,60),c:of.querySelector('#oc').value.trim().slice(0,240),g:[...of.querySelectorAll('[data-gen][aria-pressed=true]')].map(y=>y.dataset.gen).join(' · '),b:(of.querySelector('[data-bz][aria-pressed=true]')||{dataset:{bz:'6–9'}}).dataset.bz};
+      const ex=of.dataset.pid&&prj(of.dataset.pid);
+      if(ex){ex.own=own;atlTouch(ex);saveAtl();toast('Gespeichert');return atlGo({pid:ex.id})}
+      const x2={id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),s:'eig',own,start:TODAY,upd:TODAY,ph:0,pause:false,chk:{},n:{},list:[],wt:'',wx:'',done:null};ATL.p.push(x2);saveAtl();toast('Viel Freude mit deinem Meisterstück');return atlGo({pid:x2.id})}
+    const f=e.target.closest('[data-ladd]'),x=atlCur();if(!f||!x)return;e.preventDefault();
+    const v=f.querySelector('input').value.trim();if(!v)return;x.list.push({t:v.slice(0,120),ok:false});if(!x.chk['3.0'])x.chk['3.0']=true;atlTouch(x);saveAtl();atlRe('[data-ladd] input');
+  });
+}
+
 const entryOf=id=>BOOK.find(e=>e.id===id);
 function rit(r){const c=cat(r.k);return c?(c.items.find(x=>x.t===r.t)||null):null}
 const SEASON=m=>m===12||m<=2?0:m<=5?1:m<=8?2:3;
@@ -2324,7 +2667,7 @@ function renderBook(){
   const E=BOOK.slice().sort((a,b)=>b.d.localeCompare(a.d));
   $('entries').innerHTML=E.length?E.map(e=>{
     const th=e.rows.find(x=>x.k==='thema'||x.k==='lern'),an=e.rows.find(x=>x.k==='anzahl'),ex=e.rows.filter(x=>x.k!=='thema'&&x.k!=='anzahl'&&x.k!=='lern');
-    return '<li class="en">'+stamp(e.lv)+'<div><small>'+dlong(e.d)+' · '+(MODEN[e.m]||'')+(e.m==='month'||e.m==='learn'?'':' · '+MEDAL[e.lv].n)+'</small><b>'+esc(th?th.t:'')+'</b><span class="sm">'+esc([an?an.t:''].concat(ex.map(x=>x.t)).filter(Boolean).join(' · '))+'</span>'+(e.note?'<p class="nq">'+esc(e.q||'')+'</p><p class="nt">'+esc(e.note)+'</p>':'')+'</div><button class="del" type="button" data-delentry="'+esc(e.id)+'" aria-label="Eintrag löschen">×</button></li>';
+    return '<li class="en">'+stamp(e.lv)+'<div><small>'+dlong(e.d)+' · '+(MODEN[e.m]||'')+(e.m==='month'||e.m==='learn'||e.m==='atelier'?'':' · '+MEDAL[e.lv].n)+'</small><b>'+esc(th?th.t:'')+'</b><span class="sm">'+esc([an?an.t:''].concat(ex.map(x=>x.t)).filter(Boolean).join(' · '))+'</span>'+(e.note?'<p class="nq">'+esc(e.q||'')+'</p><p class="nt">'+esc(e.note)+'</p>':'')+'</div><button class="del" type="button" data-delentry="'+esc(e.id)+'" aria-label="Eintrag löschen">×</button></li>';
   }).join(''):'<li class="about">Noch keine Einträge. Schaff deine erste Quest und tipp auf „Geschafft“.</li>';
 }
 function showDlg(d){if(d.showModal)d.showModal();else d.setAttribute('open','')}
@@ -2379,7 +2722,7 @@ $('entries').addEventListener('click',e=>{
   if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='Löschen?';setTimeout(()=>{if(b.isConnected){b.classList.remove('armed');b.textContent='×'}},3500);return}
   BOOK=BOOK.filter(x=>x.id!==b.dataset.delentry);saveBook();renderBook();render(false);toast('Eintrag gelöscht');
 });
-function backupData(){return JSON.stringify({app:'ArtDeRocks Photo Quest',v:1,saved:TODAY,book:BOOK,gear},null,1)}
+function backupData(){return JSON.stringify({app:'ArtDeRocks Photo Quest',v:1,saved:TODAY,book:BOOK,gear,atelier:ATL},null,1)}
 function plainDownload(data,name){
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Sicherung gespeichert')}
   catch(e){navigator.clipboard.writeText(data).then(()=>toast('Sicherung als Text kopiert'),()=>toast('Speichern ist hier nicht möglich'))}
@@ -2403,14 +2746,16 @@ $('bkLoad').addEventListener('change',async e=>{
   const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
   try{
     const o=JSON.parse(await f.text());if(!o||!Array.isArray(o.book))throw 0;
-    let n=0;for(const x of o.book){if(!x||!x.id||!x.d||!Array.isArray(x.rows)||![0,1,2,3,4].includes(x.lv))continue;const old=entryOf(x.id);if(!old||x.lv>old.lv){BOOK=withEntry(BOOK,x);n++}}
+    let n=0;for(const x of o.book){if(!x||!x.id||!x.d||!Array.isArray(x.rows)||![0,1,2,3,4,5].includes(x.lv))continue;const old=entryOf(x.id);if(!old||x.lv>old.lv){BOOK=withEntry(BOOK,x);n++}}
     saveBook();
+    n+=atlMerge(o.atelier);
     if(!gear&&o.gear){applyGear(normGear(o.gear))}
     renderBook();render(false);toast(n?n+(n===1?' Eintrag übernommen':' Einträge übernommen'):'Nichts Neues in der Sicherung');
   }catch(err){toast('Diese Datei ist keine Gipfelbuch-Sicherung')}
 });
 // --- Modi
-$('modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;st.mode=b.dataset.m;if(st.mode==='learn')delete st.lesson;save();render(true);window.scrollTo({top:0})});
+$('modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;st.mode=b.dataset.m;if(st.mode==='learn')delete st.lesson;if(st.mode==='atelier')st.atl={};save();render(true);window.scrollTo({top:0})});
+atlEvents();
 $('days').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b||b.disabled)return;wday=+b.dataset.day;render(true)});
 // --- Heute dabei
 function tools(){const g=gear;if(!g)return[];const t=[];if(g.handy)t.push({id:'h',n:'Handy'});if(g.kamera)g.cams.forEach((c,i,a)=>t.push({id:'c'+i,n:camName(c,i,a)}));return t}
@@ -2478,6 +2823,7 @@ function reloadState(){
   try{CARRY=JSON.parse(LS.getItem('fq-carry')||'null')}catch(e){}
   try{WET=JSON.parse(LS.getItem('fq-wetter')||'null')}catch(e){}
   try{const b=JSON.parse(LS.getItem('fq-book')||'null');BOOK=b&&Array.isArray(b.done)?b.done.filter(e=>e&&e.id&&e.d&&Array.isArray(e.rows)):[]}catch(e){}
+  loadAtl();
   CAP=caps();
   const ok=st.rows.length&&st.rows.every(r=>cat(r.k)&&cat(r.k).items[r.i]);
   if(ok)adapt();else{st.rows=[];newQuest()}
