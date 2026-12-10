@@ -874,7 +874,7 @@ body:not([data-mode=free]):not([data-mode=day]) .kurz,body:not([data-mode=free])
       <li><button type="button" class="mi" id="halloOpen" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M5 4.5h10.5l3.5 3.5v11.5H5z"/><path d="M8.5 10.5h7M8.5 14h7M8.5 17.2h4"/></svg><span><b>Willkommen</b><small>Die kurze Einführung noch einmal</small></span><i aria-hidden="true">›</i></button></li>
       <li><button type="button" class="mi" id="privOpen2" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M12 3.5 5 6.3v5.2c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6.3z"/><path d="M9.2 12.2l2 2 3.7-4"/></svg><span><b>Datenschutz</b><small>Was mit deinen Angaben passiert</small></span><i aria-hidden="true">›</i></button></li>
     </ul>
-    <p class="mver">ArtDeRocks Photo Quest · Origins<br>Version 30 · Stand 10. Dezember 2026</p>
+    <p class="mver">ArtDeRocks Photo Quest · Origins<br>Version 31 · Stand 10. Dezember 2026</p>
   </form>
 </dialog>
 <dialog id="priv" aria-labelledby="privT">
@@ -1449,14 +1449,16 @@ const cat=k=>CATS.find(c=>c.k===k);
 // ===== Logik: was passt wo zusammen
 // Orte tragen Buchstaben (o). Bausteine mit wo brauchen einen davon, mit nwo keinen davon.
 // I Wohnung  K Keller/Dachboden  H Treppenhaus  O drinnen öffentlich  A Auto  P Parkhaus
-// S Stadt draußen  G Garten/Balkon  N Natur  B Bäume  W Weite  F am Fenster  M Markt  C Café  * überall
+// S Stadt draußen  G Garten/Balkon  N Natur  B Bäume  W Weite  F am Fenster  M Markt  C Café  L Bibliothek  Y Badezimmer
+// T Tankstelle  U Supermarkt-Parkplatz  D Straße mit Häusern  Q angelegt (Park, Friedhof, Ufer)  * überall
 const LOGIK={
- 'ort/Küche':{o:'I',tags:['eng']},'ort/Badezimmer':{o:'I',tags:['eng']},'ort/Treppenhaus':{o:'H',tags:['eng']},'ort/Dein Zimmer':{o:'I',tags:['eng']},
- 'ort/Arbeitsplatz':{o:'O',tags:['eng']},'ort/Keller oder Dachboden':{o:'K',tags:['eng']},'ort/Café':{o:'OC',tags:['eng']},'ort/Bibliothek':{o:'O'},
- 'ort/Im Auto':{o:'A',tags:['eng']},'ort/Bahnhof oder Haltestelle':{o:'OS'},'ort/Parkhaus':{o:'P'},'ort/Park':{o:'NB'},'ort/Wald':{o:'NB'},
- 'ort/Am Wasser':{o:'NW'},'ort/Brücke':{o:'SW'},'ort/Hinterhof':{o:'S'},'ort/Markt':{o:'SM'},'ort/Kreuzung':{o:'S'},'ort/Fußgängerzone':{o:'S'},
- 'ort/Garten oder Balkon':{o:'GB'},'ort/Feld und Feldweg':{o:'NW'},'ort/Dorfstraße':{o:'S'},'ort/Alter Friedhof':{o:'NB'},'ort/Tankstelle':{o:'S'},
- 'ort/Supermarkt-Parkplatz':{o:'S'},'ort/Am Fenster':{o:'IF'},'ort/Wo du noch nie warst':{o:'*'},
+ 'thema/Wasser':{nwo:'L'},'thema/Dampf und Rauch':{nwo:'LHK'},
+ 'ort/Küche':{o:'I',tags:['eng']},'ort/Badezimmer':{o:'Y',tags:['eng']},'ort/Treppenhaus':{o:'H',tags:['eng']},'ort/Dein Zimmer':{o:'I',tags:['eng']},
+ 'ort/Arbeitsplatz':{o:'O',tags:['eng']},'ort/Keller oder Dachboden':{o:'K',tags:['eng']},'ort/Café':{o:'OC',tags:['eng']},'ort/Bibliothek':{o:'L'},
+ 'ort/Im Auto':{o:'A',tags:['eng']},'ort/Bahnhof oder Haltestelle':{o:'OS'},'ort/Parkhaus':{o:'P'},'ort/Park':{o:'NBQ'},'ort/Wald':{o:'NB'},
+ 'ort/Am Wasser':{o:'NWQ'},'ort/Brücke':{o:'SW'},'ort/Hinterhof':{o:'SD'},'ort/Markt':{o:'SM'},'ort/Kreuzung':{o:'SD'},'ort/Fußgängerzone':{o:'SD'},
+ 'ort/Garten oder Balkon':{o:'GB'},'ort/Feld und Feldweg':{o:'NW'},'ort/Dorfstraße':{o:'SD'},'ort/Alter Friedhof':{o:'NBQ'},'ort/Tankstelle':{o:'T'},
+ 'ort/Supermarkt-Parkplatz':{o:'U'},'ort/Am Fenster':{o:'IF'},'ort/Wo du noch nie warst':{o:'*'},
  // Themen, die selbst ein Ort sind
  'thema/Dächer':{o:'SW',tags:['weit']},'thema/Fassaden':{o:'S',tags:['weit','wand']},'thema/Hinterhöfe':{o:'S'},'thema/Parkplätze':{o:'SP',tags:['weit']},
  'thema/Baustellen':{o:'S',tags:['weit']},'thema/Straßenmöbel':{o:'S'},'thema/Natur in der Stadt':{o:'SNB'},'thema/Horizont':{o:'NW',tags:['weit']},
@@ -1464,40 +1466,40 @@ const LOGIK={
  'thema/Von A nach B':{o:'*'},'thema/Heimweg':{o:'S'},'thema/Mein Tisch':{o:'IO',tags:['nah']},'thema/Ein Meter um mich':{o:'*',tags:['nah']},
  'thema/Adventsfenster':{o:'SF'},'thema/Draußen leben':{o:'SNG'},'kniff/Immer links abbiegen':{o:'S'},'kniff/Ohne Plan':{o:'*'},
  // Dinge gibt es nur an bestimmten Orten
- 'thema/Türen':{wo:'IHKOSAPG',tags:['still']},'thema/Treppen':{wo:'IHKOSPN',tags:['still']},'thema/Fenster':{wo:'IHKOSAPGF',tags:['still']},
- 'thema/Stühle':{wo:'IOGSK',tags:['still']},'thema/Schilder':{wo:'HOSPAN',tags:['still']},'thema/Briefkästen und Klingeln':{wo:'HS',tags:['still']},
- 'thema/Fahrräder':{wo:'HKSPNG'},'thema/Tassen und Gläser':{wo:'IOG',tags:['nah','still']},'thema/Schlüssel und Schlösser':{wo:'IHKOSAPG',tags:['nah','still']},
- 'thema/Zäune':{wo:'SNG',tags:['still']},'thema/Laternen':{wo:'SNP',tags:['still']},'thema/Bänke':{wo:'SNGO',tags:['still']},'thema/Uhren':{wo:'IOSHAK',tags:['still']},
- 'thema/Werkzeug':{wo:'IKGOS',tags:['still']},'thema/Verpackungen':{wo:'IOSKA',tags:['still']},'thema/Pflanzen im Topf':{wo:'IOGHSF',tags:['still']},
- 'thema/Bücher und Papier':{wo:'IOKA',tags:['still']},'thema/Wäsche':{wo:'IGK'},'thema/Brot und Obst':{wo:'IOMG',tags:['nah','still']},
- 'thema/Steine':{wo:'SNGW',tags:['still']},'thema/Blätter':{wo:'NBGS'},'thema/Plakate und Aushänge':{wo:'HOSP',tags:['still','wand']},
- 'thema/Graffiti und Aufkleber':{wo:'HOSP',tags:['still','wand']},'thema/Pfeile':{wo:'HOSPAN'},'thema/Ecken':{nwo:'N',tags:['still']},
- 'thema/Laub':{wo:'NBGS'},'thema/Blüten':{wo:'NBGSF'},'thema/Frost':{wo:'SNGAF',tags:['frost']},'thema/Schnee':{wo:'SNGAF',tags:['frost']},'thema/Nebel':{wo:'SNGF'},
- 'thema/Aprilwetter':{wo:'SNGAF'},'thema/Ernte':{wo:'IGNM'},'thema/Wolken':{tags:['weit']},'thema/Texturen':{tags:['still']},'thema/Patina':{tags:['still']},
+ 'thema/Türen':{wo:'IHKOSAPGLYT',tags:['still']},'thema/Treppen':{wo:'HKOSPLQ',tags:['still']},'thema/Fenster':{wo:'IHKOSAPGFLYT',tags:['still']},
+ 'thema/Stühle':{wo:'IOGSKL',tags:['still']},'thema/Schilder':{wo:'HOSPANLTU',tags:['still']},'thema/Briefkästen und Klingeln':{wo:'HD',tags:['still']},
+ 'thema/Fahrräder':{wo:'HKSPNGU'},'thema/Tassen und Gläser':{wo:'IOGY',tags:['nah','still']},'thema/Schlüssel und Schlösser':{wo:'IHKOSAPGL',tags:['nah','still']},
+ 'thema/Zäune':{wo:'SNGTU',tags:['still']},'thema/Laternen':{wo:'SPQTU',tags:['still']},'thema/Bänke':{wo:'SNGO',tags:['still']},'thema/Uhren':{wo:'IOSHAKL',tags:['still']},
+ 'thema/Werkzeug':{wo:'IKGOS',tags:['still']},'thema/Verpackungen':{wo:'IOSKATU',tags:['still']},'thema/Pflanzen im Topf':{wo:'IOGHSFLY',tags:['still']},
+ 'thema/Bücher und Papier':{wo:'IOKAL',tags:['still']},'thema/Wäsche':{wo:'IGKY'},'thema/Brot und Obst':{wo:'IOMG',tags:['nah','still']},
+ 'thema/Steine':{wo:'SNGW',tags:['still']},'thema/Blätter':{wo:'NBGSU'},'thema/Plakate und Aushänge':{wo:'HOSPLTU',tags:['still','wand']},
+ 'thema/Graffiti und Aufkleber':{wo:'HOSPTU',tags:['still','wand']},'thema/Pfeile':{wo:'HOSPANLTU'},'thema/Ecken':{nwo:'N',tags:['still']},
+ 'thema/Laub':{wo:'NBGSU'},'thema/Blüten':{wo:'NBGSF'},'thema/Frost':{wo:'SNGAFTU',tags:['frost']},'thema/Schnee':{wo:'SNGAFTU',tags:['frost']},'thema/Nebel':{wo:'SNGFTU'},
+ 'thema/Aprilwetter':{wo:'SNGAFTU'},'thema/Ernte':{wo:'IGNM'},'thema/Wolken':{tags:['weit']},'thema/Texturen':{tags:['still']},'thema/Patina':{tags:['still']},
  // Menschen trifft man nicht überall
- 'thema/Wartende':{wo:'OSA'},'thema/Füße':{wo:'IOSNGH',tags:['nah']},'thema/Hände':{nwo:'P',tags:['nah']},'thema/Gesten':{wo:'IOS'},
- 'thema/Bei der Arbeit':{wo:'OSGI'},'thema/Begegnungen':{wo:'OSN'},'thema/Rücken':{wo:'OSNG'},
+ 'thema/Wartende':{wo:'OSATU'},'thema/Füße':{wo:'IOSNGHLYTU',tags:['nah']},'thema/Hände':{nwo:'P',tags:['nah']},'thema/Gesten':{wo:'IOS'},
+ 'thema/Bei der Arbeit':{wo:'OSGIT'},'thema/Begegnungen':{wo:'OSNTU'},'thema/Rücken':{wo:'OSNGLTU'},
  // Tageszeit-Themen
  'thema/Feierabend':{tags:['abend']},'thema/Sommerabend':{tags:['abend']},'thema/Erste Lichter':{tags:['abend']},'thema/Dunkel am Nachmittag':{tags:['abend']},
  'thema/Montagmorgen':{tags:['morgen','wtag','montag']},'thema/Sonntag':{tags:['wtag']},
  // Blick
  'blick/Liegend':{wo:'IGN'},'blick/Vom höchsten Punkt':{nwo:'A',not:['nah']},'blick/Froschperspektive':{nwo:'A'},'blick/Hundehöhe':{nwo:'A'},
- 'blick/Mit Abstand':{not:['nah']},'blick/Ganz nah':{tags:['nah'],not:['weit']},'blick/Von oben':{not:['himmel']},'blick/Aus einem Fenster':{wo:'IHKOAF'},
+ 'blick/Mit Abstand':{not:['nah']},'blick/Ganz nah':{tags:['nah'],not:['weit']},'blick/Von oben':{not:['himmel']},'blick/Aus einem Fenster':{wo:'IHKOAFLY'},
  'blick/Aus der Hüfte':{not:['ruhig']},
  // Technik
  'technik/Spiegelung in Pfützen':{not:['frost']},'licht/Bei Regen':{not:['frost']},'licht/Direkt nach dem Regen':{not:['frost']},
- 'technik/Mitzieher':{wo:'SNA',not:['still']},'technik/Lichtspuren':{wo:'SAP'},'technik/Blitz bei Tag':{wo:'SNG',tags:['blitz']},
+ 'technik/Mitzieher':{wo:'SNATU',not:['still']},'technik/Lichtspuren':{wo:'SAPTU'},'technik/Blitz bei Tag':{wo:'SNGTU',tags:['blitz']},
  'technik/Naheinstellgrenze':{tags:['nah'],not:['weit']},'technik/Silhouette':{tags:['silhouette']},'technik/Blendenstern':{not:['diffus']},
  'technik/High-Key':{not:['schwarz']},'technik/Low-Key':{not:['weiss']},
  // Licht
- 'licht/Licht durch Blätter':{wo:'B'},'licht/Kerzenlicht':{wo:'IKFC',not:['blitz']},'licht/Nur Fensterlicht':{wo:'IHKOAF',not:['blitz']},
+ 'licht/Licht durch Blätter':{wo:'B'},'licht/Kerzenlicht':{wo:'IKFCY',not:['blitz']},'licht/Nur Fensterlicht':{wo:'IHKOAFLY',not:['blitz']},
  'licht/Nur Kunstlicht':{not:['blitz']},'licht/Ein einziges Licht':{not:['blitz']},'licht/Goldene Stunde':{nwo:'K',not:['mittag']},
  'licht/Blaue Stunde':{not:['mittag']},'licht/Hartes Mittagslicht':{tags:['mittag'],not:['abend','morgen']},
  'licht/Graues Wetter':{tags:['diffus'],not:['schatten','silhouette']},
  // Farbe
  'farbe/Weiß':{tags:['weiss']},'farbe/Schwarz':{tags:['schwarz']},
  // Regeln
- 'regel/Horizont genau in der Mitte':{wo:'W'},'regel/Genau ein Mensch, ganz klein':{wo:'SNWOP',not:['nah']},
+ 'regel/Horizont genau in der Mitte':{wo:'W'},'regel/Genau ein Mensch, ganz klein':{wo:'SNWOPLTU',not:['nah']},
  // Brennweite: lange Tele passen nicht in enge Räume und nicht an die Naheinstellgrenze
  'brennweite/Nur 135 mm':{not:['eng','nah']},'brennweite/Nur 200 mm':{not:['eng','nah']},
  // Zeit
@@ -1515,17 +1517,17 @@ const WINKEL=['Froschperspektive','Von oben','Vom höchsten Punkt','Kinderhöhe'
 const FIX_MM=['Nur 18 mm','Nur 24 mm','Nur 28 mm','Nur 35 mm','Nur 50 mm','Nur 70 mm','Nur 85 mm','Nur 135 mm','Nur 200 mm','Nur das kurze Ende','Nur das lange Ende','Eine Brennweite, frei gewählt'];
 const LOGIK2={
  // Zuhause, auswärts, Arbeit
- 'zeit/Bevor du das Haus verlässt':{wo:'IHKF',tags:['eng']},'thema/Zuhause':{tags:['eng']},
+ 'zeit/Bevor du das Haus verlässt':{wo:'IHKFY',tags:['eng']},'thema/Zuhause':{tags:['eng']},
  'ort/Wo du noch nie warst':{tags:['auswaerts','neu']},'zeit/Auf einem Alltagsweg':{not:['neu'],noK:['ort']},'zeit/Auf dem Heimweg':{not:['neu'],noK:['ort']},
  'ort/Badezimmer':{tags:['bad']},'thema/Brot und Obst':{not:['bad']},'thema/Mein Tisch':{not:['bad'],tags:['innen']},'thema/Gesten':{not:['bad'],tags:['nahmensch']},
- 'thema/Bei der Arbeit':{not:['bad']},'thema/Stühle':{not:['bad']},'thema/Kabel und Leitungen':{wo:'IHKOSAPG'},
+ 'thema/Bei der Arbeit':{not:['bad']},'thema/Stühle':{not:['bad']},'thema/Kabel und Leitungen':{wo:'IHKOSAPGYT'},
  'ort/Arbeitsplatz':{tags:['arbeit']},'zeit/In der Mittagspause':{tags:['arbeit']},'thema/Sonntag':{not:['arbeit']},'zeit/Ein Wochenende':{not:['arbeit']},
- 'ort/Alter Friedhof':{not:['nacht']},'technik/Lichtmalen':{nwo:'OC'},'thema/Heimweg':{not:['morgen']},
+ 'ort/Alter Friedhof':{not:['nacht']},'technik/Lichtmalen':{nwo:'OCL'},'thema/Heimweg':{not:['morgen']},
  // Tageszeit, Sonne, Regen
  'licht/Blaue Stunde':{tags:['kalt','tageszeit'],not:['tag']},'licht/Goldene Stunde':{tags:['warm','sonnig','tageszeit']},
  'licht/Hartes Mittagslicht':{tags:['schatten','sonnig','grell','tageszeit']},'licht/Licht durch Blätter':{tags:['sonnig'],s:[4,5,6,7,8,9,10]},
  'licht/Nachts':{tags:['tageszeit']},'licht/Kerzenlicht':{tags:['warm','dunkel','tageszeit','innen']},'licht/Nur Kunstlicht':{tags:['tageszeit'],not:['himmel']},
- 'licht/Nur Fensterlicht':{tags:['innen'],not:['lampen']},'thema/Erste Lichter':{tags:['lampen'],wo:'SFGPWM'},
+ 'licht/Nur Fensterlicht':{tags:['innen'],not:['lampen']},'thema/Erste Lichter':{tags:['lampen'],wo:'SFGPWMTU'},
  'licht/Bei Regen':{tags:['regen'],not:['schatten','sonnig']},'licht/Graues Wetter':{not:['sonnig']},
  'thema/Hitze':{tags:['sonnig','tag','schatten','grell']},'thema/Sommerabend':{tags:['sonnig','tag']},'thema/Aprilwetter':{tags:['tag']},
  'thema/Nebel':{tags:['diffus'],not:['sonnig']},
@@ -1557,7 +1559,7 @@ const LOGIK2={
  'kniff/Nah, mittel, weit':{tags:['mehrfach','dreifach']},'kniff/Das erste Bild zählt nicht':{tags:['mehrfach']},
  'regel/Jedes Motiv nur einmal':{not:['mehrfach']},'regel/Höchstens doppelt so viele Auslösungen':{not:['dreifach']},
  // Farbe
- 'farbe/Nur warme Töne':{not:['kalt','misch']},'farbe/Nur kalte Töne':{not:['warm','misch']},'licht/Mischlicht':{tags:['misch'],wo:'IHKOCAPSMGF'},
+ 'farbe/Nur warme Töne':{not:['kalt','misch']},'farbe/Nur kalte Töne':{not:['warm','misch']},'licht/Mischlicht':{tags:['misch'],wo:'IHKOCAPSMGFLYTU'},
  'thema/Frost':{tags:['kalt']},'thema/Schnee':{tags:['kalt']},'thema/Laub':{tags:['warm']},'thema/Ernte':{tags:['warm']},'thema/Wärme im Winter':{tags:['warm']},
  // Brennweite
  'brennweite/Handy: nur Tele':{not:['eng'],tags:['tele']},'brennweite/Nur 135 mm':{tags:['tele']},'brennweite/Nur 200 mm':{tags:['tele']},
@@ -1587,8 +1589,8 @@ const MAXC={1:5,2:9,3:99};let LVQ=null;
 function lvCur(){const l=LVQ??st.level;return l>=1&&l<=3?l:3}
 // Echte Ortstypen. Ein Ort hat alle seine Buchstaben gleichzeitig (Park = Natur und Bäume).
 // Ohne festen Ort muss es mindestens einen dieser Ortstypen geben, an dem alle Bausteine gehen.
-const PLACES=['I','IF','H','K','O','OC','A','P','OS','S','SM','SW','SP','SNB','NB','NW','N','W','GB','G'];
-const IN_L='IHKOCAF',OUT_L='SGNBWM';
+const PLACES=['I','IF','Y','H','K','O','OC','L','A','P','OS','SD','T','U','NBQ','NWQ','S','SM','SW','SP','SNB','NB','NW','N','W','GB','G'];
+const IN_L='IHKOCAFLY',OUT_L='SGNBWMTUDQ';
 function ioOf(o){if(o.includes('P'))return 'beides';const i=[...o].some(c=>IN_L.includes(c)),a=[...o].some(c=>OUT_L.includes(c));return i&&!a?'drinnen':a&&!i?'draussen':'beides'}
 function placeOk(items){
   const fix=items.find(x=>x.o&&x.o!=='*');
