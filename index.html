@@ -1,4 +1,12 @@
 <!DOCTYPE html>
+<!--
+      /\         /\
+     /  \_______/  \
+    |   (o)   (o)   |     Na, schaust du dir den Code an?
+    |  ###  \_/  ### |     Viel Spaß beim Stöbern.
+     \      '_'     /      Der Waschbär passt auf.
+      '.___________.'      Kleiner Tipp: 5x aufs Logo tippen.
+-->
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -777,6 +785,22 @@ body:not([data-mode=free]):not([data-mode=day]) .kurz,body:not([data-mode=free])
 .zb{display:inline-block;margin-top:6px;padding:3px 9px;border:1px solid #cfc6b3;border-radius:999px;font-size:12.5px;line-height:1.3;color:var(--soft)}
 .zb.on{border-color:var(--acc);color:var(--acc);font-weight:600}
 </style>
+<style>
+/* ===== v34 Easter Egg: Waschbär (5x aufs Logo tippen). Wird nur bei Bedarf erzeugt und danach wieder entfernt. */
+.brand img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.wb{position:fixed;right:0;top:34%;z-index:60;width:128px;height:128px;transform:translateX(115%) rotate(0deg);transition:transform .55s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
+.wb.in{transform:translateX(26%) rotate(-16deg)}
+.wb.out{transition:transform .35s ease-in;transform:translateX(120%) rotate(0deg)}
+.wb svg{width:100%;height:100%;display:block;pointer-events:auto;cursor:pointer;overflow:visible}
+.wb .paw{transform-origin:30px 104px;animation:wbwink .5s ease-in-out .6s 4 alternate}
+.wb .lid{transform-origin:center;transform-box:fill-box;transform:scaleY(0);animation:wbblink 3.2s 1.4s}
+.wbsay{position:fixed;right:104px;top:calc(34% - 6px);z-index:61;max-width:min(210px,calc(100vw - 130px));background:var(--bg,#faf7f0);color:var(--ink,#23272a);border:1.5px solid var(--ink,#23272a);border-radius:16px 16px 4px 16px;padding:8px 12px;font:400 20px/1.15 var(--note,'Caveat',cursive);box-shadow:0 6px 18px rgba(0,0,0,.12);opacity:0;transform:translateY(6px) scale(.96);transition:opacity .3s .45s,transform .3s .45s;pointer-events:none}
+.wbsay.in{opacity:1;transform:none}
+.wbsay.out{transition:opacity .2s;opacity:0}
+@keyframes wbwink{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+@keyframes wbblink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.wb,.wb.in,.wb.out{transition:opacity .3s}.wb{opacity:0;transform:translateX(26%) rotate(-16deg)}.wb.in{opacity:1}.wb.out{opacity:0}.wb .paw,.wb .lid{animation:none}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="pqp" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="5" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="2" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.55" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter><filter id="pqs" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="8" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.05" result="na"/><feComposite in="SourceGraphic" in2="na" operator="in" result="s"/><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="1" seed="3" result="w"/><feDisplacementMap in="s" in2="w" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -876,9 +900,26 @@ body:not([data-mode=free]):not([data-mode=day]) .kurz,body:not([data-mode=free])
       <p class="about" id="stats"></p></div>
       </details></li>
       <li><button type="button" class="mi" id="halloOpen" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M5 4.5h10.5l3.5 3.5v11.5H5z"/><path d="M8.5 10.5h7M8.5 14h7M8.5 17.2h4"/></svg><span><b>Willkommen</b><small>Die kurze Einführung noch einmal</small></span><i aria-hidden="true">›</i></button></li>
+      <li><button type="button" class="mi" id="aboutOpen" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.4"/></svg><span><b>Über Photo Quest</b><small>Original, Entstehung, Rechte</small></span><i aria-hidden="true">›</i></button></li>
       <li><button type="button" class="mi" id="privOpen2" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M12 3.5 5 6.3v5.2c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6.3z"/><path d="M9.2 12.2l2 2 3.7-4"/></svg><span><b>Datenschutz</b><small>Was mit deinen Angaben passiert</small></span><i aria-hidden="true">›</i></button></li>
     </ul>
-    <p class="mver">ArtDeRocks Photo Quest · Origins<br>Version 32 · Stand 10. Dezember 2026</p>
+    <p class="mver">ArtDeRocks Photo Quest · Origins<br>Version 34 · Stand 10. Dezember 2026</p>
+  </form>
+</dialog>
+<dialog id="about" aria-labelledby="aboutT">
+  <form method="dialog" class="priv">
+    <h2 id="aboutT">Über Photo Quest</h2>
+    <p class="about"><b>Das Original.</b> Ein unabhängiges Fotografieprojekt von Michael Weidmüller · ArtDeRocks. Kostenlos, ohne Werbung, aus Freude an der Fotografie.</p>
+    <h3>Erstveröffentlichung</h3>
+    <p>Dezember 2026 unter <a href="https://artderocks.github.io/photo-quest/" target="_blank" rel="noopener">artderocks.github.io/photo-quest</a></p>
+    <h3>Entstehung</h3>
+    <p>Idee, Konzept sowie Auswahl und Bearbeitung der Aufgaben, Tipps und Meisterstücke stammen von mir. Programmiert und in Teilen getextet wurde die App mit Unterstützung künstlicher Intelligenz.</p>
+    <h3>Rechte</h3>
+    <p>© 2026 Michael Weidmüller. Alle Rechte vorbehalten. Du darfst die App kostenlos nutzen und den Link gern weitergeben. Die App oder Teile davon zu kopieren, zu verändern, unter anderem Namen zu veröffentlichen oder zu verkaufen, ist nur mit meiner schriftlichen Zustimmung erlaubt.</p>
+    <p>Ausgenommen sind die Schriften Cinzel, Inter, Damion und Caveat. Sie stehen unter der SIL Open Font License 1.1.</p>
+    <h3>Kontakt</h3>
+    <p><a href="mailto:michael.weidmueller@gmx.de">michael.weidmueller@gmx.de</a></p>
+    <div class="dlgfoot"><button type="submit" class="dice">Schließen</button></div>
   </form>
 </dialog>
 <dialog id="priv" aria-labelledby="privT">
@@ -3190,10 +3231,52 @@ const MENU=$('menu');
 $('menuOpen').addEventListener('click',()=>{if(MENU.showModal)MENU.showModal();else MENU.setAttribute('open','')});
 MENU.addEventListener('click',e=>{if(e.target===MENU||e.target.closest('[data-go]'))MENU.close()},true);
 $('privOpen2').addEventListener('click',()=>$('privOpen').click());
+$('aboutOpen').addEventListener('click',()=>{const d=$('about');if(d.showModal)d.showModal();else d.setAttribute('open','')});
 $('privOpen').addEventListener('click',()=>{const d=$('priv');if(d.showModal)d.showModal();else d.setAttribute('open','')});
 // Offline: nur außerhalb von Claude (GitHub Pages), Claude regelt das selbst
 if(!INCLAUDE&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
+</script>
+<script>
+/* v34 Easter Egg: Waschbär. Eigenständig, fasst nichts von der App an. */
+(function(){try{
+  console.log("%c"+String.raw`      /\         /\
+     /  \_______/  \
+    |   (o)   (o)   |
+    |  ###  \_/  ### |
+     \      '_'     /
+      '.___________.'`+"\n\nHallo! Hier wohnt ein Waschbär. Tipp 5x aufs Logo.","font-family:monospace;color:#1e788c");
+  var SVG='<svg viewBox="0 0 128 128" aria-hidden="true"><g stroke="#23272a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">'
+   +'<path d="M24 44 21 13 49 29Z" fill="#9a958c"/><path d="M104 44 107 13 79 29Z" fill="#9a958c"/>'
+   +'<path d="M28 36 26 21 40 29Z" fill="#3a3b3d" stroke="none"/><path d="M100 36 102 21 88 29Z" fill="#3a3b3d" stroke="none"/>'
+   +'<path d="M64 24C97 24 116 46 116 70 116 96 93 112 64 112 35 112 12 96 12 70 12 46 31 24 64 24Z" fill="#a8a399"/>'
+   +'<path d="M64 42C85 42 103 54 108 67 102 92 86 106 64 106 42 106 26 92 20 67 25 54 43 42 64 42Z" fill="#f6f2ea"/>'
+   +'<path d="M16 66C24 51 43 53 55 63L64 69 73 63C85 53 104 51 112 66 108 81 91 85 78 78L64 74 50 78C37 85 20 81 16 66Z" fill="#2f3134"/>'
+   +'<path d="M64 31 59 50 64 59 69 50Z" fill="#2f3134" stroke="none"/></g>'
+   +'<circle cx="40" cy="67" r="6.5" fill="#fff"/><circle cx="88" cy="67" r="6.5" fill="#fff"/>'
+   +'<circle cx="41" cy="67.5" r="3.6" fill="#15171a"/><circle cx="89" cy="67.5" r="3.6" fill="#15171a"/>'
+   +'<circle cx="42.4" cy="65.8" r="1.3" fill="#fff"/><circle cx="90.4" cy="65.8" r="1.3" fill="#fff"/>'
+   +'<ellipse class="lid" cx="88" cy="67" rx="7.5" ry="7.5" fill="#2f3134"/>'
+   +'<circle cx="31" cy="90" r="5.5" fill="#e8a59b" opacity=".55"/><circle cx="97" cy="90" r="5.5" fill="#e8a59b" opacity=".55"/>'
+   +'<g stroke="#23272a" stroke-width="2.6" stroke-linecap="round" fill="none"><ellipse cx="64" cy="85" rx="6.5" ry="4.6" fill="#23272a"/><path d="M64 90v4M55 94q9 8 18 0"/></g>'
+   +'<g class="paw"><path d="M30 104C22 104 17 97 19 90 21 84 29 82 35 86 41 90 40 104 30 104Z" fill="#a8a399" stroke="#23272a" stroke-width="2.6"/><path d="M23 88l2 4M28 85l1 4M34 87l-1 4" stroke="#23272a" stroke-width="2" stroke-linecap="round"/></g>'
+   +'</svg>';
+  var SAYS=['Psst … ich wollte mir nur kurz dein Objektiv ausleihen.','Nachtaktiv. Perfekt für Langzeitbelichtungen.','Die Maske trag ich immer. Fotografieren darfst du mich trotzdem.','Hast du heute schon was Schönes fotografiert?','Ich sortiere nur kurz deine Würfel. Ehrenwort.','Bestes Motiv der Stadt: Mülltonne im Mondschein.','Mein Lieblingslicht? Die Straßenlaterne um drei Uhr nachts.','Ich hab keine Ahnung von Blende. Aber ich seh gut aus.'];
+  var last=-1,busy=false,taps=[];
+  function show(){
+    if(busy)return;busy=true;
+    var i;do{i=Math.floor(Math.random()*SAYS.length)}while(i===last&&SAYS.length>1);last=i;
+    var w=document.createElement('div');w.className='wb';w.innerHTML=SVG;
+    var b=document.createElement('div');b.className='wbsay';b.setAttribute('role','status');b.textContent=SAYS[i];
+    document.body.appendChild(w);document.body.appendChild(b);
+    void w.offsetWidth;setTimeout(function(){w.classList.add('in');b.classList.add('in')},30);
+    var done=false;function bye(){if(done)return;done=true;w.classList.add('out');b.classList.add('out');setTimeout(function(){w.remove();b.remove();busy=false},450)}
+    w.addEventListener('click',bye);setTimeout(bye,5200);
+  }
+  window.pqWaschbaer=show;
+  var logo=document.querySelector('.brand img');
+  if(logo)logo.addEventListener('click',function(){var t=Date.now();taps=taps.filter(function(x){return t-x<2500});taps.push(t);if(taps.length>=5){taps=[];show()}});
+}catch(e){}})();
 </script>
 </body>
 </html>
