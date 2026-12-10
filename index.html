@@ -717,6 +717,39 @@ body[data-mode=atelier] footer{padding-bottom:calc(24px + env(safe-area-inset-bo
 #blDl{text-decoration:none;display:inline-flex;align-items:center}
 .bkf{margin-top:10px;font-size:15px}
 .bkf small{color:var(--soft);font-size:13px}
+
+/* ===== v29 Willkommen */
+#hallo{width:min(460px,calc(100% - 24px))}
+.hallo{padding:30px 0 16px!important}
+.htrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.htrack::-webkit-scrollbar{display:none}
+.hcard{flex:0 0 100%;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;padding:0 clamp(18px,5vw,28px) 6px}
+.hkick{font:400 21px/1.1 var(--note);color:var(--acc);margin:0 0 2px}
+.htitle{font:400 clamp(38px,10vw,46px)/1.15 var(--hand);margin:0 0 12px;letter-spacing:0;padding-bottom:6px;background:linear-gradient(var(--acc),var(--acc)) left bottom/72px 3px no-repeat}
+.hlead{font-size:16.5px;line-height:1.5;margin:0 0 16px}
+.hlist{list-style:none;margin:0;padding:0}
+.hlist li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-bottom:1px dashed #cfc6b3;font-size:15px;line-height:1.45;color:var(--soft)}
+.hlist li:last-child{border-bottom:0}
+.hlist b{display:block;color:var(--ink);font-size:16px;margin-bottom:1px}
+.hdot svg{width:28px;height:28px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:url(#pqp)}
+.hic{display:block;width:30px;height:30px;background:var(--ink);-webkit-mask:var(--ic) no-repeat center/contain;mask:var(--ic) no-repeat center/contain}
+.htabs li{padding:9px 0}
+.hgear{font-size:14px;color:var(--soft);margin:0 0 10px}
+.hgbtn{width:100%}
+.hq{font:400 22px/1.2 var(--note);margin:20px 0 10px;color:var(--ink)}
+.hpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hpick .copy{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:12px 14px;min-height:64px;white-space:normal}
+.hpick b{font-size:15px;color:var(--ink)}
+.hpick small{font-size:13px;color:var(--soft);font-weight:400}
+.hnote{font-size:13px;color:var(--soft);margin:14px 0 0}
+.hnav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:14px clamp(18px,5vw,28px) 0;border-top:1px dashed #cfc6b3;margin-top:10px}
+.hskip{all:unset;cursor:pointer;font-size:15px;color:var(--soft);padding:10px 4px;justify-self:start}
+.hskip:focus-visible{outline:2px solid var(--acc);border-radius:4px}
+.hdots{display:flex;gap:8px}
+.hdots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--acc);cursor:pointer;box-sizing:border-box}
+.hdots i.on{background:var(--acc)}
+.hnext{justify-self:end;flex:none;min-height:46px;padding:0 20px;font-size:16px}
+@media (max-width:360px){.hpick{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -814,9 +847,10 @@ body[data-mode=atelier] footer{padding-bottom:calc(24px + env(safe-area-inset-bo
       <p class="about" style="margin-top:8px">Geschafft? Tipp auf <strong>Geschafft</strong>, beantworte eine kurze Frage und hol dir den Stempel fürs Gipfelbuch: Bronze für Leicht, Silber für Mittel, Gold für Knifflig, Grün für den Lernpfad. Keine Punkte, keine Rangliste.</p>
       <p class="about" id="stats"></p></div>
       </details></li>
+      <li><button type="button" class="mi" id="halloOpen" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M5 4.5h10.5l3.5 3.5v11.5H5z"/><path d="M8.5 10.5h7M8.5 14h7M8.5 17.2h4"/></svg><span><b>Willkommen</b><small>Die kurze Einführung noch einmal</small></span><i aria-hidden="true">›</i></button></li>
       <li><button type="button" class="mi" id="privOpen2" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M12 3.5 5 6.3v5.2c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6.3z"/><path d="M9.2 12.2l2 2 3.7-4"/></svg><span><b>Datenschutz</b><small>Was mit deinen Angaben passiert</small></span><i aria-hidden="true">›</i></button></li>
     </ul>
-    <p class="mver">ArtDeRocks Photo Quest · Origins<br>Version 28 · Stand 10. Dezember 2026</p>
+    <p class="mver">ArtDeRocks Photo Quest · Origins<br>Version 29 · Stand 10. Dezember 2026</p>
   </form>
 </dialog>
 <dialog id="priv" aria-labelledby="privT">
@@ -919,12 +953,51 @@ body[data-mode=atelier] footer{padding-bottom:calc(24px + env(safe-area-inset-bo
     <div class="bkbtns"><button class="dice" type="button" id="blShare">Teilen oder sichern</button><a class="copy" id="blDl" download="ausstellungsblatt.jpg" href="#">Herunterladen</a><button class="copy" value="x">Schließen</button></div>
   </form>
 </dialog>
+<dialog id="hallo" aria-labelledby="hT1" aria-describedby="hT1d">
+  <form method="dialog" class="hallo">
+    <div class="htrack" id="htrack">
+      <section class="hcard" aria-label="Karte 1 von 3">
+        <p class="hkick">Willkommen bei</p>
+        <h2 class="htitle" id="hT1">Photo Quest</h2>
+        <p class="hlead" id="hT1d">Geh raus und fotografier. Die App gibt dir Aufgaben und Ideen, die Bilder bringst du mit.</p>
+        <ul class="hlist">
+          <li><span class="hdot" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span><b>Keine Likes, keine Punkte, keine Rangliste.</b> Es zählt nur, dass du losgehst.</span></li>
+          <li><span class="hdot" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M3.5 19.5 9.5 8l4 6 2.5-3.5 4.5 9z"/><path d="M9.5 8V4.5l3 1.2-3 1.2"/></svg></span><span><b>Gipfelbuch statt Bewertung.</b> Was du geschafft hast, trägst du selbst ein, auf Ehrenwort.</span></li>
+          <li><span class="hdot" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M12 3.5 5 6.3v5.2c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6.3z"/><path d="M9.2 12.2l2 2 3.7-4"/></svg></span><span><b>Alles bleibt bei dir.</b> Kein Konto, keine Werbung, nichts wird verschickt.</span></li>
+        </ul>
+      </section>
+      <section class="hcard" aria-label="Karte 2 von 3">
+        <p class="hkick">So funktioniert’s</p>
+        <h2 class="htitle">Fünf Wege zum Bild</h2>
+        <ul class="hlist htabs"><li><span class="hic" data-ic="free" aria-hidden="true"></span><span><b>Würfeln</b>Eine zufällige Aufgabe, immer wieder neu. Mit dem Schloss behältst du, was dir gefällt.</span></li><li><span class="hic" data-ic="day" aria-hidden="true"></span><span><b>Heute</b>Die Aufgabe des Tages, für alle gleich.</span></li><li><span class="hic" data-ic="month" aria-hidden="true"></span><span><b>Monat</b>Ein großes Thema mit zwölf Ideen, ganz ohne Zeitdruck.</span></li><li><span class="hic" data-ic="learn" aria-hidden="true"></span><span><b>Lernen</b>18 Schritte für den Einstieg, von Licht bis Bildgeschichte.</span></li><li><span class="hic" data-ic="atelier" aria-hidden="true"></span><span><b>Atelier</b>Deine eigene Fotoserie, das Meisterstück.</span></li></ul>
+      </section>
+      <section class="hcard" aria-label="Karte 3 von 3">
+        <p class="hkick">Fast geschafft</p>
+        <h2 class="htitle">Deine Ausrüstung</h2>
+        <p class="hlead">Womit fotografierst du? Sag der App, was du dabei hast. Dann passen Aufgaben und Tipps zu deinem Handy oder deiner Kamera.</p>
+        <p class="hgear" id="hGearSum"></p>
+        <button class="copy hgbtn" type="button" id="hGear">Ausrüstung einstellen</button>
+        <h3 class="hq">Wo möchtest du anfangen?</h3>
+        <div class="hpick">
+          <button class="copy" type="button" data-hstart="learn"><b>Ich fange gerade an</b><small>Mit dem Lernpfad</small></button>
+          <button class="copy" type="button" data-hstart="free"><b>Ich will gleich los</b><small>Erste Aufgabe würfeln</small></button>
+        </div>
+        <p class="hnote">Diese Einführung findest du jederzeit wieder im Menü.</p>
+      </section>
+    </div>
+    <div class="hnav">
+      <button class="hskip" type="button" id="hSkip">Überspringen</button>
+      <div class="hdots" id="hdots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <button class="dice hnext" type="button" id="hNext" autofocus>Weiter</button>
+    </div>
+  </form>
+</dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 {
 // ===== Speichern: auf dem Gerät und (in Claude) im eigenen Claude-Konto, damit nichts verloren geht und Mac + iPhone gleich sind
-const SYNC_KEYS=['fq-state2','fq-gear','fq-gear-asked','fq-book','fq-carry','fq-wetter','fq-atelier'];
+const SYNC_KEYS=['fq-state2','fq-gear','fq-gear-asked','fq-book','fq-carry','fq-wetter','fq-atelier','fq-hallo'];
 let CCOL=null,cTimer=null,cBusy=false,cFails=0,BOOT=true;const CPEND=new Set();
 const LS=(()=>{
   const mem={};let ok=true;try{localStorage.setItem('fq-probe','1');localStorage.removeItem('fq-probe')}catch(e){ok=false}
@@ -2982,12 +3055,36 @@ function reloadState(){
   try{renderMini();if($('book').open)renderBook()}catch(e){}
 }
 const CLOUD=cloudInit(reloadState);
-const askGear=()=>{let asked=null;try{asked=LS.getItem('fq-gear-asked')}catch(e){asked='1'}if(!asked&&!gear&&!$('gear').open)openGear()};
+const askGear=()=>{let seen='1';try{seen=LS.getItem('fq-hallo')}catch(e){}if(location.hash==='#test')return;if(!seen){if(!document.querySelector('dialog[open]'))setTimeout(()=>openHallo(0),0);return}let asked=null;try{asked=LS.getItem('fq-gear-asked')}catch(e){asked='1'}if(!asked&&!gear&&!$('gear').open)openGear()};
 BOOT=false;
 if(INCLAUDE)Promise.race([CLOUD,new Promise(r=>setTimeout(r,5000))]).then(askGear);else setTimeout(askGear,400);
 // Datenschutz-Fenster: in Claude den Claude-Absatz, sonst den GitHub-Absatz zeigen
 document.querySelectorAll('#priv [data-cl]').forEach(e=>e.hidden=!INCLAUDE);
 document.querySelectorAll('#priv [data-gh]').forEach(e=>e.hidden=INCLAUDE);
+
+// --- Willkommen (v29): drei Karten beim ersten Öffnen, später im Menü
+const HAL=$('hallo'),HTR=$('htrack');let hRet=false,hCur=0,hY=null;
+function hIdx(){return Math.round(HTR.scrollLeft/Math.max(1,HTR.clientWidth))}
+function hCards(i){[...HTR.children].forEach((c,j)=>{c.setAttribute('aria-hidden',j===i?'false':'true');c.querySelectorAll('button').forEach(b=>b.tabIndex=j===i?0:-1)})}
+function hSync(){const i=hCur=hIdx();hCards(i);[...$('hdots').children].forEach((d,j)=>d.classList.toggle('on',j===i));$('hNext').textContent=i>=2?'Los geht’s':'Weiter';$('hSkip').style.visibility=i>=2?'hidden':''}
+function hGo(i,smooth){hCur=i;hCards(i);[...$('hdots').children].forEach((d,j)=>d.classList.toggle('on',j===i));$('hNext').textContent=i>=2?'Los geht’s':'Weiter';$('hSkip').style.visibility=i>=2?'hidden':'';const c=HTR.children[i];if(c)c.scrollIntoView({behavior:smooth===false?'auto':'smooth',inline:'start',block:'nearest'});if(smooth===false)setTimeout(hSync,0)}
+function hGearSum(){const g=gear;let t='Noch nichts eingestellt. Ohne Angabe geht die App vom Handy aus.';
+  if(g){const a=[];if(g.handy)a.push('Handy');(g.cams||[]).forEach(c=>{if(g.kamera)a.push(c.n?c.n:'Kamera')});if(g.blitz)a.push('Blitz');if(a.length)t='Eingestellt: '+a.join(', ')+'.'}
+  $('hGearSum').textContent=t;$('hGear').textContent=g?'Ausrüstung ändern':'Ausrüstung einstellen'}
+function openHallo(card){
+  document.querySelectorAll('#hallo .hic').forEach(e=>{const b=document.querySelector('#modes [data-m="'+e.dataset.ic+'"]');if(b)e.style.setProperty('--ic',getComputedStyle(b).getPropertyValue('--ic'))});
+  if(hY==null)hY=scrollY;hGearSum();hCards(card||0);showDlg(HAL);$('hNext').focus({preventScroll:true});hGo(card||0,false);requestAnimationFrame(()=>hGo(card||0,false));
+}
+HAL.addEventListener('close',()=>{try{LS.setItem('fq-hallo','1')}catch(e){}if(hY!=null&&!hRet){const y=hY;hY=null;scrollTo(0,y)}});
+HTR.addEventListener('scroll',()=>{clearTimeout(HTR._t);HTR._t=setTimeout(hSync,80)},{passive:true});
+$('hNext').addEventListener('click',()=>{const i=hCur;if(i>=2)HAL.close();else hGo(i+1)});
+$('hSkip').addEventListener('click',()=>HAL.close());
+$('hdots').addEventListener('click',e=>{const k=[...$('hdots').children].indexOf(e.target);if(k>=0)hGo(k)});
+HAL.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'){e.preventDefault();hGo(Math.min(2,hCur+1))}else if(e.key==='ArrowLeft'){e.preventDefault();hGo(Math.max(0,hCur-1))}});
+$('hGear').addEventListener('click',()=>{hRet=true;HAL.close();openGear()});
+$('gear').addEventListener('close',()=>{if(hRet){hRet=false;setTimeout(()=>openHallo(2),60)}});
+HAL.addEventListener('click',e=>{const b=e.target.closest('[data-hstart]');if(!b)return;HAL.close();const t=document.querySelector('#modes [data-m="'+b.dataset.hstart+'"]');if(t){t.click();setTimeout(()=>{const c=document.querySelector('main .card:not([hidden])')||t;c.scrollIntoView({behavior:'smooth',block:'start'})},120)}});
+$('halloOpen').addEventListener('click',()=>openHallo(0));
 // --- Menü (v25): Ausrüstung, Hilfe, Datenschutz, Version
 const MENU=$('menu');
 $('menuOpen').addEventListener('click',()=>{if(MENU.showModal)MENU.showModal();else MENU.setAttribute('open','')});
