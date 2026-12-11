@@ -1,4 +1,4 @@
-// ArtDeRocks Photo Quest – Offline-Speicher
+// Photo Quest – Offline-Speicher
 // Bei neuen Schriften oder Symbolen die Nummer in CACHE erhöhen.
 // index.html kommt immer frisch aus dem Netz, wenn es da ist; sonst aus dem Speicher.
 const CACHE = 'pq-v1';
@@ -9,7 +9,7 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
 
-// Nur eigene alte Speicher löschen: Photo Quest und Blitz-Helfer teilen sich artderocks.github.io.
+// Nur eigene alte Speicher löschen: Photo Quest und Blitz-Helfer teilen sich dieselbe Adresse.
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
     .then(ks => Promise.all(ks.filter(k => k.startsWith('pq-') && k !== CACHE).map(k => caches.delete(k))))
