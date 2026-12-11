@@ -13,6 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F3F4F1">
+<script>try{var t=localStorage.getItem("fq-theme")||"auto",dk=t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=dk?"dark":"light";if(dk)document.querySelector("meta[name=theme-color]").content="#1d1b18"}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Photo Quest">
 <meta name="mobile-web-app-capable" content="yes">
@@ -850,6 +851,73 @@ body[data-mode=free] #rows:not(.open),body[data-mode=day] #rows:not(.open){displ
 .kurz:has(.khq.neu) .kt .kk{padding-right:130px}
 @media (prefers-reduced-motion:reduce){.film.show{animation:none}#rows .row.flash{animation:none;background:rgba(30,120,140,.1)}}
 </style>
+<style>
+/* ===== v37 Menü Darstellung + Sicherungs-Hinweis */
+.mthm{padding-bottom:12px}
+.mi.mstat{cursor:default}
+.thmseg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 2px 42px}
+.thmseg .chip{min-height:36px;padding:6px 12px;font-size:14.5px}
+.bkinfo{margin-top:6px}
+.bkhint{margin:18px 0 0;padding:12px 14px;text-align:left;border:1.5px dashed #b9ae95;border-radius:4px;font-size:15px;line-height:1.45}
+.bkhint p{margin:0 0 10px}
+.bkhb{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.bkhb .bkgo{border-color:var(--acc);color:var(--acc);font-weight:600}
+#bookOpen{position:relative}
+#bookOpen.due::after{content:"";position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#d9822b;box-shadow:0 0 0 2px var(--page)}
+
+/* ===== v37 Dunkelmodus: Notizbuch bei Nacht */
+html[data-theme=dark]{color-scheme:dark;--page:#1b1a17;--bg:#26241f;--panel:#2d2a25;--line:#433e35;--ink:#ebe5d8;--soft:#b2aa9a;--acc:#63b7ca;--acc-ink:#0f1a1d;--tint:#1d3a41;--gold:#d6aa5a;--film:#111;--dk-b:#4a4439;--dk-b2:#3a352d}
+html[data-theme=dark] body{background-color:#151412}
+html[data-theme=dark] body::before,html[data-theme=dark] main::before{filter:invert(1) brightness(.75)}
+html[data-theme=dark] .brand img{filter:invert(1) brightness(.92)}
+html[data-theme=dark] .col::after{filter:invert(1) brightness(.6)}
+html[data-theme=dark] h1,html[data-theme=dark] .theme{color:var(--ink)}
+html[data-theme=dark] .tape,html[data-theme=dark] dialog::before{background:rgba(120,108,80,.7)}
+html[data-theme=dark] .card,html[data-theme=dark] .modes{filter:drop-shadow(0 2px 1px rgba(0,0,0,.4)) drop-shadow(0 10px 16px rgba(0,0,0,.35))}
+html[data-theme=dark] .tabs,html[data-theme=dark] .panel,html[data-theme=dark] .werk{box-shadow:0 1px 1px rgba(0,0,0,.35),0 6px 14px rgba(0,0,0,.3)!important}
+@media(max-width:899px){html[data-theme=dark] .ctrl{background:rgba(32,30,26,.94)!important;box-shadow:0 -1px 0 var(--line),0 -8px 20px rgba(0,0,0,.35)!important}}
+@media(min-width:900px){
+html[data-theme=dark] main{background:linear-gradient(90deg,var(--bg) 0,var(--bg) calc(100% - var(--px) - var(--rp) - var(--gut)/2),#2b2823 calc(100% - var(--px) - var(--rp) - var(--gut)/2),#2b2823 100%);box-shadow:0 1px 0 #3d382f,0 3px 0 #24221e,0 4px 0 #3d382f,0 6px 0 #211f1b,0 7px 0 #3d382f,0 18px 40px rgba(0,0,0,.55)}
+html[data-theme=dark] .ctrl{background:none!important;box-shadow:none!important}
+}
+html[data-theme=dark] dialog{box-shadow:0 2px 3px rgba(0,0,0,.4),0 24px 60px rgba(0,0,0,.6)}
+html[data-theme=dark] dialog::backdrop{background:rgba(0,0,0,.6)}
+html[data-theme=dark] .toast{background:#ebe5d8;color:#1b1a17}
+/* Linien und Ränder */
+html[data-theme=dark] .rows{border-top-color:var(--dk-b)!important}
+html[data-theme=dark] .seg button+button{border-left-color:var(--dk-b)!important}
+html[data-theme=dark] .back{border-color:var(--dk-b)!important}
+html[data-theme=dark] .tgrid li,html[data-theme=dark] .side .panel{border-bottom-color:var(--dk-b)!important}
+html[data-theme=dark] .en,html[data-theme=dark] .mlist>li,html[data-theme=dark] .alist>li,html[data-theme=dark] .aph,html[data-theme=dark] .wlist button,html[data-theme=dark] .hlist li,html[data-theme=dark] .blist li,html[data-theme=dark] .xlist>li{border-bottom-color:var(--dk-b)}
+html[data-theme=dark] .mver,html[data-theme=dark] .hnav,html[data-theme=dark] .kgo,html[data-theme=dark] .kst,html[data-theme=dark] .ktog{border-top-color:var(--dk-b)}
+html[data-theme=dark] .del,html[data-theme=dark] .chip,html[data-theme=dark] .kchips li,html[data-theme=dark] .kchips button,html[data-theme=dark] .zb,html[data-theme=dark] #atl input[type=text],html[data-theme=dark] #fvTitle{border-color:var(--dk-b)}
+html[data-theme=dark] .chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+html[data-theme=dark] .khelp,html[data-theme=dark] .bkhint{border-color:#5a5345}
+html[data-theme=dark] .carry button{background:linear-gradient(#2d2a25,#24221e)!important;border-color:var(--dk-b)!important;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+html[data-theme=dark] fieldset{border-color:var(--dk-b);background:rgba(255,255,255,.03)}
+html[data-theme=dark] .newt li{background:rgba(255,255,255,.03)}
+html[data-theme=dark] textarea{background:repeating-linear-gradient(transparent 0 27px,#3b4b4f 27px 28px) 0 2px/100% 28px local,transparent}
+html[data-theme=dark] textarea::placeholder{color:#857e70}
+html[data-theme=dark] .pdots i{border-color:#8a8274}
+/* Aufgabe, Chips */
+html[data-theme=dark] .kurz,html[data-theme=dark] .ptip{background:rgba(99,183,202,.09)}
+html[data-theme=dark] .kchips button:active{background:#34302a}
+html[data-theme=dark] #rows .row.flash{animation-name:rowflashdk}
+@keyframes rowflashdk{0%,40%{background:rgba(99,183,202,.18)}100%{background:transparent}}
+/* Knöpfe mit Akzentfläche: dunkleres Petrol, weiße Schrift */
+html[data-theme=dark] .dice{background:#1f7f94!important;border-color:#1f7f94!important;color:#fff!important;box-shadow:0 2px 0 #0f4955,0 6px 14px rgba(0,0,0,.4)}
+html[data-theme=dark] .khq[aria-expanded=true] b{color:var(--acc-ink)}
+html[data-theme=dark] .aph.done .pn,html[data-theme=dark] .sensor button[aria-pressed="true"]{color:var(--acc-ink)}
+/* Lernpfad und Fotos */
+html[data-theme=dark] .fth,html[data-theme=dark] .oth{background:#3a3731}
+html[data-theme=dark] .wph,html[data-theme=dark] .wcov{background:#efe9dc}
+html[data-theme=dark] .fviewf img{background:#141311}
+html[data-theme=dark] .adel{color:#e0806e!important}
+html[data-theme=dark] .del.armed{color:#e0806e;border-color:#e0806e}
+html[data-theme=dark] .acts .ib{color:#8d877b}
+html[data-theme=dark] .stamp{mix-blend-mode:normal;opacity:.92}
+html[data-theme=dark] .wbsay{box-shadow:0 6px 18px rgba(0,0,0,.5)}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="pqp" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="5" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="2" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.55" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter><filter id="pqs" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="8" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.05" result="na"/><feComposite in="SourceGraphic" in2="na" operator="in" result="s"/><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="1" seed="3" result="w"/><feDisplacementMap in="s" in2="w" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -947,11 +1015,12 @@ body[data-mode=free] #rows:not(.open),body[data-mode=day] #rows:not(.open){displ
       <p class="about" style="margin-top:8px">Geschafft? Tipp auf <strong>Geschafft</strong>, beantworte eine kurze Frage und hol dir den Stempel fürs Gipfelbuch: Bronze für Leicht, Silber für Mittel, Gold für Knifflig, Grün für den Lernpfad. Keine Punkte, keine Rangliste.</p>
       <p class="about" id="stats"></p></div>
       </details></li>
+      <li class="mthm"><div class="mi mstat"><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg><span><b>Darstellung</b><small>Hell, dunkel oder wie dein Gerät</small></span><i aria-hidden="true"></i></div><div class="thmseg" id="thmSeg" role="group" aria-label="Darstellung"><button type="button" class="chip" data-thm="auto" aria-pressed="true">Wie Gerät</button><button type="button" class="chip" data-thm="light" aria-pressed="false">Hell</button><button type="button" class="chip" data-thm="dark" aria-pressed="false">Dunkel</button></div></li>
       <li><button type="button" class="mi" id="halloOpen" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M5 4.5h10.5l3.5 3.5v11.5H5z"/><path d="M8.5 10.5h7M8.5 14h7M8.5 17.2h4"/></svg><span><b>Willkommen</b><small>Die kurze Einführung noch einmal</small></span><i aria-hidden="true">›</i></button></li>
       <li><button type="button" class="mi" id="aboutOpen" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.4"/></svg><span><b>Über Photo Quest</b><small>Original, Entstehung, Rechte</small></span><i aria-hidden="true">›</i></button></li>
       <li><button type="button" class="mi" id="privOpen2" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M12 3.5 5 6.3v5.2c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6.3z"/><path d="M9.2 12.2l2 2 3.7-4"/></svg><span><b>Datenschutz</b><small>Was mit deinen Angaben passiert</small></span><i aria-hidden="true">›</i></button></li>
     </ul>
-    <p class="mver">Photo Quest · Origins<br>Version 36 · Stand 11. Dezember 2026</p>
+    <p class="mver">Photo Quest · Origins<br>Version 37 · Stand 11. Dezember 2026</p>
   </form>
 </dialog>
 <dialog id="about" aria-labelledby="aboutT">
@@ -1036,7 +1105,7 @@ body[data-mode=free] #rows:not(.open),body[data-mode=day] #rows:not(.open){displ
       <div class="dlgfoot"><button type="button" class="copy" id="doneCancel">Abbrechen</button><button type="submit" class="dice" id="doneGo" disabled>Stempeln</button></div>
     </div>
     <div id="doneYay" hidden>
-      <div class="yay"><span id="yayStamp"></span><h2 id="yayT"></h2><p class="about">Steht jetzt in deinem Gipfelbuch.</p><ul class="newt" id="yayNew"></ul></div>
+      <div class="yay"><span id="yayStamp"></span><h2 id="yayT"></h2><p class="about">Steht jetzt in deinem Gipfelbuch.</p><ul class="newt" id="yayNew"></ul><div class="bkhint" id="bkHint" hidden></div></div>
       <div class="dlgfoot"><button type="button" class="copy" id="yayBook">Gipfelbuch</button><button type="button" class="dice" id="yayOk">Weiter</button></div>
     </div>
   </form>
@@ -1051,6 +1120,7 @@ body[data-mode=free] #rows:not(.open),body[data-mode=day] #rows:not(.open){displ
     <ul class="tgrid" id="tgrid"></ul>
     <h3>Sicherung</h3>
     <p class="about">Speichere dein Gipfelbuch als Datei, zum Beispiel vor einem Handywechsel. Beim Laden kommt nichts abhanden, Einträge werden nur ergänzt.</p>
+    <p class="about bkinfo" id="bkInfo"></p>
     <div class="bkbtns" style="margin-top:10px"><button class="copy" id="bkSave" type="button">Sicherung speichern</button><label class="copy filebtn">Sicherung laden<input type="file" id="bkLoad" accept=".json,application/json" hidden></label></div>
     <label class="chk bkf" id="bkfRow" hidden><input type="checkbox" id="bkFotos"> <span>Fotos der Meisterstücke mitsichern <small id="bkfInfo"></small></span></label>
   </div>
@@ -3109,22 +3179,22 @@ $('entries').addEventListener('click',e=>{
 });
 function backupData(){const o={app:'Photo Quest',v:1,saved:TODAY,book:BOOK,gear,atelier:ATL};if($('bkFotos').checked&&BKF)o.fotos=BKF;return JSON.stringify(o,null,1)}
 function plainDownload(data,name){
-  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Sicherung gespeichert')}
-  catch(e){navigator.clipboard.writeText(data).then(()=>toast('Sicherung als Text kopiert'),()=>toast('Speichern ist hier nicht möglich'))}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);bkMark();toast('Sicherung gespeichert')}
+  catch(e){navigator.clipboard.writeText(data).then(()=>{bkMark();toast('Sicherung als Text kopiert')},()=>toast('Speichern ist hier nicht möglich'))}
 }
 const INCLAUDE=!!(window.claude&&typeof window.claude.use==='function');let DL=null;
 if(INCLAUDE){try{window.claude.use('downloads').then(n=>{DL=n},()=>{DL=null})}catch(e){}}
-function copyBackup(data){(navigator.clipboard?navigator.clipboard.writeText(data):Promise.reject()).then(()=>toast('Sicherung als Text kopiert'),()=>toast('Speichern ist hier nicht möglich'))}
+function copyBackup(data){(navigator.clipboard?navigator.clipboard.writeText(data):Promise.reject()).then(()=>{bkMark();toast('Sicherung als Text kopiert')},()=>toast('Speichern ist hier nicht möglich'))}
 $('bkSave').addEventListener('click',()=>{
   const data=backupData(),name='photo-quest-gipfelbuch-'+TODAY+'.json';
-  if(DL){DL.save({filename:name,data}).then(r=>toast(r&&r.status==='delivered'?'Sicherung übergeben':'Sicherung gespeichert')).catch(err=>{const c=err&&err.code;
+  if(DL){DL.save({filename:name,data}).then(r=>(bkMark(),toast(r&&r.status==='delivered'?'Sicherung übergeben':'Sicherung gespeichert'))).catch(err=>{const c=err&&err.code;
     if(c==='declined')toast('Nicht gespeichert');
     else if(c==='rate_limited')toast('Bitte kurz warten und nochmal tippen');
     else if(c==='host_unavailable')toast('Hier nicht möglich – im Browser öffnen');
     else copyBackup(data)});return}
   if(INCLAUDE){copyBackup(data);return}
   try{const f=new File([data],name,{type:'application/json'});
-    if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Gipfelbuch'}).then(()=>toast('Sicherung gespeichert')).catch(err=>{if(!err||err.name!=='AbortError')plainDownload(data,name)});return}}catch(e){}
+    if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Gipfelbuch'}).then(()=>{bkMark();toast('Sicherung gespeichert')}).catch(err=>{if(!err||err.name!=='AbortError')plainDownload(data,name)});return}}catch(e){}
   plainDownload(data,name);
 });
 $('bkLoad').addEventListener('change',async e=>{
@@ -3321,6 +3391,49 @@ $('aboutOpen').addEventListener('click',()=>{const d=$('about');if(d.showModal)d
 $('privOpen').addEventListener('click',()=>{const d=$('priv');if(d.showModal)d.showModal();else d.setAttribute('open','')});
 // Offline: nur außerhalb von Claude (GitHub Pages), Claude regelt das selbst
 if(!INCLAUDE&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+// ===== v37 Darstellung (hell / dunkel / wie Gerät)
+const THM_MQ=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):{matches:false};
+function thmGet(){return LS.getItem('fq-theme')||'auto'}
+function thmApply(){
+  const t=thmGet(),dk=t==='dark'||(t==='auto'&&THM_MQ.matches);
+  document.documentElement.dataset.theme=dk?'dark':'light';
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dk?'#1d1b18':'#F3F4F1';
+  document.querySelectorAll('#thmSeg [data-thm]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.thm===t)));
+}
+try{THM_MQ.addEventListener?THM_MQ.addEventListener('change',thmApply):THM_MQ.addListener&&THM_MQ.addListener(thmApply)}catch(e){}
+$('thmSeg').addEventListener('click',e=>{const b=e.target.closest('[data-thm]');if(!b)return;LS.setItem('fq-theme',b.dataset.thm);thmApply()});
+thmApply();
+// ===== v37 Verlustschutz: Browser um dauerhaften Speicher bitten + sanfte Erinnerung an die Sicherung
+function persistAsk(){try{if(!INCLAUDE&&navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>p||navigator.storage.persist()).catch(()=>{})}catch(e){}}
+persistAsk();
+const dDiff=(a,b)=>Math.round((new Date(a+'T12:00:00')-new Date(b+'T12:00:00'))/864e5);
+function bkAge(){const v=LS.getItem('fq-bk');return v?Math.max(0,dDiff(TODAY,v)):null}
+function bkTxt(){const a=bkAge();return a===null?'noch nie':a===0?'heute':a===1?'gestern':'vor '+a+' Tagen'}
+function bkLocal(){return !CCOL}
+function bkDue(){
+  if(!bkLocal()||BOOK.length<3)return false;
+  const a=bkAge();if(a!==null&&a<30)return false;
+  const l=LS.getItem('fq-bk-later');if(l&&dDiff(TODAY,l)<14)return false;
+  return true;
+}
+function bkInfo(){
+  const el=$('bkInfo');
+  if(el)el.innerHTML=bkLocal()?'Letzte Sicherung: <b>'+bkTxt()+'</b>. Dein Gipfelbuch liegt nur auf diesem Gerät. Speichere es ab und zu, dann geht nichts verloren.':'Dein Gipfelbuch wird zusätzlich in deinem Claude-Konto gespeichert.'+(LS.getItem('fq-bk')?' Letzte Sicherung als Datei: <b>'+bkTxt()+'</b>.':'');
+  const due=bkDue(),b=$('bookOpen');b.classList.toggle('due',due);b.setAttribute('aria-label',due?'Gipfelbuch, Sicherung empfohlen':'Gipfelbuch');
+}
+function bkMark(){LS.setItem('fq-bk',TODAY);const h=$('bkHint');if(h)h.hidden=true;bkInfo()}
+$('bookOpen').addEventListener('click',bkInfo);$('bookOpen2').addEventListener('click',bkInfo);
+$('doneForm').addEventListener('submit',()=>{setTimeout(()=>{
+  const h=$('bkHint');bkInfo();
+  if(!$('doneDlg').open||$('doneYay').hidden||!bkDue()){h.hidden=true;return}
+  h.innerHTML='<p><b>Kurz gesichert?</b> Dein Gipfelbuch liegt nur auf diesem Gerät. Letzte Sicherung: '+bkTxt()+'.</p><div class="bkhb"><button type="button" class="copy" data-bk="later">Später</button><button type="button" class="copy bkgo" data-bk="save">Jetzt sichern</button></div>';
+  h.hidden=false;persistAsk();
+},0)});
+$('bkHint').addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(!b)return;
+  if(b.dataset.bk==='later'){LS.setItem('fq-bk-later',TODAY);$('bkHint').hidden=true;bkInfo();return}
+  $('bkSave').click()});
+bkInfo();setTimeout(bkInfo,4000);
 }
 </script>
 <script>
