@@ -1023,7 +1023,7 @@ html[data-theme=dark] .wbsay{box-shadow:0 6px 18px rgba(0,0,0,.5)}
       <li><button type="button" class="mi" id="aboutOpen" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.4"/></svg><span><b>Über Photo Quest</b><small>Original, Entstehung, Rechte</small></span><i aria-hidden="true">›</i></button></li>
       <li><button type="button" class="mi" id="privOpen2" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M12 3.5 5 6.3v5.2c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6.3z"/><path d="M9.2 12.2l2 2 3.7-4"/></svg><span><b>Datenschutz</b><small>Was mit deinen Angaben passiert</small></span><i aria-hidden="true">›</i></button></li>
     </ul>
-    <p class="mver">Photo Quest · Origins<br>Version 39 · Stand 20. Dezember 2026</p>
+    <p class="mver">Photo Quest · Origins<br>Version 40 · Stand 20. Dezember 2026</p>
   </form>
 </dialog>
 <dialog id="about" aria-labelledby="aboutT">
@@ -2104,7 +2104,7 @@ const WETTER={
  sonne:{n:'Sonne',noTags:['nacht'],no:['licht/Graues Wetter','licht/Bei Regen','licht/Direkt nach dem Regen','licht/Nachts','technik/Spiegelung in Pfützen','thema/Nebel','thema/Schnee','thema/Erste Lichter','thema/Dunkel am Nachmittag','zeit/Nach Einbruch der Dunkelheit'],
    gern:['licht/Gegenlicht','licht/Hartes Mittagslicht','licht/Goldene Stunde','licht/Licht durch Blätter','licht/Seitenlicht','thema/Schatten','thema/Licht und Schatten','thema/Silhouetten','technik/Blendenstern','technik/Silhouette','technik/Blitz bei Tag']},
  grau:{n:'Grau',noTags:['nacht'],no:['licht/Gegenlicht','licht/Hartes Mittagslicht','licht/Goldene Stunde','licht/Licht durch Blätter','licht/Bei Regen','licht/Nachts','thema/Schatten','thema/Licht und Schatten','technik/Blendenstern','technik/Spiegelung in Pfützen','thema/Schnee','thema/Hitze','thema/Erste Lichter','zeit/Nach Einbruch der Dunkelheit'],
-   gern:['licht/Graues Wetter','thema/Nebel','technik/High-Key','technik/Selektive Schärfe','licht/Reflektiertes Licht']},
+   gern:['licht/Graues Wetter','technik/High-Key','technik/Selektive Schärfe','licht/Reflektiertes Licht']},
  regen:{n:'Regen',noTags:[],no:['licht/Gegenlicht','licht/Hartes Mittagslicht','licht/Goldene Stunde','licht/Licht durch Blätter','thema/Schatten','thema/Licht und Schatten','technik/Blendenstern','thema/Schnee','thema/Frost','thema/Hitze','thema/Draußen leben','thema/Sommerabend'],
    gern:['licht/Bei Regen','licht/Direkt nach dem Regen','technik/Spiegelung in Pfützen','thema/Spiegelbild','thema/Der Weg des Wassers','regel/Nur Spiegelungen','blick/Aus einem Fenster','ort/Am Fenster']},
  schnee:{n:'Schnee',noTags:[],no:['licht/Bei Regen','licht/Direkt nach dem Regen','technik/Spiegelung in Pfützen','thema/Hitze','thema/Draußen leben','thema/Sommerabend','thema/Laub'],
@@ -2146,8 +2146,13 @@ function rollOne(rows,k,avoid){
   if(!ok.length)ok=all.filter(i=>fits(at(i),rows,k)&&wOk(at(i)));
   if(!ok.length)ok=all.filter(i=>i!==avoid&&fits(at(i),rows,k));
   if(!ok.length)ok=all.filter(i=>fits(at(i),rows,k));
-  const w=wetter();
-  if(w&&ok.length){const g=ok.filter(i=>i!==avoid&&WETTER[w].gernIt.has(at(i)));if(g.length&&Math.random()<.45){const i=pick(g);st.bag=st.bag||{};st.bag[k]=(st.bag[k]||[]).concat(i);return i}}
+  // Passendes zum Wetter kommt öfter, aber erst wieder, wenn es die letzten Male nicht dran war (zuletzt: bis zu 12 Würfe je Art)
+  const w=wetter(),hk='zuletzt_'+k,merk=i=>{st.bag[hk]=((st.bag[hk]||[]).filter(x=>x!==i).concat(i)).slice(-12);return i};
+  if(w&&ok.length){
+    st.bag=st.bag||{};
+    const n=Math.min(12,Math.floor(ok.length/2)),zu=n?(st.bag[hk]||[]).slice(-n):[],g=ok.filter(i=>i!==avoid&&!zu.includes(i)&&WETTER[w].gernIt.has(at(i)));
+    if(g.length&&Math.random()<.45){const i=pick(g);st.bag[k]=(st.bag[k]||[]).filter(x=>x!==i).concat(i);return merk(i)}
+  }
   if(!ok.length)return avoid!=null&&avoid!==-1?avoid:-1;
   st.bag=st.bag||{};
   // Objektiv-Bausteine: jedes zweite Mal, und immer das, das am längsten nicht dran war
@@ -2162,7 +2167,7 @@ function rollOne(rows,k,avoid){
   if(!fresh.length){const keep=used.slice(-Math.floor(ok.length/4));st.bag[k]=keep;fresh=ok.filter(i=>!keep.includes(i));if(!fresh.length)fresh=ok}
   const i=pick(fresh);
   st.bag[k]=(st.bag[k]||[]).concat(i);
-  return i;
+  return merk(i);
 }
 function order(rows){return rows.sort((a,b)=>CATS.findIndex(c=>c.k===a.k)-CATS.findIndex(c=>c.k===b.k))}
 function fill(rows){
