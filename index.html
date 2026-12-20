@@ -22,6 +22,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <title>Photo Quest</title>
+<meta name="claude:search" content="Photo Quest würfelt Foto-Aufgaben aus Thema, Anzahl, Ort, Brennweite, Licht, Perspektive und Technik, passend zur eigenen Ausrüstung. Dazu Tagesaufgabe, Monatsthema, Lernpfad und Atelier sowie ein Gipfelbuch mit Stempeln. Deutschsprachige Foto-Challenge im Notizbuch-Look, ohne Likes und Rangliste.">
 <link rel="preload" href="cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -1020,7 +1021,7 @@ html[data-theme=dark] .wbsay{box-shadow:0 6px 18px rgba(0,0,0,.5)}
       <li><button type="button" class="mi" id="aboutOpen" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.4"/></svg><span><b>Über Photo Quest</b><small>Original, Entstehung, Rechte</small></span><i aria-hidden="true">›</i></button></li>
       <li><button type="button" class="mi" id="privOpen2" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M12 3.5 5 6.3v5.2c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6.3z"/><path d="M9.2 12.2l2 2 3.7-4"/></svg><span><b>Datenschutz</b><small>Was mit deinen Angaben passiert</small></span><i aria-hidden="true">›</i></button></li>
     </ul>
-    <p class="mver">Photo Quest · Origins<br>Version 37 · Stand 11. Dezember 2026</p>
+    <p class="mver">Photo Quest · Origins<br>Version 38 · Stand 20. Dezember 2026</p>
   </form>
 </dialog>
 <dialog id="about" aria-labelledby="aboutT">
@@ -1777,7 +1778,7 @@ try{const s=JSON.parse(LS.getItem('fq-state2')||'null');if(s&&Array.isArray(s.ro
 if(st.mode==='week')st.mode='month';
 const save=()=>{try{LS.setItem('fq-state2',JSON.stringify(st))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const item=r=>cat(r.k).items[r.i];
+const item=r=>itemAt(r.k,r.i);
 let gear=null,CAP=null;
 try{gear=JSON.parse(LS.getItem('fq-gear')||'null')}catch(e){}
 const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -1947,8 +1948,90 @@ function mmHint(it){
   return it.h+' '+crop.map(o=>'An deiner '+who(o)+' wirkt es wie etwa '+eq(o)+' mm.').join(' ');
 }
 CAP=caps();
+// ===== v38 Objektiv-Aufgaben: „Nur das 14 mm“ aus der eigenen Ausrüstung, und alles andere passt zur Brennweite
+// Objektiv-Bausteine stehen nicht in CATS, sie entstehen aus der Ausrüstung. Ihr Schlüssel ist Text: 'L14-14'.
+function lensKeys(){
+  const c=CAP;if(!c||!c.kamera)return [];
+  const ks=[...new Set(c.L.map(l=>'L'+l[0]+'-'+l[1]))];
+  return ks.filter(k=>{const [a,b]=k.slice(1).split('-').map(Number);
+    return a===b?!cat('brennweite').items.some(x=>x.mm===a):ks.length>1||c.handy});
+}
+function idxOf(k){const a=cat(k).items.map((_,i)=>i);return k==='brennweite'?a.concat(lensKeys()):a}
+function itemAt(k,i){const c=cat(k);if(!c)return undefined;if(typeof i!=='string')return c.items[i];
+  const m=k==='brennweite'&&/^L(\d+)-(\d+)$/.exec(i);return m?lensItem(+m[1],+m[2]):undefined}
+// Bildwirkung wie am Vollformat, je Kamera, die dieses Objektiv bzw. diese Brennweite hat
+function eqRanges(a,b){
+  const cs=CAP?CAP.cams.filter(c=>c.lenses.some(l=>a===b?a>=l[0]&&a<=l[1]:l[0]===a&&l[1]===b)):[];
+  const f=cs.length?[...new Set(cs.map(c=>SENS[c.s].c||1))]:[1];
+  return f.map(x=>[a*x,b*x]);
+}
+function lensItem(a,b){
+  const R=eqRanges(a,b),lo=Math.min(...R.map(r=>r[0])),hi=Math.max(...R.map(r=>r[1])),zoom=b>a;
+  const cams=CAP?CAP.cams.filter(c=>c.n&&c.lenses.some(l=>l[0]===a&&l[1]===b)).map(c=>c.n):[];
+  const shake='Gegen Verwackeln: '+(zoom?'am langen Ende ':'')+'mindestens 1/'+Math.ceil(hi/10)*10+' Sekunde.';
+  let h,k;
+  if(hi<=22){h='Extrem viel Bild. Geh so nah ran, dass der Vordergrund groß wird.';
+    k=['Häuser und Wände kippen schnell. Halte die Kamera waagerecht oder kipp sie ganz bewusst.','Gesichter und runde Dinge nicht an den Rand setzen, dort werden sie in die Länge gezogen.','Vor dem Auslösen die Ränder prüfen: Füße, Tasche und der eigene Schatten sind schnell mit drauf.']}
+  else if(hi<=42){h=(zoom?'Zoomen erlaubt, wechseln nicht. ':'')+'Viel Umgebung. Geh näher ran, als dir angenehm ist.';
+    k=['Such zuerst einen klaren Vordergrund, dann den Rest.','Wirkt ein Bild leer, bist du zu weit weg: zwei Schritte vor.']}
+  else if(lo>=60){h=(zoom?'Zoomen erlaubt, wechseln nicht. ':'')+'Such Ausschnitte und Ebenen, die sich stapeln.';
+    k=['Ein Schritt zur Seite ändert den Hintergrund stark. Probier es aus, bevor du auslöst.',shake,'Wird es nicht scharf, bist du zu nah: einen Schritt zurück.']}
+  else if(zoom){h='Zoomen erlaubt, wechseln nicht. Erst die Füße, dann der Zoomring.';
+    k=['Stell zuerst eine Brennweite ein und geh dann, bis der Ausschnitt passt.','Das kurze Ende für Räume, das lange Ende für Ausschnitte.']}
+  else{h='Ein fester Blick für alle Bilder. Zoomen nur mit den Füßen.';
+    k=['Geh einmal um das Motiv herum, bevor du auslöst.','Wird es nicht scharf, bist du zu nah: einen halben Schritt zurück.']}
+  return{t:'Nur das '+lensTxt([a,b]),lens:[a,b],h:(cams.length?'An deiner '+cams.join(' oder ')+'. ':'')+h,tags:['kamera'],not:zoom?[]:['zoomen'],tip:{k}};
+}
+// Welche Brennweiten ein Baustein verträgt: [ab, bis], gerechnet wie am Vollformat. Was hier fehlt, geht mit allem.
+const BR={
+ // Tele passt nicht in enge Räume, und was nah passiert, braucht keinen Abstand
+ 'ort/Badezimmer':[0,40],'ort/Im Auto':[0,50],'ort/Treppenhaus':[0,60],'ort/Küche':[0,60],'ort/Dein Zimmer':[0,60],'ort/Keller oder Dachboden':[0,60],
+ 'ort/Café':[0,65],'ort/Arbeitsplatz':[0,65],'ort/Bibliothek':[0,100],
+ 'thema/Ein Meter um mich':[0,60],'thema/Selbstporträt ohne Gesicht':[0,60],'thema/Zuhause':[0,60],'thema/Mein Tisch':[0,65],'thema/Fassaden':[0,65],
+ 'zeit/Bevor du das Haus verlässt':[0,60],'licht/Kerzenlicht':[0,100],'licht/Nur Fensterlicht':[0,100],
+ 'blick/Aus der Hüfte':[0,60],'blick/Liegend':[0,65],'blick/Von oben':[0,100],'blick/Froschperspektive':[0,135],
+ 'technik/Spiegelung in Pfützen':[0,65],'technik/Blendenstern':[0,65],'technik/Lichtmalen':[0,65],'technik/Genau 1/10 Sekunde':[0,100],'technik/Lichtspuren':[0,135],
+ // Ultraweit zeigt immer viel und fast alles scharf: nichts für kleine Dinge, Ausschnitte und Unschärfe
+ 'technik/Bokeh':[35,999],'technik/Selektive Schärfe':[35,999],'regel/Nur offene Blende':[24,999],'technik/Durch Glas oder Folie':[28,999],
+ 'technik/Mitzieher':[28,999],'technik/Blitz bei Tag':[28,135],
+ 'regel/Nur Ausschnitte':[28,999],'regel/Bildfüllend':[24,999],'regel/Kein Himmel':[24,999],
+ 'blick/Mit Abstand':[28,999],'blick/Ganz nah':[24,135],'blick/Über die Schulter':[24,999],'blick/Durch eine Lücke':[24,999],'blick/Aus einem Fenster':[24,999],'ort/Am Fenster':[24,999],
+ 'farbe/Eine Farbe pro Bild':[24,999],'farbe/Nur warme Töne':[24,999],'farbe/Nur kalte Töne':[24,999],
+ 'thema/Flach':[28,999],'thema/Minimalismus':[24,999],'thema/Texturen':[24,999],'thema/Dächer':[24,999],'thema/Adventsfenster':[24,999],
+ 'thema/Tassen und Gläser':[24,135],'thema/Schlüssel und Schlösser':[24,135],'thema/Brot und Obst':[24,135],'thema/Bücher und Papier':[24,135],
+ 'thema/Pflanzen im Topf':[0,135],'thema/Werkzeug':[24,135],'thema/Verpackungen':[24,135],'thema/Schuhe':[24,999],'thema/Uhren':[24,999],
+ 'thema/Schilder':[24,999],'thema/Zahlen':[24,999],'thema/Buchstaben':[24,999],'thema/Pfeile':[24,999],'thema/Gesichter in Dingen':[24,999],
+ 'thema/Briefkästen und Klingeln':[24,999],'thema/Plakate und Aushänge':[24,999],'thema/Dampf und Rauch':[24,999],
+ 'thema/Hände':[24,999],'thema/Gesten':[24,999],'thema/Wartende':[24,999],'thema/Begegnungen':[24,999],'thema/Bei der Arbeit':[24,999],'thema/Rücken':[24,999]
+};
+const BR_MISS=[];
+for(const key in BR){const sl=key.indexOf('/'),c=cat(key.slice(0,sl)),it=c&&c.items.find(x=>x.t===key.slice(sl+1));if(it)it.br=BR[key];else BR_MISS.push(key)}
+// Bereiche, die der Brennweiten-Baustein erlaubt (null = keine Festlegung)
+function bwRanges(it){
+  if(it.lens)return eqRanges(...it.lens);
+  if(it.mm)return eqRanges(it.mm,it.mm);
+  if(it.t==='Handy: nur 0,5×')return [[13,13]];
+  if(it.t==='Handy: nur 1×')return [[26,26]];
+  if(it.t==='Handy: nur Tele')return [[65,130]];
+  const e=it.t==='Nur das kurze Ende'?0:it.t==='Nur das lange Ende'?1:-1;
+  if(e<0||!CAP)return null;
+  const R=CAP.cams.flatMap(c=>c.lenses.filter(l=>l[1]>l[0]).map(l=>{const x=l[e]*(SENS[c.s].c||1);return [x,x]}));
+  return R.length?R:null;
+}
+// Nur Kamera dabei: Dann muss mindestens eins der Objektive die Aufgabe können, auch wenn keins genannt ist
+function gearRanges(){
+  const c=CAP;if(!c||c.handy)return null;
+  const R=c.cams.flatMap(x=>x.lenses.map(l=>l.map(v=>v*(SENS[x.s].c||1))));
+  return R.length?R:null;
+}
+function bwOk(bw,items){
+  const R=(bw&&bwRanges(bw))||gearRanges();if(!R)return true;
+  let lo=0,hi=999;for(const x of items)if(x.br){lo=Math.max(lo,x.br[0]);hi=Math.min(hi,x.br[1])}
+  return R.some(r=>Math.max(lo,r[0])<=Math.min(hi,r[1]));
+}
 function gearOk(it){
   const c=CAP;if(!c)return true;
+  if(it.lens)return c.kamera&&c.L.some(l=>l[0]===it.lens[0]&&l[1]===it.lens[1]);
   const t=it.tags||[];
   if(t.includes('kamera')&&!c.kamera)return false;
   if(t.includes('handy')&&!c.handy)return false;
@@ -1972,6 +2055,7 @@ function fits(it,rows,k){
   if(mine.includes('ort')&&oth.some(r=>r.k==='ort'))return false;
   if(mine.includes('ort')&&tags.includes('ort'))return false;
   if(!placeOk(others.concat(it)))return false;
+  {const b=k==='brennweite'?it:(r=>r&&item(r))(oth.find(r=>r.k==='brennweite'));if(!bwOk(b,others.concat(it)))return false}
   if(!inWin(it))return false;
   if(it.noK&&oth.some(r=>it.noK.includes(r.k)))return false;
   if(others.some(o=>o.noK&&o.noK.includes(k)))return false;
@@ -2027,15 +2111,22 @@ function renderWetter(){
   box.innerHTML='<button type="button" class="wtog" aria-expanded="'+op+'" aria-label="Wetter auswählen'+(sel?', jetzt '+sel.n:'')+'"><span class="wl">Wetter</span>'+(sel&&!op?'<span class="wsel">'+WICON[w]+sel.n+'</span>':'<i class="wchev" aria-hidden="true">›</i>')+'</button>'+Object.entries(WETTER).map(([id,W])=>'<button type="button" data-w="'+id+'" aria-pressed="'+(w===id)+'" aria-label="'+W.n+'" title="'+W.n+'">'+WICON[id]+(w===id?'<span>'+W.n+'</span>':'')+'</button>').join('');
 }
 function rollOne(rows,k,avoid){
-  const c=cat(k),all=c.items.map((it,i)=>i);
-  let ok=all.filter(i=>i!==avoid&&fits(c.items[i],rows,k)&&wOk(c.items[i]));
-  if(!ok.length)ok=all.filter(i=>fits(c.items[i],rows,k)&&wOk(c.items[i]));
-  if(!ok.length)ok=all.filter(i=>i!==avoid&&fits(c.items[i],rows,k));
-  if(!ok.length)ok=all.filter(i=>fits(c.items[i],rows,k));
+  const all=idxOf(k),at=i=>itemAt(k,i);
+  let ok=all.filter(i=>i!==avoid&&fits(at(i),rows,k)&&wOk(at(i)));
+  if(!ok.length)ok=all.filter(i=>fits(at(i),rows,k)&&wOk(at(i)));
+  if(!ok.length)ok=all.filter(i=>i!==avoid&&fits(at(i),rows,k));
+  if(!ok.length)ok=all.filter(i=>fits(at(i),rows,k));
   const w=wetter();
-  if(w&&ok.length){const g=ok.filter(i=>i!==avoid&&WETTER[w].gernIt.has(c.items[i]));if(g.length&&Math.random()<.45){const i=pick(g);st.bag=st.bag||{};st.bag[k]=(st.bag[k]||[]).concat(i);return i}}
-  if(!ok.length)return avoid>=0?avoid:-1;
+  if(w&&ok.length){const g=ok.filter(i=>i!==avoid&&WETTER[w].gernIt.has(at(i)));if(g.length&&Math.random()<.45){const i=pick(g);st.bag=st.bag||{};st.bag[k]=(st.bag[k]||[]).concat(i);return i}}
+  if(!ok.length)return avoid!=null&&avoid!==-1?avoid:-1;
   st.bag=st.bag||{};
+  // Objektiv-Bausteine: jedes zweite Mal, und immer das, das am längsten nicht dran war
+  const lens=ok.filter(i=>typeof i==='string'&&i!==avoid);
+  if(lens.length&&(Math.random()<.5||lens.length===ok.length)){
+    const u=st.bag.linse||[],age=i=>u.lastIndexOf(i),old=Math.min(...lens.map(age)),i=pick(lens.filter(x=>age(x)===old));
+    st.bag.linse=u.filter(x=>x!==i).concat(i);return i;
+  }
+  {const n=ok.filter(i=>typeof i!=='string');if(n.length)ok=n}
   const used=st.bag[k]||[];
   let fresh=ok.filter(i=>!used.includes(i));
   if(!fresh.length){const keep=used.slice(-Math.floor(ok.length/4));st.bag[k]=keep;fresh=ok.filter(i=>!keep.includes(i));if(!fresh.length)fresh=ok}
@@ -2053,10 +2144,11 @@ function fill(rows){
   let n=rows.filter(r=>EXTRA.includes(r.k)).length;
   const free=EXTRA.filter(k=>!rows.some(r=>r.k===k));
   for(let i=free.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[free[i],free[j]]=[free[j],free[i]]}
+  if(free.includes('brennweite')&&lensKeys().length&&Math.random()<.15)free.unshift(free.splice(free.indexOf('brennweite'),1)[0]);
   for(const k of free){
     if(n>=want)break;
     const i=rollOne(rows,k,-1);
-    if(i>=0){rows.push({k,i,lock:false});n++}
+    if(i!==-1){rows.push({k,i,lock:false});n++}
   }
   return order(rows);
 }
@@ -2069,7 +2161,10 @@ function newQuest(){
 }
 function adapt(){
   const before=st.rows.length;
-  const rows=st.rows.filter(r=>gearOk(item(r)));
+  let rows=st.rows.filter(r=>gearOk(item(r)));
+  // Was nicht mehr zur Brennweite passt, fliegt raus: erst die Brennweite selbst, dann die Zusätze, das Thema zuletzt
+  const fit=()=>{const b=rows.find(r=>r.k==='brennweite');return bwOk(b&&item(b),rows.map(item))};
+  while(!fit()){const x=rows.find(r=>r.k==='brennweite')||rows.find(r=>r.k!=='thema'&&item(r).br)||rows.find(r=>item(r).br);if(!x)break;rows=rows.filter(r=>r!==x)}
   const changed=rows.length!==before;
   st.rows=fill(rows);save();render(changed);
   return changed;
@@ -2280,7 +2375,7 @@ function hash(x){let h=2166136261;for(const c of x){h^=c.charCodeAt(0);h=Math.im
 function rng(seed){let a=hash(seed);return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const LONG=['Ein Wochenende','Ein Bild pro Tag','Ein Bild pro Woche'];
 function sRoll(rows,k,R,only){
-  const c=cat(k),ok=c.items.map((_,i)=>i).filter(i=>!LONG.includes(c.items[i].t)&&(!only||only(c.items[i]))&&fits(c.items[i],rows,k));
+  const at=i=>itemAt(k,i),ok=idxOf(k).filter(i=>!LONG.includes(at(i).t)&&(!only||only(at(i)))&&fits(at(i),rows,k));
   return ok.length?ok[Math.floor(R()*ok.length)]:-1;
 }
 function sQuest(seed,lv,base,maxC){LVQ=lv;try{return sQuest0(seed,lv,base,maxC)}finally{LVQ=null}}
@@ -2289,7 +2384,7 @@ function sQuest0(seed,lv,base,maxC){
   for(const k of ['thema','anzahl']){if(rows.some(r=>r.k===k))continue;let i=sRoll(rows,k,R,maxC?(k==='anzahl'?it=>it.c<=maxC:it=>!it.min||it.min<=maxC):null);if(i<0)i=sRoll(rows,k,R);rows.push({k,i:i<0?0:i,lock:false})}
   const ex=EXTRA.slice();for(let i=ex.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[ex[i],ex[j]]=[ex[j],ex[i]]}
   let n=0;const want=LEVEL[lv].n;
-  for(const k of ex){if(n>=want)break;const i=sRoll(rows,k,R);if(i>=0){rows.push({k,i,lock:false});n++}}
+  for(const k of ex){if(n>=want)break;const i=sRoll(rows,k,R);if(i!==-1){rows.push({k,i,lock:false});n++}}
   return order(rows);
 }
 
@@ -2866,7 +2961,7 @@ function atlEvents(){
 }
 
 const entryOf=id=>BOOK.find(e=>e.id===id);
-function rit(r){const c=cat(r.k);return c?(c.items.find(x=>x.t===r.t)||null):null}
+function rit(r){const c=cat(r.k);return c?(c.items.find(x=>x.t===r.t)||(typeof r.i==='string'&&itemAt(r.k,r.i))||null):null}
 const SEASON=m=>m===12||m<=2?0:m<=5?1:m<=8?2:3;
 const cnt=(E,f)=>E.filter(f).length;
 const has=(e,k,ts)=>e.rows.some(r=>r.k===k&&(!ts||ts.includes(r.t)));
@@ -3272,7 +3367,7 @@ document.getElementById('copy').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(t);toast('Aufgabe kopiert')}catch(e){toast('Kopieren hat nicht geklappt')}
 });
 document.addEventListener('keydown',e=>{if(e.key===' '&&e.target===document.body&&(st.mode||'free')==='free'){e.preventDefault();newQuest()}});
-const valid=st.rows.length&&st.rows.every(r=>cat(r.k)&&cat(r.k).items[r.i]);
+const valid=st.rows.length&&st.rows.every(r=>itemAt(r.k,r.i));
 if(valid)adapt();else{st.rows=[];newQuest();st.past=[];save();render(true)}
 function reloadState(){
   let s0=null;try{s0=JSON.parse(LS.getItem('fq-state2')||'null')}catch(e){}
@@ -3283,7 +3378,7 @@ function reloadState(){
   try{const b=JSON.parse(LS.getItem('fq-book')||'null');BOOK=b&&Array.isArray(b.done)?b.done.filter(e=>e&&e.id&&e.d&&Array.isArray(e.rows)):[]}catch(e){}
   loadAtl();
   CAP=caps();
-  const ok=st.rows.length&&st.rows.every(r=>cat(r.k)&&cat(r.k).items[r.i]);
+  const ok=st.rows.length&&st.rows.every(r=>itemAt(r.k,r.i));
   if(ok)adapt();else{st.rows=[];newQuest()}
   try{renderMini();if($('book').open)renderBook()}catch(e){}
 }
