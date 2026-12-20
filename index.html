@@ -136,6 +136,8 @@ fieldset{border:1px solid var(--line);border-radius:14px;padding:6px 14px 12px;m
 .lab{margin:8px 0 6px;font-size:14px;color:var(--soft)}
 .lenses{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .lenses li{display:flex;align-items:center;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:2px 2px 2px 14px;font-weight:600;white-space:nowrap}
+.lenses .fnum{display:flex;align-items:center;margin-left:8px;font-weight:400;color:var(--soft)}
+.lenses .fnum input{width:3.1em;min-height:40px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:16px Inter,sans-serif;padding:0 4px;border-radius:0}
 .lenses button{width:40px;height:40px;border:0;background:none;border-radius:999px;font-size:20px;line-height:1}
 .lenses .none{background:none;border:0;padding:0;font-weight:400;color:var(--soft);white-space:normal}
 .addl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
@@ -1021,7 +1023,7 @@ html[data-theme=dark] .wbsay{box-shadow:0 6px 18px rgba(0,0,0,.5)}
       <li><button type="button" class="mi" id="aboutOpen" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.4"/></svg><span><b>Über Photo Quest</b><small>Original, Entstehung, Rechte</small></span><i aria-hidden="true">›</i></button></li>
       <li><button type="button" class="mi" id="privOpen2" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M12 3.5 5 6.3v5.2c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6.3z"/><path d="M9.2 12.2l2 2 3.7-4"/></svg><span><b>Datenschutz</b><small>Was mit deinen Angaben passiert</small></span><i aria-hidden="true">›</i></button></li>
     </ul>
-    <p class="mver">Photo Quest · Origins<br>Version 38 · Stand 20. Dezember 2026</p>
+    <p class="mver">Photo Quest · Origins<br>Version 39 · Stand 20. Dezember 2026</p>
   </form>
 </dialog>
 <dialog id="about" aria-labelledby="aboutT">
@@ -1083,6 +1085,7 @@ html[data-theme=dark] .wbsay{box-shadow:0 6px 18px rgba(0,0,0,.5)}
         <button type="button" class="copy addcam" id="gAddCam">+ Weitere Kamera</button>
         <label class="chk"><input type="checkbox" id="gBlitz"> Aufsteckblitz</label>
         <p class="note">Brennweiten so, wie sie auf dem Objektiv stehen. Festbrennweite: nur „von“ ausfüllen.</p>
+        <p class="note">Stehen auf dem Objektiv zwei Blendenzahlen, nimm die größere. Leer lassen geht auch.</p>
         <details class="sens"><summary>Welcher Sensor steckt in meiner Kamera?</summary>
           <p><b>Vollformat:</b> Sony A7 und A9, Canon R5, R6, R8, RP, Nikon Z5, Z6, Z7, Z8.<br><b>APS-C Canon:</b> Canon R7, R10, R50, R100, M-Serie, EOS 2000D bis 90D.<br><b>APS-C:</b> Sony A6000 bis A6700, ZV-E10, Fujifilm X, Nikon Z50, Zfc, Pentax.<br><b>MFT:</b> OM System, Olympus, Panasonic Lumix G.</p>
           <p>Bei APS-C und MFT wirkt dieselbe Brennweite enger. Die Tipps zu den Brennweiten rechnen das für dich um.</p>
@@ -1792,11 +1795,13 @@ function effGear(){
   return Object.assign({},g,{handy:h,kamera:cams.length>0,cams});
 }
 const SENS={ff:{n:'Vollformat',c:1},canon:{n:'APS-C Canon',c:1.6},apsc:{n:'APS-C',c:1.5},mft:{n:'MFT',c:2},'?':{n:'Weiß nicht',c:0}};
+// Objektiv: [von, bis] in mm, dazu als dritte Zahl die größte Blende, wenn sie eingetragen ist
+function fNum(v){const f=Math.round(parseFloat(String(v==null?'':v).replace(',','.'))*100)/100;return f>=.7&&f<=32?f:0}
 function normGear(g){
   if(!g)return g;
   if(!Array.isArray(g.cams))g.cams=[{n:'',s:'?',lenses:Array.isArray(g.lenses)?g.lenses:[]}];
   delete g.lenses;
-  g.cams=g.cams.map(c=>({n:String(c.n||'').slice(0,30),s:SENS[c.s]?c.s:'?',lenses:Array.isArray(c.lenses)?c.lenses:[]}));
+  g.cams=g.cams.map(c=>({n:String(c.n||'').slice(0,30),s:SENS[c.s]?c.s:'?',lenses:(Array.isArray(c.lenses)?c.lenses:[]).filter(Array.isArray).map(l=>{const f=fNum(l[2]);return f?[l[0],l[1],f]:[l[0],l[1]]})}));
   return g;
 }
 gear=normGear(gear);
@@ -1831,9 +1836,9 @@ const TIPS={
    h:['Auf die hellste Stelle tippen und den Helligkeitsregler nach unten ziehen.','Nachtmodus ausschalten, damit es dunkel bleibt.']},
  'Blendenstern':{k:['Modus A oder Av, Blende f/11 bis f/16.','Die Lichtquelle muss klein sein: Sonne halb hinter einer Kante, Laterne, Scheinwerfer.','Abends ein Stativ nehmen, die Zeiten werden lang. Wie viele Strahlen es gibt, hängt vom Objektiv ab.'],
    h:['Die Sonne zur Hälfte hinter einer Kante verstecken (Ast, Hausecke). Dann entsteht auch am Handy ein Stern.','Vorher die Linse abwischen, sonst gibt es Schleier.','Nachts funktionieren Laternen, ruhig halten.']},
- 'Bokeh':{k:['Modus A oder Av, die kleinste Blendenzahl (f/1.8 bis f/4).','Nah ans Motiv, die Lichter möglichst weit dahinter.','Eine längere Brennweite verstärkt es. Gut sind Lichterketten oder Sonne durch Blätter.'],
+ 'Bokeh':{k:['Modus A oder Av. {offen}','Nah ans Motiv, die Lichter möglichst weit dahinter.','Eine längere Brennweite verstärkt es. Gut sind Lichterketten oder Sonne durch Blätter.'],
    h:['Porträtmodus nutzen oder ganz nah an etwas heran (ein paar Zentimeter).','Die Lichter weit weg im Hintergrund lassen.','Die Tele-Kamera macht die Kreise größer.']},
- 'Selektive Schärfe':{k:['Offene Blende (kleine Zahl), nah heran.','Einzelfeld-Fokus genau auf den einen Punkt legen.','Schräg zum Motiv fotografieren, dann läuft die Schärfe sanft aus.'],
+ 'Selektive Schärfe':{k:['Nah heran. {offen}','Einzelfeld-Fokus genau auf den einen Punkt legen.','Schräg zum Motiv fotografieren, dann läuft die Schärfe sanft aus.'],
    h:['Ganz nah ran und auf den Punkt tippen, der scharf sein soll.','Im Porträtmodus kannst du die Unschärfe später stärker stellen (f-Wert antippen).']},
  'Naheinstellgrenze':{k:['Langsam annähern, bis der Fokus nicht mehr greift, dann ein kleines Stück zurück.','Manuell fokussieren und mit dem Körper leicht vor und zurück wippen.','Blende f/5.6 bis f/8 für etwas mehr Schärfe. Licht von der Seite zeigt Strukturen.'],
    h:['iPhone Pro: Nah ran, das Makro schaltet sich selbst ein (Blumen-Symbol).','Sonst: so nah, wie es noch scharf wird, und eher 2× nehmen als noch näher ranzugehen.','Ruhig halten, am besten aufstützen.']},
@@ -1909,27 +1914,29 @@ const TIPS_MORE={
  'regel/Horizont genau in der Mitte':{a:['Raster oder Wasserwaage einschalten.','Am Wasser mit Spiegelung wirkt es am stärksten.','Den Horizont gerade halten. Schief und mittig sieht nach Versehen aus.']},
  'regel/Alles auf gleicher Entfernung':{a:['Einen Abstand festlegen, zum Beispiel drei große Schritte.','Für jedes Motiv mit den Füßen auf genau diesen Abstand gehen.','Brennweite nicht ändern, dann wirkt die Serie wie aus einem Guss.']},
  'regel/Manueller Fokus':{k:['Fokuslupe und Peaking einschalten (Sony: Kantenanhebung, Canon: MF-Peaking), dann leuchtet die scharfe Stelle.','Am Ring langsam drehen, bis es farbig flimmert, dann loslassen.','Bei Unsicherheit die Blende auf f/5.6 oder f/8 schließen, das verzeiht mehr.']},
- 'regel/Nur offene Blende':{k:['Modus A oder Av, die kleinste Blendenzahl.','Bei Sonne ISO 100 und kürzeste Zeit, notfalls ein ND-Filter.','Genau fokussieren, die Schärfe ist hauchdünn. Bei Menschen aufs Auge.']},
+ 'regel/Nur offene Blende':{k:['Modus A oder Av. {offen}','Bei Sonne ISO 100 und kürzeste Zeit, notfalls ein ND-Filter.','Genau fokussieren, die Schärfe ist hauchdünn. Bei Menschen aufs Auge.']},
  'regel/Blende 8 oder kleiner':{k:['Modus A oder Av auf f/8 oder f/11, Auto-ISO an.','Fokus etwa ein Drittel ins Bild legen, dann ist vorn bis hinten scharf.','Bei wenig Licht aufstützen, die Zeiten werden länger.']},
  'regel/Unscharf mit Absicht':{a:['Bewusst daneben fokussieren, dann werden Lichter zu Kreisen.','Oder Bewegung: lange Zeit und die Kamera ziehen.','Formen und Farben müssen tragen, nicht Details.'],
    k:['Manuellen Fokus nehmen und den Ring ganz nach vorn drehen.'],h:['Auf etwas ganz nah tippen, dann wird alles dahinter weich.']}
 };
 for(const [key,v] of Object.entries(TIPS_MORE)){const [k,t]=key.split('/'),it=cat(k)&&cat(k).items.find(x=>x.t===t);if(it)it.tip=v;else TIPS_MISS.push(key)}
 let TIP_OPEN=false;
-function tipHTML(it){
+function tipHTML(it,items){
   const v=it.tip;if(!v)return '';
+  items=items||[it];const bwT=items.filter(x=>x.lens||x.mm||/^Handy:/.test(x.t)).flatMap(x=>x.tags||[]);
   const c=CAP,kOnly=(it.tags||[]).includes('kamera');
-  let k=v.k&&(!c||c.kamera),h=v.h&&!kOnly&&(!c||c.handy);
+  let k=v.k&&(!c||c.kamera)&&!bwT.includes('handy'),h=v.h&&!kOnly&&(!c||c.handy)&&!bwT.includes('kamera');
   if(!k&&!h&&!v.a){k=!!v.k;h=!k&&!!v.h}
   const li=a=>a.map(x=>'<li>'+esc(x)+'</li>').join('');
+  const kk=(v.k||[]).map(x=>clampF(x,items).replace('{offen}',()=>offenTxt(items)));
   let body;
   if(v.a){
     // Für alle; Geräte-Zusatz als letzter Schritt, mit kurzer Kennung, wenn beides zu sehen ist
-    const extra=[].concat(k?v.k.map(x=>(h?'Kamera: ':'')+x):[],h?v.h.map(x=>(k?'Handy: ':'')+x):[]);
+    const extra=[].concat(k?kk.map(x=>(h?'Kamera: ':'')+x):[],h?v.h.map(x=>(k?'Handy: ':'')+x):[]);
     body='<ol>'+li(v.a.concat(extra))+'</ol>';
   }else{
     const part=(n,a)=>(k&&h?'<p class="tiph">'+n+'</p>':'')+'<ol>'+li(a)+'</ol>';
-    body=(k?part('Mit Kamera',v.k):'')+(h?part('Mit Handy',v.h):'');
+    body=(k?part('Mit Kamera',kk):'')+(h?part('Mit Handy',v.h):'');
   }
   return '<details class="tip"'+(TIP_OPEN?' open':'')+'><summary>So geht’s</summary>'+body+'</details>';
 }
@@ -1960,13 +1967,14 @@ function idxOf(k){const a=cat(k).items.map((_,i)=>i);return k==='brennweite'?a.c
 function itemAt(k,i){const c=cat(k);if(!c)return undefined;if(typeof i!=='string')return c.items[i];
   const m=k==='brennweite'&&/^L(\d+)-(\d+)$/.exec(i);return m?lensItem(+m[1],+m[2]):undefined}
 // Bildwirkung wie am Vollformat, je Kamera, die dieses Objektiv bzw. diese Brennweite hat
-function eqRanges(a,b){
-  const cs=CAP?CAP.cams.filter(c=>c.lenses.some(l=>a===b?a>=l[0]&&a<=l[1]:l[0]===a&&l[1]===b)):[];
-  const f=cs.length?[...new Set(cs.map(c=>SENS[c.s].c||1))]:[1];
-  return f.map(x=>[a*x,b*x]);
+// Ein Bereich ist [von, bis, Sensorfaktor, größte Blende (0 = nicht eingetragen), Objektiv]
+const linsR=(c,l,a,b)=>{const f=SENS[c.s].c||1;return [a*f,b*f,f,l[2]||0,l]};
+function eqRanges(a,b,exact){
+  const R=CAP?CAP.cams.flatMap(c=>c.lenses.filter(l=>!exact&&a===b?a>=l[0]&&a<=l[1]:l[0]===a&&l[1]===b).map(l=>linsR(c,l,a,b))):[];
+  return R.length?R:[[a,b,1,0,null]];
 }
 function lensItem(a,b){
-  const R=eqRanges(a,b),lo=Math.min(...R.map(r=>r[0])),hi=Math.max(...R.map(r=>r[1])),zoom=b>a;
+  const R=eqRanges(a,b,true),lo=Math.min(...R.map(r=>r[0])),hi=Math.max(...R.map(r=>r[1])),zoom=b>a;
   const cams=CAP?CAP.cams.filter(c=>c.n&&c.lenses.some(l=>l[0]===a&&l[1]===b)).map(c=>c.n):[];
   const shake='Gegen Verwackeln: '+(zoom?'am langen Ende ':'')+'mindestens 1/'+Math.ceil(hi/10)*10+' Sekunde.';
   let h,k;
@@ -2008,26 +2016,48 @@ const BR_MISS=[];
 for(const key in BR){const sl=key.indexOf('/'),c=cat(key.slice(0,sl)),it=c&&c.items.find(x=>x.t===key.slice(sl+1));if(it)it.br=BR[key];else BR_MISS.push(key)}
 // Bereiche, die der Brennweiten-Baustein erlaubt (null = keine Festlegung)
 function bwRanges(it){
-  if(it.lens)return eqRanges(...it.lens);
+  if(it.lens)return eqRanges(...it.lens,true);
   if(it.mm)return eqRanges(it.mm,it.mm);
   if(it.t==='Handy: nur 0,5×')return [[13,13]];
   if(it.t==='Handy: nur 1×')return [[26,26]];
   if(it.t==='Handy: nur Tele')return [[65,130]];
   const e=it.t==='Nur das kurze Ende'?0:it.t==='Nur das lange Ende'?1:-1;
   if(e<0||!CAP)return null;
-  const R=CAP.cams.flatMap(c=>c.lenses.filter(l=>l[1]>l[0]).map(l=>{const x=l[e]*(SENS[c.s].c||1);return [x,x]}));
+  const R=CAP.cams.flatMap(c=>c.lenses.filter(l=>l[1]>l[0]).map(l=>linsR(c,l,l[e],l[e])));
   return R.length?R:null;
 }
-// Nur Kamera dabei: Dann muss mindestens eins der Objektive die Aufgabe können, auch wenn keins genannt ist
-function gearRanges(){
-  const c=CAP;if(!c||c.handy)return null;
-  const R=c.cams.flatMap(x=>x.lenses.map(l=>l.map(v=>v*(SENS[x.s].c||1))));
-  return R.length?R:null;
+// Kein Objektiv genannt, aber die Kamera ist Pflicht (kein Handy dabei, oder die Aufgabe verlangt sie): Dann muss mindestens eins der Objektive passen
+function gearRanges(items){
+  const c=CAP;if(!c||!c.kamera||(c.handy&&!items.some(x=>(x.tags||[]).includes('kamera'))))return null;
+  const R=lensRanges();return R.length?R:null;
 }
+const lensRanges=()=>CAP?CAP.cams.flatMap(c=>c.lenses.map(l=>linsR(c,l,l[0],l[1]))):[];
+// Wie weich der Hintergrund werden kann: Brennweite geteilt durch Blende. Unter 9 mm bleibt fast alles scharf. 0 = geht nicht, Infinity = Blende unbekannt
+const WEICH=['technik/Bokeh','technik/Selektive Schärfe','regel/Nur offene Blende'];
+for(const key of WEICH){const [k,t]=key.split('/'),it=cat(k).items.find(x=>x.t===t);if(it)it.weich=true;else BR_MISS.push(key)}
+function weichOf(r,lo,hi){const z=Math.min(hi,r[1]);if(Math.max(lo,r[0])>z)return 0;if(!r[3])return Infinity;const w=z/r[2]/r[3];return w>=9?w:0}
+function brOf(items){let lo=0,hi=999;for(const x of items)if(x.br){lo=Math.max(lo,x.br[0]);hi=Math.min(hi,x.br[1])}return [lo,hi]}
 function bwOk(bw,items){
-  const R=(bw&&bwRanges(bw))||gearRanges();if(!R)return true;
-  let lo=0,hi=999;for(const x of items)if(x.br){lo=Math.max(lo,x.br[0]);hi=Math.min(hi,x.br[1])}
-  return R.some(r=>Math.max(lo,r[0])<=Math.min(hi,r[1]));
+  const R=(bw&&bwRanges(bw))||gearRanges(items);if(!R)return true;
+  const [lo,hi]=brOf(items),w=items.some(x=>x.weich);
+  return R.some(r=>w?weichOf(r,lo,hi)>0:Math.max(lo,r[0])<=Math.min(hi,r[1]));
+}
+// Tipp zur offenen Blende: nennt nur Zahlen, die das eigene Objektiv wirklich kann
+function offenTxt(items){
+  const bw=items.find(x=>x.lens||x.mm),R=(bw&&bwRanges(bw))||lensRanges(),[lo,hi]=brOf(items);
+  const all='Blende ganz auf, also die kleinste Zahl, die dein Objektiv kann.';
+  if(!R.length||R.some(r=>!r[3]))return all;
+  const ok=R.map(r=>({r,w:weichOf(r,lo,hi)})).filter(o=>o.w).sort((a,b)=>b.w-a.w);
+  if(!ok.length)return CAP.handy?'Mit deinen Objektiven bleibt hier fast alles scharf. Nimm lieber das Handy.':all;
+  const l=ok[0].r[4],n=lensTxt(l),f='f/'+l[2];
+  return bw||R.length===1?'Blende ganz auf, bei deinem '+n+' ist das '+f+'.':'Am besten mit dem '+n+', Blende ganz auf ('+f+').';
+}
+// Blendenzahlen in Tipps nie kleiner nennen, als das Objektiv sie hat
+function clampF(t,items){
+  const bw=items&&items.find(x=>x.lens||x.mm),R=(bw&&bwRanges(bw))||lensRanges();
+  if(!R.length||R.some(r=>!r[3]))return t;
+  const m=Math.min(...R.map(r=>r[3]));
+  return t.replace(/f\/(\d+(?:[.,]\d+)?)/g,(x,v)=>+v.replace(',','.')<m?'f/'+m:x);
 }
 function gearOk(it){
   const c=CAP;if(!c)return true;
@@ -2260,7 +2290,7 @@ function render(anim){
   document.getElementById('edgeR').textContent=an.c===1?'1 Bild':an.c+' Bilder';
   document.getElementById('rows').innerHTML=Q.rows.map(r=>{
     const it=item(r),c=cat(r.k);
-    return '<li class="row"><span class="k">'+esc(c.n)+'</span><span class="v">'+esc(it.t)+'</span>'+(r.k==='thema'?'':'<span class="h">'+esc(mmHint(it))+'</span>')+tipHTML(it)+(Q.fixed?'':'<span class="acts">'+
+    return '<li class="row"><span class="k">'+esc(c.n)+'</span><span class="v">'+esc(it.t)+'</span>'+(r.k==='thema'?'':'<span class="h">'+esc(mmHint(it))+'</span>')+tipHTML(it,Q.rows.map(item))+(Q.fixed?'':'<span class="acts">'+
       (r.k==='anzahl'?'<button class="ib step" type="button" data-step="-1" aria-label="Weniger Bilder"'+(anzNext(-1)<0?' disabled':'')+'>'+ICON.minus+'</button><button class="ib step" type="button" data-step="1" aria-label="Mehr Bilder"'+(anzNext(1)<0?' disabled':'')+'>'+ICON.plus+'</button>':'<button class="ib" type="button" data-roll="'+r.k+'" aria-label="'+esc(c.n)+' neu würfeln">'+ICON.roll+'</button>')+
       '<button class="ib" type="button" data-lock="'+r.k+'" aria-pressed="'+(r.lock?'true':'false')+'" aria-label="'+esc(c.n)+(r.lock?' entsperren':' sperren')+'">'+(r.lock?ICON.lock:ICON.open)+'</button></span>')+'</li>';
   }).join('');
@@ -2287,7 +2317,7 @@ function gearText(){
   const g=gear;if(!CAP)return 'Noch nicht eingestellt. Alle Aufgaben sind möglich, auch solche für Objektive, die du vielleicht nicht hast.';
   const out=[];
   if(g.handy)out.push('Handy ('+['1×'].concat(g.uw?['0,5×']:[],g.tele?['Tele']:[]).join(', ')+')');
-  if(g.kamera){g.cams.forEach((c,i,a)=>out.push(camName(c,i,a)+(c.s!=='?'?' ('+SENS[c.s].n+')':'')+(c.lenses.length?': '+c.lenses.map(lensTxt).join(', '):' ohne eingetragene Objektive')));if(g.blitz)out.push('Blitz')}
+  if(g.kamera){g.cams.forEach((c,i,a)=>out.push(camName(c,i,a)+(c.s!=='?'?' ('+SENS[c.s].n+')':'')+(c.lenses.length?': '+c.lenses.map(l=>lensTxt(l)+(l[2]?' f/'+l[2]:'')).join(', '):' ohne eingetragene Objektive')));if(g.blitz)out.push('Blitz')}
   return out.join(' · ');
 }
 const PRESETS=[[16,35],[18,50],[18,55],[24,70],[24,105],[28,75],[70,200],[100,400],[24,24],[35,35],[50,50],[85,85]];
@@ -2305,7 +2335,7 @@ function drawGear(){
     '<div class="camhead"><input data-name="'+i+'" maxlength="30" value="'+esc(c.n)+'" placeholder="'+(many?'Kamera '+(i+1):'Kamera')+', Name z. B. R7" aria-label="Name der Kamera '+(i+1)+'">'+
     (many?'<button type="button" data-delcam="'+i+'" aria-label="Kamera '+(i+1)+' entfernen">×</button>':'')+'</div>'+
     '<p class="lab">Sensor</p><div class="sensor">'+Object.keys(SENS).map(k=>'<button type="button" data-sens="'+i+':'+k+'" aria-pressed="'+(c.s===k)+'">'+SENS[k].n+'</button>').join('')+'</div>'+
-    '<p class="lab">Objektive</p><ul class="lenses">'+(c.lenses.length?c.lenses.map((l,j)=>'<li>'+esc(lensTxt(l))+'<button type="button" data-del="'+i+':'+j+'" aria-label="'+esc(lensTxt(l))+' entfernen">×</button></li>').join(''):'<li class="none">Noch keins. Tipp unten auf dein Objektiv oder trag es ein.</li>')+'</ul>'+
+    '<p class="lab">Objektive (f/ = kleinste Blendenzahl)</p><ul class="lenses">'+(c.lenses.length?c.lenses.map((l,j)=>'<li>'+esc(lensTxt(l))+'<label class="fnum">f/<input data-f="'+i+':'+j+'" inputmode="decimal" autocomplete="off" maxlength="4" placeholder="?" value="'+(l[2]?String(l[2]).replace('.',','):'')+'" aria-label="Größte Blende vom '+esc(lensTxt(l))+'"></label><button type="button" data-del="'+i+':'+j+'" aria-label="'+esc(lensTxt(l))+' entfernen">×</button></li>').join(''):'<li class="none">Noch keins. Tipp unten auf dein Objektiv oder trag es ein.</li>')+'</ul>'+
     '<div class="addl"><input data-in="f'+i+'" type="number" inputmode="numeric" min="4" max="1200" placeholder="von" aria-label="Brennweite von, in mm"><span>bis</span><input data-in="t'+i+'" type="number" inputmode="numeric" min="4" max="1200" placeholder="bis" aria-label="Brennweite bis, in mm (leer bei Festbrennweite)"><span>mm</span><button type="button" class="copy" data-add="'+i+'">Hinzufügen</button></div>'+
     '<p class="lab">Oder antippen</p><div class="presets">'+PRESETS.filter(p=>!c.lenses.some(l=>l[0]===p[0]&&l[1]===p[1])).map(p=>'<button type="button" data-pre="'+i+':'+p[0]+'-'+p[1]+'">+ '+lensTxt(p)+'</button>').join('')+'</div></div>').join('');
   document.querySelectorAll('#gCams [data-in]').forEach(x=>{if(keep[x.dataset.in])x.value=keep[x.dataset.in]});
@@ -2338,7 +2368,7 @@ for(const id of ['gHandy','gUw','gTele','gKam','gBlitz'])$(id).addEventListener(
   const m={gHandy:'handy',gUw:'uw',gTele:'tele',gKam:'kamera',gBlitz:'blitz'};draft[m[id]]=e.target.checked;drawGear();
 });
 $('gAddCam').addEventListener('click',()=>{draft.cams.push({n:'',s:'?',lenses:[]});drawGear();const n=document.querySelector('[data-name="'+(draft.cams.length-1)+'"]');if(n)n.focus()});
-$('gCams').addEventListener('input',e=>{const n=e.target.dataset.name;if(n!=null)draft.cams[+n].n=e.target.value.slice(0,30)});
+$('gCams').addEventListener('input',e=>{const q=e.target.dataset.f;if(q){const [i,j]=q.split(':'),l=draft.cams[+i].lenses[+j],f=fNum(e.target.value);l.length=2;if(f)l.push(f);return}const n=e.target.dataset.name;if(n!=null)draft.cams[+n].n=e.target.value.slice(0,30)});
 $('gCams').addEventListener('keydown',e=>{const x=e.target.dataset.in;if(x&&e.key==='Enter'){e.preventDefault();addTyped(+x.slice(1));drawGear()}});
 $('gCams').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -3129,7 +3159,7 @@ function renderLearn(Q,anim){
   h+='<li class="row lrow"><span class="k">Achte auf</span><span class="h">'+ul(L.p)+'</span></li>';
   const hh=L.h&&(!x.c||x.c.handy)?tip(L.h):null,kk=L.k&&(!x.c||x.c.kamera)?tip(L.k):null;
   if(hh&&hh.length)h+='<li class="row lrow"><span class="k">Mit dem Handy</span><span class="h">'+ul(hh)+'</span></li>';
-  if(kk&&kk.length)h+='<li class="row lrow"><span class="k">Mit der Kamera</span><span class="h">'+ul(kk)+'</span></li>';
+  if(kk&&kk.length)h+='<li class="row lrow"><span class="k">Mit der Kamera</span><span class="h">'+ul(kk.map(t=>clampF(t)))+'</span></li>';
   $('rows').innerHTML=h;
   const e=entryOf(Q.id);let d='';
   if(e){
