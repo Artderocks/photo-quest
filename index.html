@@ -920,6 +920,26 @@ html[data-theme=dark] .del.armed{color:#e0806e;border-color:#e0806e}
 html[data-theme=dark] .acts .ib{color:#8d877b}
 html[data-theme=dark] .stamp{mix-blend-mode:normal;opacity:.92}
 html[data-theme=dark] .wbsay{box-shadow:0 6px 18px rgba(0,0,0,.5)}
+/* v41 Tipp auf einen Body klappt seine Objektive auf */
+.carry{display:block;overflow:visible}
+.carry[hidden]{display:none}
+.cline{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.carry .cline button[data-on=true]{border-color:var(--acc)!important;color:var(--acc)!important;background:var(--bg)!important}
+.carry .cline button[data-on=false]{opacity:.5;text-decoration:line-through!important}
+.carry .cline button[data-on=false][aria-expanded=true]{opacity:.75}
+.cchev{display:inline-block;margin-left:6px;font-style:normal;transform:rotate(90deg)}
+.cline [aria-expanded=true] .cchev{transform:rotate(-90deg)}
+.clens{margin-top:8px;padding:4px 14px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);max-width:360px}
+.clens ul{list-style:none;margin:0;padding:0}
+.clens li+li{border-top:1px solid var(--line)}
+html .carry .clens ul button{display:flex;width:100%;min-height:44px!important;padding:0!important;align-items:center;justify-content:space-between;border:0!important;border-radius:0;background:none!important;box-shadow:none!important;font:500 15px/1.2 Inter,system-ui,sans-serif!important;color:var(--ink)!important;text-decoration:none!important}
+.carry .clens button span{font:inherit;color:inherit;margin:0}
+.clens i{position:relative;width:42px;height:25px;border-radius:99px;background:color-mix(in srgb,var(--soft) 40%,transparent);flex:none;transition:background .15s}
+.clens i::after{content:"";position:absolute;left:3px;top:3px;width:19px;height:19px;border-radius:50%;background:#fff;transition:transform .15s}
+.clens [aria-checked=true] i{background:var(--acc)}
+.clens [aria-checked=true] i::after{transform:translateX(17px)}
+.clens p{margin:6px 0 0;font:400 13.5px/1.4 Inter,system-ui,sans-serif;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.clens i,.clens i::after{transition:none}}
 </style>
 </head>
 <body>
@@ -1014,7 +1034,7 @@ html[data-theme=dark] .wbsay{box-shadow:0 6px 18px rgba(0,0,0,.5)}
     <ul class="mlist">
       <li><button type="button" class="mi" id="gearOpen" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>Ausrüstung</b><small>Handy, Kameras, Objektive, Blitz</small></span><i aria-hidden="true">›</i></button></li>
       <li><details class="mhow"><summary class="mi"><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6c.2-1.5 1.3-2.3 2.6-2.3 1.4 0 2.5.9 2.5 2.2 0 1.9-2.6 2-2.6 3.9"/><path d="M12.1 16.3v.4"/></svg><span><b>So funktioniert’s</b><small>Würfeln, Heute, Monat, Lernen, Stempel</small></span><i aria-hidden="true">+</i></summary>
-        <div class="mtext"><p class="about"><strong>Würfeln</strong> gibt dir eine neue Aufgabe. Mit dem <strong>Schloss</strong> behältst du einen Baustein, der Rest wird neu gewürfelt. Die Anzahl stellst du mit <strong>−</strong> und <strong>+</strong> selbst ein, sie bleibt dann beim nächsten Würfeln. <strong>Heute</strong> ist die Tagesaufgabe, für alle gleich. <strong>Monat</strong> ist ein großes Thema mit zwölf Ideen, ganz ohne Zeitdruck. <strong>Lernen</strong> ist ein Weg in 18 Schritten für den Einstieg: Licht, Bildaufbau, Perspektive, Brennweite, Schärfe und kleine Bildgeschichten. Die nächste Aufgabe öffnet sich, wenn du die vorige geschafft hast. Im <strong>Atelier</strong> arbeitest du an einem Meisterstück: einer Serie über Wochen, in fünf Phasen, ohne Zeitdruck. Du kannst eins der vorbereiteten Meisterstücke nehmen oder dir ein eigenes ausdenken. In der Experiment-Phase helfen dir Würfel-Ideen. In der Bildliste kannst du deine Fotos zuordnen. Sie bleiben verkleinert nur auf diesem Gerät. Fertige Werke hängen in „Meine Werke“, und das Ausstellungsblatt fasst ein Werk als Bild zum Teilen zusammen.</p>
+        <div class="mtext"><p class="about"><strong>Würfeln</strong> gibt dir eine neue Aufgabe. Mit dem <strong>Schloss</strong> behältst du einen Baustein, der Rest wird neu gewürfelt. Die Anzahl stellst du mit <strong>−</strong> und <strong>+</strong> selbst ein, sie bleibt dann beim nächsten Würfeln. Tippst du oben bei <strong>Heute dabei</strong> auf deine Kamera und schaltest ein Objektiv ein, bekommst du Aufgaben, die genau für dieses Objektiv gemacht sind. Das gilt nur für heute. <strong>Heute</strong> ist die Tagesaufgabe, für alle gleich. <strong>Monat</strong> ist ein großes Thema mit zwölf Ideen, ganz ohne Zeitdruck. <strong>Lernen</strong> ist ein Weg in 18 Schritten für den Einstieg: Licht, Bildaufbau, Perspektive, Brennweite, Schärfe und kleine Bildgeschichten. Die nächste Aufgabe öffnet sich, wenn du die vorige geschafft hast. Im <strong>Atelier</strong> arbeitest du an einem Meisterstück: einer Serie über Wochen, in fünf Phasen, ohne Zeitdruck. Du kannst eins der vorbereiteten Meisterstücke nehmen oder dir ein eigenes ausdenken. In der Experiment-Phase helfen dir Würfel-Ideen. In der Bildliste kannst du deine Fotos zuordnen. Sie bleiben verkleinert nur auf diesem Gerät. Fertige Werke hängen in „Meine Werke“, und das Ausstellungsblatt fasst ein Werk als Bild zum Teilen zusammen.</p>
       <p class="about" style="margin-top:8px">Geschafft? Tipp auf <strong>Geschafft</strong>, beantworte eine kurze Frage und hol dir den Stempel fürs Gipfelbuch: Bronze für Leicht, Silber für Mittel, Gold für Knifflig, Grün für den Lernpfad. Keine Punkte, keine Rangliste.</p>
       <p class="about" id="stats"></p></div>
       </details></li>
@@ -1023,7 +1043,7 @@ html[data-theme=dark] .wbsay{box-shadow:0 6px 18px rgba(0,0,0,.5)}
       <li><button type="button" class="mi" id="aboutOpen" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.4"/></svg><span><b>Über Photo Quest</b><small>Original, Entstehung, Rechte</small></span><i aria-hidden="true">›</i></button></li>
       <li><button type="button" class="mi" id="privOpen2" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M12 3.5 5 6.3v5.2c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6.3z"/><path d="M9.2 12.2l2 2 3.7-4"/></svg><span><b>Datenschutz</b><small>Was mit deinen Angaben passiert</small></span><i aria-hidden="true">›</i></button></li>
     </ul>
-    <p class="mver">Photo Quest · Origins<br>Version 40 · Stand 20. Dezember 2026</p>
+    <p class="mver">Photo Quest · Origins<br>Version 41 · Stand 27. Dezember 2026</p>
   </form>
 </dialog>
 <dialog id="about" aria-labelledby="aboutT">
@@ -1789,7 +1809,9 @@ const today=new Date();today.setHours(12,0,0,0);const TODAY=ymd(today);
 let CARRY=null;try{CARRY=JSON.parse(LS.getItem('fq-carry')||'null')}catch(e){}
 function carrySel(){return CARRY&&CARRY.d===TODAY&&Array.isArray(CARRY.sel)?CARRY.sel:null}
 function effGear(){
-  const g=gear,c=carrySel();if(!g||!c)return g;
+  const g=gear,c=carrySel(),ls=lensSel();
+  if(ls.length){const cams=g.cams.map(x=>Object.assign({},x,{lenses:x.lenses.filter(l=>ls.includes(lensId(l)))})).filter(x=>x.lenses.length);return Object.assign({},g,{handy:false,cams})}
+  if(!g||!c)return g;
   const cams=g.kamera?g.cams.filter((x,i)=>c.includes('c'+i)):[],h=!!g.handy&&c.includes('h');
   if(!h&&!cams.length)return g;
   return Object.assign({},g,{handy:h,kamera:cams.length>0,cams});
@@ -1965,6 +1987,7 @@ function lensKeys(){
 }
 function idxOf(k){const a=cat(k).items.map((_,i)=>i);return k==='brennweite'?a.concat(lensKeys()):a}
 function itemAt(k,i){const c=cat(k);if(!c)return undefined;if(typeof i!=='string')return c.items[i];
+  if(k==='thema'){const z=/^Z([a-z]+)-(\d+)$/.exec(i);return z&&LENSQ[z[1]]?LENSQ[z[1]][+z[2]]:undefined}
   const m=k==='brennweite'&&/^L(\d+)-(\d+)$/.exec(i);return m?lensItem(+m[1],+m[2]):undefined}
 // Bildwirkung wie am Vollformat, je Kamera, die dieses Objektiv bzw. diese Brennweite hat
 // Ein Bereich ist [von, bis, Sensorfaktor, größte Blende (0 = nicht eingetragen), Objektiv]
@@ -2070,10 +2093,207 @@ function gearOk(it){
   return true;
 }
 const pick=a=>a[Math.floor(Math.random()*a.length)];
+// ===== v41 Aufgaben rund ums Objektiv: Wer bei „Heute dabei“ ein Objektiv antippt, bekommt Themen, die davon leben
+// Schlüssel im Thema-Baustein: 'Zuw-3' = Art und Nummer. Neue Aufgaben deshalb immer hinten anhängen, nie umsortieren.
+// Aufbau: [Titel, Aufgabe, So geht’s, Regeln]. nein = Bausteine, die dem widersprechen, nwx = Wetter, bei dem es nicht geht.
+const LENSN={uw:'Ultraweitwinkel',ww:'Weitwinkel',nor:'Normalobjektiv',port:'Porträt-Tele',tele:'Teleobjektiv',az:'Alltagszoom'};
+const LENSQ={
+uw:[
+ ['Vordergrund riesig','Geh auf Armlänge an etwas Kleines heran. Dahinter bleibt die ganze Szene zu sehen.',['Blende f/8 bis f/11 und auf das Nahe scharf stellen.','Kamera tief halten und leicht nach unten kippen.','Wird das Nahe nicht scharf, eine Handbreit zurück.'],{noK:['blick'],tags:['weit'],nein:['Alles auf gleicher Entfernung','Halb leer']}],
+ ['Linien aus der Ecke','Geländer, Gehwegkante oder Fugen starten genau in der Bildecke und führen hinein.',['Such zuerst die Linie, dann den Platz dafür.','Geh so nah an die Linie, dass sie vorn breit und hinten schmal wird.','Die Ecke vor dem Auslösen prüfen: Trifft die Linie sie wirklich?'],{tags:['gross','still'],wo:'SDHPOIKUTQ'}],
+ ['Steil nach oben','Stell dich dicht an etwas Hohes und schau hinauf. Die Linien dürfen zusammenkippen.',['Ganz nah ran, bis du den Kopf in den Nacken legen musst.','Kipp die Kamera deutlich. Nur ein bisschen gekippt sieht nach Versehen aus.'],{noK:['blick'],tags:['weit','himmel','still'],wo:'SDHPBOT',nein:['Lichtspuren','Nur Querformat']}],
+ ['Kleiner Raum, ganz groß','Zeig einen engen Raum so, dass er riesig wirkt.',['Stell dich in eine Ecke oder in den Türrahmen.','Kamera auf Bauchhöhe und waagerecht, dann bleiben die Wände gerade.','Türen und Möbel am Rand werden breit gezogen. Lass dort lieber etwas Luft.'],{wo:'IYHKLO',tags:['still','gross'],nein:['Schräg','Hartes Mittagslicht','Liegend','Froschperspektive','Vom höchsten Punkt']}],
+ ['Himmel macht die Musik','Zwei Drittel Himmel, unten nur ein schmaler Streifen Welt.',['Horizont ins untere Drittel legen und gerade halten.','Auf den Himmel belichten, damit die Wolken Zeichnung behalten.'],{noK:['blick'],tags:['weit','himmel','tag'],wo:'NWSG',nein:['Horizont genau in der Mitte','Bildfüllend']}],
+ ['Boden als Bühne','Der Boden nimmt die untere Hälfte ein: Pflaster, Laub, Fliesen oder Pfützen.',['Kamera auf Kniehöhe oder tiefer.','Leicht nach unten kippen, bis der Boden vor dir groß wird.','Pass auf deine Füße und deinen Schatten auf.'],{noK:['blick'],tags:['weit','boden']}],
+ ['Mittendrin','Stell dich so in die Szene, dass links, rechts und vor dir etwas passiert.',['Geh weiter rein, als sich normal anfühlt.','Wichtiges in die Mitte, am Rand wird alles in die Breite gezogen.','Fremde Menschen lieber fragen oder nicht erkennbar zeigen.'],{wo:'SDMONC',tags:['weit','leute'],nein:['Vom höchsten Punkt','Mit Abstand','Keine Menschen','Ein Meter um mich']}],
+ ['Tunnelblick','Flur, Unterführung, Allee oder Gang: Alles läuft auf einen Punkt zu.',['Genau in die Mitte stellen und die Kamera gerade halten.','Links und rechts gleich viel Rand lassen.','Warte, bis hinten jemand oder etwas auftaucht.'],{wo:'HPSOBK',tags:['weit','still','gross'],nein:['Schräg','Motiv nie in der Mitte','Von oben','Über die Schulter']}],
+ ['Winzig in der Weite','Ein kleines Ding oder ein kleiner Mensch in sehr viel Raum.',['Such zuerst die leere Fläche, dann das Kleine darin.','Nicht zu weit weg: Ultraweit macht alles schnell zum Punkt.'],{tags:['weit','leer'],wo:'NWSPUQT',nein:['Klein wird groß','Ganz nah','Alles auf gleicher Entfernung']}],
+ ['Verzerrt mit Absicht','Halte etwas an den Bildrand und lass es in die Länge ziehen: Schuhe, Räder, Fassaden.',['Je näher am Rand und je näher dran, desto stärker.','Probier dasselbe Motiv einmal in der Mitte und einmal in der Ecke.'],{tags:['mehrfach'],nein:['Motiv genau in der Mitte','Genau frontal']}],
+ ['Rahmen aus Nähe','Etwas ganz Nahes rahmt die Szene: Äste, ein Torbogen, ein Geländer.',['Eine Armlänge Abstand zum Rahmen reicht.','Blende f/8 oder kleiner, dann bleibt beides scharf.','Den Rahmen ruhig dunkel lassen.'],{tags:['weit','still','zu'],nein:['Spiegelung in Pfützen','Mit Abstand','Alles auf gleicher Entfernung','Über die Schulter']}],
+ ['Treppe als Strudel','Treppen oder Stufen von ganz oben oder ganz unten. Lass sie sich drehen.',['Senkrecht nach oben oder unten halten.','Am Geländer festhalten und die Kamera am Gurt sichern.','Die Mitte der Spirale muss nicht in der Bildmitte liegen.'],{wo:'HOPL',noK:['blick'],tags:['still','gross']}],
+ ['Schatten, lang gezogen','Lange Schatten laufen vom Bildrand auf dich zu oder von dir weg.',['Morgens oder abends sind sie am längsten.','Der eigene Schatten ist erlaubt, aber nur, wenn du ihn willst.'],{tags:['weit','schatten','tag','boden'],wo:'SNWUGQ',not:['mittag'],nwx:['grau','regen','dunkel'],nein:['Liegend']}],
+ ['Spiegelwelt','Pfütze, Fensterfront oder Autodach: oben die Welt, unten noch einmal.',['Das Objektiv fast auf die Spiegelfläche halten.','Bei einer Pfütze reicht ein Teller Wasser, wenn du tief genug bist.','Auf das Spiegelbild scharf stellen.'],{noK:['blick'],tags:['weit','spiegel','spiegelnur'],wo:'SDNUTQP'}],
+ ['Vom Detail zur Szene','Ein Aufkleber, ein Blatt, eine Schraube groß vorn. Der Ort dahinter erklärt, wo du bist.',['So nah ran, wie das Objektiv noch scharf stellt.','Kleine Blende, sonst wird der Ort unscharf.'],{tags:['zu'],nein:['Mit Abstand','Alles auf gleicher Entfernung','Vom höchsten Punkt'],nwo:'Y'}],
+ ['Unter etwas hindurch','Bank, Tisch, Brücke oder Auto: Kamera darunter und nach vorn schauen.',['Klappdisplay oder blind auslösen und danach prüfen.','Das Dach über dir darf ein Drittel vom Bild füllen.','Nur an Autos, die stehen und niemanden stören.'],{noK:['blick'],tags:['weit'],nein:['Mitzieher']}],
+ ['Blick in die Krone','Leg dich unter einen Baum und lass die Stämme oder Äste zusammenlaufen.',['Genau nach oben halten.','Eine Lücke im Laub oder zwischen den Ästen in die Mitte nehmen.','Etwas heller belichten, sonst werden die Äste schwarz.'],{wo:'B',noK:['blick'],tags:['himmel','tag','still'],nein:['Naheinstellgrenze','Spiegelung in Pfützen','Nur Spiegelungen','Bei Regen']}],
+ ['Sonne an der Kante','Versteck die Sonne halb hinter einer Kante, der Rest der Szene bleibt weit.',['Blende f/11 bis f/16, dann bekommt die Sonne Strahlen.','Nicht direkt in die Sonne schauen, lieber über das Display.','Ein Finger breit Unterschied ändert den Stern schon stark.'],{stufe:2,tags:['weit','sonnig','tag','zu','himmel'],nwx:['grau','regen','schnee','dunkel'],wo:'SNWGBQ',nein:['Seitenlicht','Von oben','Blendenstern','High-Key']}],
+ ['Alles scharf, nah bis fern','Vorn etwas auf Armlänge, hinten der Horizont, und beides ist scharf.',['Blende f/11, Fokus auf etwa einen Meter.','Zur Probe ins Bild zoomen: erst vorn, dann hinten.'],{stufe:2,tags:['weit','zu'],wo:'NWSQG',nein:['Unscharf mit Absicht','Alles auf gleicher Entfernung','Bewegte Kamera','Langzeitbelichtung','Von oben']}],
+ ['Selbst im Bild','Du bist im Bild, aber klein, und der Ort ist der Star.',['Kamera abstellen, Selbstauslöser auf zehn Sekunden.','Nicht an den Rand stellen, dort wirst du breit gezogen.'],{stufe:2,tags:['weit','menschen'],nein:['Mit Abstand','Aus der Hüfte','Ein Meter um mich','Aus einem Fenster','Ganz nah','Mitzieher']}],
+ ['Drei Ebenen','Vorn, Mitte, hinten: In jedem Bild passiert auf allen drei Ebenen etwas.',['Such vorn anfangen, dann nach hinten aufbauen.','Ein halber Schritt zur Seite trennt Dinge, die sich verdecken.'],{stufe:2,tags:['weit'],nein:['Alles auf gleicher Entfernung','Halb leer','Von oben','Liegend']}],
+ ['Bewegung am Rand','Etwas zieht nah am Bildrand vorbei und wird zum Wischer. Die Mitte steht still.',['Etwa 1/10 Sekunde, Kamera anlehnen oder abstellen.','Am Rand wirkt Bewegung schneller als in der Mitte.','Sicherer Abstand zu Straße und Gleisen.'],{stufe:3,tags:['weit','ruhig'],wo:'SDTU',nein:['Mitzieher','Bewegte Kamera','Unscharf mit Absicht','Hartes Mittagslicht','Keine Menschen']}]
+],
+ww:[
+ ['Mensch und sein Ort','Zeig jemanden dort, wo er hingehört. Der Raum erzählt mit.',['Zwei Schritte Abstand, nicht mehr.','Nimm Dinge mit ins Bild, die zu der Person passen.','Frag vorher.'],{tags:['menschen','leute','nahmensch'],nein:['Mitzieher','Lichtspuren','Mit Abstand','Keine Menschen','Genau ein Mensch, ganz klein','Liegend','Vom höchsten Punkt'],wo:'IOSGCM'}],
+ ['Einen Schritt näher','Mach das Bild. Dann geh einen Schritt näher und mach es noch einmal. Der zweite Versuch zählt.',['Näher heißt laufen, nicht zuschneiden.','Vergleich die beiden Bilder: Was ist verschwunden, was ist stärker?'],{tags:['mehrfach'],nein:['Mit Abstand']}],
+ ['Ding mit Zuhause','Ein Gegenstand und der Platz, an dem er lebt. Beides muss erkennbar sein.',['Der Gegenstand füllt etwa ein Drittel.','Mittlere Blende, damit der Platz lesbar bleibt.'],{tags:['still'],nein:['Liegend','Mit Abstand','Bildfüllend','Nur Ausschnitte']}],
+ ['Straßenszene in Schichten','Etwas vorn, etwas in der Mitte, etwas hinten. Warte, bis alles zusammenpasst.',['Such die Bühne zuerst und bleib dann stehen.','Blende f/8, dann musst du nicht genau scharf stellen.'],{wo:'SDM',tags:['weit'],nein:['Von oben','Alles auf gleicher Entfernung','Keine Menschen','Liegend']}],
+ ['Über den Tisch','Essen, Hände, Werkzeug: Fotografiere von deinem Platz aus, was vor dir liegt.',['Schräg von oben, so wie du es selbst siehst.','Räum weg, was nicht zur Geschichte gehört.'],{wo:'IOCG',tags:['nah','innen'],noK:['blick'],nein:['Ein Spaziergang','Auf einem Alltagsweg','Auf dem Heimweg','Hundert Schritte']}],
+ ['Ecke statt Wand','Stell dich so, dass du zwei Seiten siehst. Räume und Häuser bekommen Tiefe.',['Die Kante etwas aus der Mitte rücken.','Kamera gerade halten, dann kippt nichts.'],{tags:['still','gross'],nein:['Genau frontal','Schräg','Von oben','Liegend']}],
+ ['Durch die Tür','Der Türrahmen gehört ins Bild, die Geschichte passiert dahinter.',['Zwei Schritte vor der Tür stehen bleiben.','Auf das Licht im hinteren Raum belichten.'],{wo:'IHKOSGL',noK:['blick'],tags:['still'],nein:['Bildfüllend']}],
+ ['Weg, der einlädt','Ein Weg beginnt vorn im Bild und führt das Auge nach hinten.',['Kamera etwas tiefer als sonst.','Der Weg muss nicht in der Mitte beginnen.'],{wo:'SNBWQG',tags:['weit','gross'],nein:['Von oben','Liegend','Aus einem Fenster','Alles auf gleicher Entfernung']}],
+ ['Licht im Raum','Nicht das Ding ist das Motiv, sondern wie das Licht durch den Raum fällt.',['Lampen aus, Fenster an.','Etwas dunkler belichten, dann sieht man den Lichtfleck.'],{wo:'IHKOLYC',tags:['innen','tag'],nein:['Vom höchsten Punkt','Nur Kunstlicht','Kerzenlicht','Liegend','Reflektiertes Licht']}],
+ ['Halb Himmel, halb Leben','Unten passiert etwas, oben ist Platz zum Atmen.',['Such eine ruhige Fläche über der Szene.','Den Horizont gerade halten.'],{wo:'SNWUQG',tags:['himmel','weit'],noK:['blick']}],
+ ['Etwas ragt hinein','Am Bildrand ragt etwas Nahes hinein und gibt Tiefe.',['Ast, Schulter, Geländer oder Lampe reichen schon.','Es soll stützen, nicht verdecken.'],{nein:['Von oben','Alles auf gleicher Entfernung']}],
+ ['Kein Mensch, aber Spuren','Zeig einen Ort so, dass man merkt: Hier war gerade jemand.',['Such Tassen, Jacken, offene Türen, Fußspuren.','Genug Umgebung zeigen, damit man die Geschichte versteht.'],{tags:['still'],nein:['Genau ein Mensch, ganz klein','Mit Abstand','Ganz nah']}],
+ ['Vom Eingang bis hinten','Zeig einen Ort in einem Rundgang: ankommen, umsehen, etwas entdecken.',['Erst die Übersicht, dann Schritt für Schritt näher.','Überall gleich belichten, dann gehören die Bilder zusammen.'],{min:3,tags:['gehen'],nein:['Bevor du das Haus verlässt','Liegend','Von oben','Aus einem Fenster','Vom höchsten Punkt']}],
+ ['Tief und nah','Kamera auf Kniehöhe und einen Schritt vors Motiv. Kleines wird wichtig.',['Klappdisplay nutzen oder hinknien.','Den Hintergrund prüfen, er ist hier immer mit drauf.'],{noK:['blick'],nein:['Alles auf gleicher Entfernung']}],
+ ['Hände bei der Arbeit','Hände in der Mitte, drumherum der Ort, an dem gearbeitet wird.',['Eine Armlänge Abstand.','Mindestens 1/200 Sekunde, wenn sich die Hände bewegen.','Frag vorher.'],{stufe:2,wo:'IOGSK',tags:['menschen','nah','nahmensch'],nein:['Keine Menschen','Liegend','Vom höchsten Punkt','Langzeitbelichtung']}],
+ ['Zwei Geschichten','In einem Bild passieren zwei Dinge, die nichts voneinander wissen.',['Such einen Pfosten oder eine Ecke, die das Bild teilt.','Warte. Die zweite Hälfte kommt oft von allein.'],{stufe:2,wo:'SDMOCU',tags:['weit'],nein:['Von oben','Keine Menschen','Minimalismus','Liegend','Ganz nah']}],
+ ['Im Vorbeigehen','Jemand geht nah an dir vorbei, der Ort dahinter bleibt ruhig.',['1/15 Sekunde für einen Wischer, 1/500 Sekunde für den eingefrorenen Schritt.','Nicht erkennbar zeigen oder fragen.'],{stufe:2,wo:'SDMO',tags:['menschen','weit'],nein:['Aus einem Fenster','Arbeitsplatz','Keine Menschen','Von oben','Liegend','Genau ein Mensch, ganz klein','Mitzieher']}],
+ ['Gerade und aufgeräumt','Jedes Bild ist sauber ausgerichtet: Senkrechte senkrecht, Waagerechte waagerecht.',['Gitterlinien einschalten.','Kamera auf halbe Höhe des Motivs bringen.'],{tags:['still','gross'],noK:['blick'],nein:['Unscharf mit Absicht','Bewegte Kamera']}]
+],
+nor:[
+ ['Wie du es siehst','Kein Trick, kein Effekt. Zeig Alltägliches so, wie es vor dir steht.',['Auf Augenhöhe bleiben.','Erst hinschauen, dann die Kamera heben.'],{noK:['blick','technik']}],
+ ['Zwei Schritte Abstand','Such Motive, die genau aus zwei Schritten Entfernung passen.',['Abstand einmal mit den Füßen messen und merken.','Passt es nicht, such ein anderes Motiv.'],{nein:['Mit Abstand','Ganz nah','Naheinstellgrenze','Vom höchsten Punkt']}],
+ ['Ein Ding, viel Ruhe','Ein einzelner Gegenstand vor ruhigem Hintergrund. Sonst nichts.',['Einen Schritt zur Seite, bis hinten nichts mehr stört.','{offen}'],{tags:['still','leer'],br:[35,999],nein:['Bildfüllend','Immer ein Vordergrund','Mit Abstand']}],
+ ['Halbes Porträt','Jemand vom Kopf bis zur Hüfte, dazu ein Stück Umgebung.',['Auf das nähere Auge scharf stellen.','Genug Abstand zum Hintergrund lassen, dann wird er weich.','Frag vorher.'],{tags:['menschen','leute','nahmensch'],nein:['Keine Menschen','Keine Gesichter','Genau ein Mensch, ganz klein','Mit Abstand','Liegend','Von oben','Vom höchsten Punkt']}],
+ ['Vom Tisch erzählt','Teller, Tasse, Krümel, Hände: Was auf dem Tisch liegt, erzählt vom Tag.',['Fensterlicht von der Seite.','Nichts zurechtrücken, nur den Platz wechseln.'],{wo:'IOCG',tags:['nah','innen'],nein:['Ein Spaziergang','Auf einem Alltagsweg','Auf dem Heimweg','Hundert Schritte','Liegend','Froschperspektive','Vom höchsten Punkt']}],
+ ['Dreimal hingehen','Weit weg, halb nah, ganz nah. Ein Motiv, nur mit den Füßen gezoomt.',['Jedes Mal wirklich laufen.','Überleg, welches der drei Bilder die Geschichte am besten erzählt.'],{min:3,tags:['mehrfach','mehrseitig'],nein:['Ein Standort','Mit Abstand','Ganz nah','Alles auf gleicher Entfernung','Nah, mittel, weit','Jedes Motiv nur einmal','Aus einem Fenster']}],
+ ['Vorn weich, hinten klar','Etwas Nahes ist unscharf im Bild, dein Motiv liegt dahinter.',['{offen}','Das Nahe fast an die Linse holen.','Fokuspunkt von Hand auf das Motiv legen.'],{tags:['offen'],weich:true,br:[35,999],nein:['Von oben','Alles auf gleicher Entfernung','Langzeitbelichtung']}],
+ ['Farbe trifft Farbe','Zwei Farben, die sich mögen oder streiten, füllen das Bild.',['Näher ran, bis nur noch diese beiden da sind.','Die Farben müssen nicht gleich groß sein.'],{tags:['farbig'],nein:['Mit Abstand','Fast farblos','Low-Key','Nachts']}],
+ ['Ordnung im Kleinen','Drei bis fünf Dinge, die zusammen eine Ordnung ergeben.',['Such sie, statt sie hinzulegen.','Genau frontal oder genau von oben wirkt am ruhigsten.'],{tags:['still','voll'],nein:['Liegend','Froschperspektive','Schräg','Mit Abstand','Vom höchsten Punkt','Halb leer']}],
+ ['Licht auf einer Sache','Such den Ort, an dem Licht nur auf eine Sache fällt.',['Auf die helle Stelle belichten, der Rest darf dunkel werden.','Belichtungskorrektur −1 hilft.'],{nein:['High-Key','Bewusst überbelichten','Graues Wetter','Bei Regen'],nwx:['grau','regen']}],
+ ['Halbe Sache','Zeig nur die Hälfte von etwas. Den Rest denkt man sich dazu.',['Hart anschneiden, nicht nur ein bisschen.','Die interessante Hälfte bleibt.'],{tags:['still'],nein:['Bildfüllend','Mit Abstand','Motiv genau in der Mitte']}],
+ ['Nebeneinander','Zwei Dinge, die zufällig nebeneinander stehen und zusammen etwas erzählen.',['Lass etwas Luft zwischen ihnen.','Beide gleich weit weg, dann sind beide scharf.'],{tags:['still'],nein:['Motiv genau in der Mitte','Bildfüllend']}],
+ ['Eine Straßenseite','Lauf eine Straßenseite entlang und fotografiere nur, was gegenüber passiert.',['Parallel zur Straße stehen bleiben.','Warte, bis der Verkehr eine Lücke lässt.'],{wo:'D',tags:['gehen','unterwegs'],noK:['ort','blick'],nein:['Spiegelung in Pfützen','Naheinstellgrenze']}],
+ ['Rücken an Rücken','Erst das Motiv, dann drehst du dich um und fotografierst, was hinter dir liegt.',['Die Kamera auf gleicher Höhe halten.','Beide Bilder gehören als Paar zusammen.'],{min:2,tags:['mehrfach'],nein:['Mitzieher','Dreh dich um','Aus einem Fenster','Jedes Motiv nur einmal','Bevor du das Haus verlässt']}],
+ ['Kleine Bühne','Such eine Stelle mit schönem Licht und warte, bis etwas hineinkommt.',['Belichtung vorher einstellen und so lassen.','Fokus auf die Stelle legen, an der es passieren soll.'],{stufe:2,wo:'SDMOU',nein:['5 Minuten','Von oben','Liegend','Keine Menschen','Ganz nah','Naheinstellgrenze']}],
+ ['Zehn aus einem Meter','Bleib an einer Stelle und finde immer neue Bilder in einem Meter Umkreis.',['Nach den ersten drei wird es schwer. Danach wird es gut.','Hoch, tief, schräg: Die Richtung darfst du ändern.'],{stufe:2,min:3,tags:['nah','mehrseitig'],nein:['Mit Abstand','Ein Spaziergang','Auf einem Alltagsweg','Auf dem Heimweg','Hundert Schritte','Alles auf gleicher Entfernung']}],
+ ['Freigestellt, aber nicht verloren','Das Motiv ist scharf, der Hintergrund weich, und trotzdem erkennt man den Ort.',['{offen}','Nicht zu nah ran, sonst löst sich alles auf.','Wenn der Ort verschwindet, eine Stufe abblenden.'],{stufe:2,tags:['offen'],weich:true,br:[35,999],nein:['Ganz nah','Naheinstellgrenze','Selektive Schärfe']}],
+ ['Ein Raum, eine Person, kein Gesicht','Haltung, Hände, Rücken: Man ahnt, wer da ist.',['Seitliches Licht zeigt die Haltung.','Nah genug bleiben, dass man die Kleidung erkennt.','Frag vorher.'],{stufe:2,wo:'IHOLC',tags:['menschen','leute','nahmensch'],nein:['Keine Menschen','Genau ein Mensch, ganz klein','Mit Abstand','Liegend','Vom höchsten Punkt']}]
+],
+port:[
+ ['Nur das Gesicht','Ein Porträt, das vom Kinn bis zur Stirn geht. Der Hintergrund löst sich auf.',['Auf das nähere Auge scharf stellen.','{offen}','Frag vorher und zeig der Person die Bilder.'],{tags:['menschen','leute','nahmensch','offen'],weich:true,nein:['Silhouette','Keine Menschen','Keine Gesichter','Genau ein Mensch, ganz klein','Mit Abstand','Liegend','Von oben','Vom höchsten Punkt','Keine Schrift','Im Auto']}],
+ ['Hintergrund aus Farbe','Such zuerst eine ruhige Farbfläche weit hinten, dann das Motiv davor.',['Motiv und Hintergrund mindestens fünf Schritte trennen.','{offen}'],{tags:['farbig','offen'],weich:true,nein:['Nur Schwarzweiß','Low-Key','Nachts','Von oben']}],
+ ['Haltung statt Gesicht','Schultern, Nacken, Hände. Erzähl jemanden ohne das Gesicht.',['Einen Ausschnitt wählen und dabei bleiben.','Licht von der Seite.','Frag vorher.'],{tags:['menschen','leute','nahmensch'],nein:['Keine Menschen','Genau ein Mensch, ganz klein','Mit Abstand','Liegend','Vom höchsten Punkt']}],
+ ['Ein Detail, das alles sagt','Ring, Knopf, Schramme oder Schleife. Klein, aber es trägt das Bild.',['So nah ran, wie das Objektiv scharf stellt.','Bei so viel Nähe hilft etwas Abblenden.'],{tags:['klein','nah','still'],nein:['Mit Abstand','Vom höchsten Punkt','Liegend']}],
+ ['Aus der Menge gelöst','Viele Dinge, aber nur eins ist scharf.',['Eine Reihe suchen: Flaschen, Räder, Blüten, Pfosten.','Schräg an der Reihe entlang fotografieren.','{offen}'],{tags:['offen','still'],weich:true,nein:['Alles auf gleicher Entfernung','Genau frontal','Von oben']}],
+ ['Licht am Rand','Das Licht kommt von hinten und zeichnet einen hellen Saum.',['Dunkler Hintergrund, dann sieht man den Saum.','Mit der Hand das Objektiv abschatten.','Haare, Fell, Gräser und Stoff leuchten am schönsten.'],{noK:['licht'],tags:['sonnig'],nwx:['grau','regen','dunkel'],nein:['Von oben','High-Key','Silhouette']}],
+ ['Zwischen den Blättern','Fotografiere durch etwas hindurch, das ganz nah vor der Linse unscharf wird.',['Nah an die Blätter, den Zaun oder den Vorhang.','{offen}','Fokuspunkt von Hand setzen.'],{wo:'NBGSI',noK:['blick'],tags:['offen'],weich:true,nein:['Alles auf gleicher Entfernung','Durch Glas oder Folie']}],
+ ['Ruhiges Doppel','Zwei Dinge oder zwei Menschen, dicht beieinander, sonst nichts.',['Beide auf gleicher Entfernung, damit beide scharf sind.','Eine mittlere Blende gibt etwas Reserve.'],{nein:['Mit Abstand','Genau ein Mensch, ganz klein','Keine Menschen']}],
+ ['Stoff und Falten','Jacke, Vorhang, Decke: Zeig, wie sich Stoff anfühlt.',['Seitliches Licht macht die Falten sichtbar.','Nah genug, dass man das Gewebe sieht.'],{tags:['still','textur'],wo:'IOGHYCM',nein:['Mit Abstand','Vom höchsten Punkt','High-Key']}],
+ ['Fenster, eine Seite hell','Das Motiv steht am Fenster. Eine Seite hell, die andere darf dunkel werden.',['Lampen aus.','Das Motiv einen Schritt vom Fenster wegstellen.','Auf die helle Seite belichten.'],{wo:'IOFLYC',noK:['licht'],tags:['innen','tag'],nein:['High-Key','Liegend','Aus einem Fenster','Blitz bei Tag']}],
+ ['Lichter zu Kreisen','Weit hinten leuchtet etwas, vorn steht dein Motiv. Die Lichter werden rund und weich.',['Je weiter die Lichter weg sind, desto größer die Kreise.','{offen}','Nah an das Motiv heran.'],{tags:['offen','lampen'],weich:true,wo:'SDFIUTMG',nwx:['sonne'],nein:['Bokeh','Hartes Mittagslicht','High-Key','Von oben','Nur Fensterlicht','Mit Abstand']}],
+ ['Weglassen','Nimm ein Motiv und schneide so lange weg, bis nur das Wichtigste bleibt.',['Nach jedem Bild einen Schritt vor.','Wenn etwas fehlt, warst du einen Schritt zu weit.'],{tags:['mehrfach','still'],nein:['Mit Abstand','Jedes Motiv nur einmal','Immer ein Vordergrund']}],
+ ['Gegenüber am Tisch','Fotografiere, was dir gegenüber passiert: Hände, Tasse, ein Lachen.',['Sitzen bleiben und die Ellbogen aufstützen.','Mindestens 1/200 Sekunde.','Frag vorher.'],{wo:'IOCG',tags:['menschen','leute','nahmensch'],nein:['Ein Spaziergang','Auf einem Alltagsweg','Auf dem Heimweg','Hundert Schritte','Keine Menschen','Genau ein Mensch, ganz klein','Mit Abstand','Liegend','Froschperspektive','Vom höchsten Punkt','Langzeitbelichtung']}],
+ ['Eine Blüte, ein Blatt, ein Halm','Stell ein einziges Stück Natur frei.',['Auf gleiche Höhe gehen.','Windpausen abwarten.','{offen}'],{wo:'NBGQ',tags:['klein','offen'],weich:true,nein:['Mit Abstand','Von oben','Vom höchsten Punkt','Langzeitbelichtung']}],
+ ['Vor dem Lachen, nach dem Lachen','Nicht das Posieren zählt, sondern der Moment davor oder danach.',['Weiterreden, während du fotografierst.','Serienbild mit kurzer Verschlusszeit.','Frag vorher.'],{stufe:2,tags:['menschen','leute','nahmensch','mehrfach'],nein:['Silhouette','Keine Menschen','Keine Gesichter','Genau ein Mensch, ganz klein','Mit Abstand','Liegend','Von oben','Vom höchsten Punkt','Langzeitbelichtung','Jedes Motiv nur einmal']}],
+ ['Schärfe wandert','Dasselbe Bild zweimal: einmal ist vorn scharf, einmal hinten.',['Die Kamera nicht bewegen, nur den Fokuspunkt.','{offen}'],{stufe:2,min:2,tags:['offen','mehrfach','still'],weich:true,nein:['Mit Abstand','Alles auf gleicher Entfernung','Genau frontal','Jedes Motiv nur einmal','Von oben','Aus der Hüfte']}],
+ ['Dunkel um das Helle','Ein helles Motiv, drumherum fast nichts.',['Such Schatten im Hintergrund, zum Beispiel eine offene Tür.','Belichtungskorrektur −1 bis −2.'],{stufe:2,noK:['technik'],tags:['still'],nein:['Weiß','Pastell','Graues Wetter']}],
+ ['Serie aus einer Person','Gesicht, Hände, Schuhe, Rücken. Zusammen ergeben die Bilder ein Porträt.',['Gleiches Licht und gleicher Hintergrund halten die Serie zusammen.','Frag vorher.'],{stufe:2,min:3,tags:['menschen','leute','nahmensch','mehrseitig'],nein:['Silhouette','Keine Menschen','Keine Gesichter','Genau ein Mensch, ganz klein','Mit Abstand','Liegend','Vom höchsten Punkt','Von oben','Alles auf gleicher Entfernung']}]
+],
+tele:[
+ ['Gestapelt','Häuser, Laternen oder Hügel rücken so dicht zusammen, als stünden sie aufeinander.',['Langes Ende und weit weg vom Motiv.','Such Reihen und schau schräg an ihnen entlang.','Ganz ohne Himmel wirkt es noch dichter.'],{wo:'SDNWUQ',tags:['weit','gross','still'],nein:['Von oben','Liegend','Froschperspektive','Halb leer']}],
+ ['Kleine Szene, weit weg','Such dir auf der anderen Seite des Platzes oder der Wiese eine kleine Geschichte.',['Stehen bleiben und in Ruhe den Rand absuchen.','Fremde Menschen nur so zeigen, dass man sie nicht erkennt, oder fragen.'],{wo:'SDNMUWQ',tags:['weit'],nein:['Von oben','Liegend','Froschperspektive']}],
+ ['Nur ein Stück davon','Von etwas Großem nur ein kleiner, starker Ausschnitt.',['Such Kanten, Bögen oder Wiederholungen.','Lieber zu eng als zu weit.'],{tags:['still'],nein:['Von oben','Horizont genau in der Mitte','Liegend']}],
+ ['Hintergrund groß ziehen','Das Motiv bleibt gleich groß, aber der Hintergrund rückt riesig heran.',['Weit weggehen und lang zoomen.','Dann näher und kürzer: Vergleich, wie der Hintergrund schrumpft.'],{tags:['mehrfach','weit'],min:2,nein:['Ein Standort','Von oben','Jedes Motiv nur einmal','Liegend','Alles auf gleicher Entfernung','Aus einem Fenster'],wo:'SDNUWGQ'}],
+ ['Über die Dächer','Schornsteine, Antennen, Fenster. Such von einem hohen Punkt Muster in den Dächern.',['Dunst macht die Ferne weicher. Nutze ihn, statt dich zu ärgern.','Aufstützen, dann wird es schärfer.'],{wo:'S',noK:['blick'],tags:['weit','gross','still']}],
+ ['Weicher Vordergrund','Fotografiere dicht an Gräsern, Blättern oder einem Zaun vorbei. Vorn wird alles weich.',['Das Nahe fast an die Linse holen.','{offen}','Fokuspunkt von Hand auf das Motiv legen.'],{wo:'NBGSQ',noK:['blick'],tags:['offen'],nein:['Durch Glas oder Folie','Alles auf gleicher Entfernung']}],
+ ['Tier in Ruhe','Vogel, Hund, Katze oder Ente. Du bleibst auf Abstand und störst nicht.',['Auf Augenhöhe des Tiers gehen.','Mindestens 1/500 Sekunde, bei Vögeln eher 1/1000 Sekunde.','Aufs Auge scharf stellen, wenn die Kamera das kann.'],{wo:'NBGSQ',tags:['weit','tag'],nein:['Nur Spiegelungen','Spiegelung in Pfützen','Von oben','Liegend','Langzeitbelichtung','Aus der Hüfte','Genau 1/10 Sekunde','Vom höchsten Punkt']}],
+ ['Allein vor viel','Eine einzelne Person, ein Baum oder ein Pfosten vor einer großen, ruhigen Fläche.',['Zur Seite gehen, bis hinten nichts mehr stört.','{offen}'],{tags:['leer','weit'],wo:'NWSUQ',nein:['Keine Menschen','Bildfüllend','Von oben','Liegend']}],
+ ['Reihe ohne Ende','Bäume, Laternen, Räder oder Fenster in einer Reihe. Anfang und Ende sind nicht im Bild.',['Fast parallel an der Reihe entlang schauen.','Das lange Ende staucht am stärksten.'],{wo:'SDBPUNQ',tags:['still','voll','gross'],nein:['Von oben','Liegend','Halb leer']}],
+ ['Detail aus der Ferne','Türgriff, Turmuhr, Vogelnest: etwas Kleines, an das du nicht herankommst.',['Anlehnen oder aufstützen.','Zwei, drei Bilder hintereinander machen und das schärfste behalten.'],{tags:['still'],nein:['Ganz nah','Naheinstellgrenze','Von oben','Jedes Motiv nur einmal']}],
+ ['Ebenen im Dunst','Hügel, Bäume oder Häuser werden nach hinten immer blasser.',['Früh, abends oder nach dem Regen ist es am schönsten.','Etwas heller belichten, dann bleibt es luftig.'],{wo:'NWS',tags:['weit','tag'],nein:['Von oben','Liegend','Froschperspektive','Low-Key','Hartes Mittagslicht','Bewusst unterbelichten'],nwx:['dunkel']}],
+ ['Unterwegs nach irgendwo','Räder, Busse, Hunde, Läufer: Lass etwas durchs Bild ziehen und gib ihm vorn Platz.',['Fokus auf Nachführen, AF-C oder Servo.','1/500 Sekunde friert ein.','In Bewegungsrichtung mehr Raum lassen.'],{wo:'SDUNT',tags:['weit'],nein:['Nur Spiegelungen','Spiegelung in Pfützen','Von oben','Liegend','Motiv genau in der Mitte','Aus der Hüfte','Langzeitbelichtung','Genau 1/10 Sekunde']}],
+ ['Gegenüber im Fenster','Schaufenster, Spiegelungen, Blumenkästen auf der anderen Straßenseite.',['Schaufenster und Treppenhäuser ja, in Wohnungen schauen nein.','Einen Schritt zur Seite, bis die Spiegelung passt.'],{wo:'SD',tags:['still'],nein:['Von oben','Ganz nah','Liegend','Nur Spiegelungen']}],
+ ['Nah ohne nah','Geh an die kürzeste Entfernung, die scharf wird. Kleines wird groß, der Rest löst sich auf.',['Langsam zurückgehen, bis der Fokus greift.','{offen}','Bei Wind mehrere Bilder machen.'],{wo:'NBGSQM',tags:['klein','nah'],nein:['Mit Abstand','Vom höchsten Punkt','Naheinstellgrenze','Liegend']}],
+ ['Kurzes Ende, langes Ende','Ein Standpunkt, zwei Bilder: einmal ganz kurz, einmal ganz lang.',['Nicht vom Fleck bewegen.','Das lange Bild soll eine eigene Geschichte haben, nicht nur größer sein.'],{min:2,zoom:true,tags:['mehrfach'],nein:['Mitzieher','Lichtspuren','Jedes Motiv nur einmal','Von oben','Alles auf gleicher Entfernung','Zoomen beim Auslösen']}],
+ ['Mitgehen','Zieh mit einem Radfahrer oder Auto mit. Es bleibt scharf, alles dahinter wird Strich.',['1/60 Sekunde zum Anfangen, dann länger.','Aus der Hüfte drehen und nach dem Auslösen weiterdrehen.','Serie laufen lassen, die meisten werden nichts. Das ist normal.'],{stufe:2,wo:'SDU',tags:['weit','mehrfach'],noK:['technik','blick'],nein:['Nur Spiegelungen','Keine Menschen','Jedes Motiv nur einmal','Höchstens doppelt so viele Auslösungen','Manueller Fokus','Nachts']}],
+ ['Zwei, die sich nicht kennen','Dinge oder Menschen stehen weit auseinander. Dein Tele bringt sie zusammen.',['Die beiden in eine Linie bringen, dafür musst du laufen.','Kleine Blende, wenn beide scharf sein sollen.'],{stufe:2,wo:'SDNUQM',tags:['weit'],nein:['Von oben','Alles auf gleicher Entfernung','Liegend','Keine Menschen']}],
+ ['Sonne ganz groß','Kurz vor Sonnenuntergang steht etwas Kleines direkt vor der großen Sonne.',['Nur, wenn die Sonne tief steht und mild ist. Nie durch einen optischen Sucher hineinschauen.','Weit weg vom Motiv, langes Ende.','Auf den Himmel belichten.'],{stufe:3,br:[135,999],noK:['licht','zeit','technik','blick'],tags:['weit','sonnig','tag','himmel'],wo:'NWS',nwx:['grau','regen','schnee','dunkel'],nein:['Weiß']}],
+ ['Mond über etwas','Der Mond und etwas Irdisches in einem Bild: Dach, Baum oder Turm.',['Kurz nach Mondaufgang steht er tief genug.','1/200 Sekunde oder kürzer, auf den Mond belichten.','Weit weg vom Vordergrund, dann wirkt der Mond groß.'],{stufe:3,br:[180,999],noK:['licht','zeit','technik','blick','farbe'],tags:['weit','himmel','tageszeit','nacht'],wo:'NWSB',nwx:['grau','regen','schnee','sonne'],nein:['Supermarkt-Parkplatz','Horizont genau in der Mitte','Immer ein Vordergrund']}],
+ ['Flimmern und Weite','Such die längste gerade Strecke in deiner Nähe und zeig, wie sie sich staucht.',['Langes Ende, tief halten.','Von der Seite oder vom Gehweg aus, nie auf der Fahrbahn.'],{stufe:2,wo:'SDNW',noK:['blick'],tags:['weit','gross'],nein:['Halb leer']}],
+ ['Porträt mit Luft','Jemand steht weit weg von allem. Du bist zehn Schritte entfernt, der Hintergrund wird Farbe.',['{offen}','Auf das nähere Auge scharf stellen.','Laut reden oder Handzeichen ausmachen.','Frag vorher.'],{stufe:2,wo:'NSGBWQ',tags:['menschen','leute','offen'],nein:['Keine Menschen','Keine Gesichter','Genau ein Mensch, ganz klein','Von oben','Liegend','Vom höchsten Punkt','Langzeitbelichtung']}]
+],
+az:[
+ ['Weit, mittel, nah','Erzähl einen Ort in drei Schritten: Übersicht, Szene, Detail.',['Kurzes Ende für die Übersicht, Mitte für die Szene, langes Ende fürs Detail.','Alle Bilder vom selben Ort, in derselben Stimmung.'],{min:3,tags:['mehrfach'],nein:['Naheinstellgrenze','Nur Ausschnitte','Bildfüllend','Alles auf gleicher Entfernung','Nah, mittel, weit','Ganz nah','Mit Abstand','Jedes Motiv nur einmal','Von oben','Liegend']}],
+ ['Erst entscheiden, dann heben','Stell den Zoom ein, bevor du die Kamera ans Auge nimmst. Danach bewegen sich nur die Füße.',['Sag dir laut, welches Ende du nimmst und warum.','Passt es nicht, lauf. Nicht drehen.'],{nein:['Zoomen beim Auslösen','Aus einem Fenster','Im Auto']}],
+ ['Ein Ding, zwei Enden','Fotografiere dasselbe Motiv einmal ganz kurz und einmal ganz lang. Es soll gleich groß bleiben.',['Kurzes Ende: nah ran. Langes Ende: zurückgehen.','Schau beim Vergleich nur auf den Hintergrund.'],{min:2,tags:['mehrfach','still'],nein:['Jedes Motiv nur einmal','Alles auf gleicher Entfernung','Mit Abstand','Ein Standort','Zoomen beim Auslösen','Von oben','Aus einem Fenster','Vom höchsten Punkt']}],
+ ['Tagebuch ohne Worte','Halte fest, was heute wirklich war: Weg, Pause, Kleinigkeit.',['Nicht suchen, sondern mitnehmen, was passiert.','Überblick und Detail abwechseln.'],{min:2,noK:['blick'],nein:['5 Minuten','Ein Standort','Ein Fleck, alle Richtungen','Bibliothek','Ein Bild pro Woche']}],
+ ['Kurzes Ende, mittendrin','Bleib am kurzen Ende und geh nah heran, bis du Teil der Szene bist.',['Zoomring auf Anschlag und in Ruhe lassen.','Wirkt es leer, bist du zu weit weg.'],{ende:0,tags:['weit'],nein:['Mit Abstand','Zoomen beim Auslösen','Vom höchsten Punkt','Nur Ausschnitte','Bildfüllend']}],
+ ['Langes Ende, wegräumen','Bleib am langen Ende und lass alles weg, was stört.',['Zoomring auf Anschlag, dann mit den Füßen den Hintergrund aufräumen.','{offen}'],{ende:1,nein:['Zoomen beim Auslösen','Von oben']}],
+ ['Ein Ort, zwei Launen','Zeig denselben Ort einmal einladend und einmal abweisend.',['Kurz und nah wirkt offen, lang und eng wirkt streng.','Auch Licht und Höhe verändern die Laune.'],{min:2,tags:['mehrfach','mehrseitig'],noK:['licht','blick'],nein:['Spiegelung in Pfützen','Jedes Motiv nur einmal','Alles auf gleicher Entfernung','High-Key','Low-Key']}],
+ ['Mensch, Hände, Ort','Eine Person in drei Einstellungen: im Raum, halbnah und nur die Hände.',['Vom kurzen zum langen Ende arbeiten.','Gleiches Licht für alle drei.','Frag vorher.'],{min:3,tags:['menschen','leute','nahmensch','mehrfach'],wo:'IOSGNC',nein:['Naheinstellgrenze','Mitzieher','Keine Menschen','Genau ein Mensch, ganz klein','Alles auf gleicher Entfernung','Mit Abstand','Liegend','Von oben','Vom höchsten Punkt','Jedes Motiv nur einmal','Ganz nah','Nah, mittel, weit','Nur Ausschnitte','Bildfüllend']}],
+ ['Schaufensterbummel','Auslagen, Schilder, Spiegelungen. Mal die ganze Front, mal nur eine Ecke.',['Schräg stellen, dann spiegelst du dich nicht selbst.','Am langen Ende verschwindet die Scheibe fast.'],{wo:'D',tags:['still'],nein:['Keine Schrift','Von oben','Liegend','Vom höchsten Punkt','Nur Spiegelungen','Alter Friedhof','Dorfstraße','Hinterhof','Kreuzung']}],
+ ['Küche, Tisch, Teller','Zeig eine Mahlzeit vom Vorbereiten bis zum letzten Krümel.',['Kurzes Ende für die Küche, langes Ende für den Teller.','Fensterlicht von der Seite.'],{min:3,wo:'I',tags:['innen'],noK:['ort','blick','technik'],nein:['Nah, mittel, weit','Ein Spaziergang','Auf einem Alltagsweg','Auf dem Heimweg','5 Minuten','Hundert Schritte','In der Mittagspause','Keine Menschen']}],
+ ['Rand der Szene','Nicht die Hauptsache, sondern was daneben passiert.',['Mit dem kurzen Ende suchen, mit dem langen Ende auswählen.','Dreh dich weg von dem, was alle fotografieren.'],{nein:['Motiv genau in der Mitte','Dreh dich um']}],
+ ['Dreimal anders zugeschnitten','Bleib stehen und finde im selben Blick drei verschiedene Bilder.',['Nur zoomen und schwenken, nicht laufen.','Erst weit, dann such dir die Bilder im Bild.'],{min:3,tags:['mehrfach'],nein:['Ein Fleck, alle Richtungen','Jedes Motiv nur einmal','Alles auf gleicher Entfernung','Hundert Schritte','Immer links abbiegen','Hör hin']}],
+ ['Vom Weg zum Ziel','Ein Bild vom Losgehen, eins vom Weg, eins vom Ankommen.',['Such ein kleines Ziel, das in fünf Minuten zu erreichen ist.','Der Weg darf das spannendste Bild werden.'],{min:3,wo:'SDNBQW',tags:['gehen','unterwegs'],noK:['ort'],nein:['Ein Standort','Ein Fleck, alle Richtungen','Liegend','Aus einem Fenster']}],
+ ['Zwei Größen','Etwas Großes und etwas Kleines, das dazugehört: Haus und Klingel, Baum und Blatt.',['Als Paar denken: gleiche Farbe, gleiches Licht.','Das Kleine am langen Ende, das Große am kurzen.'],{min:2,tags:['still'],nein:['Bildfüllend','Alles auf gleicher Entfernung','Nur Ausschnitte','Mit Abstand','Ganz nah','Naheinstellgrenze']}],
+ ['Mitte vom Zoom','Meide beide Anschläge. Such Bilder, die genau in der Mitte vom Zoom liegen.',['Einmal einstellen, dann nicht mehr anfassen.','Fühlt sich langweilig an, zwingt aber zum guten Bildaufbau.'],{stufe:2,nein:['Zoomen beim Auslösen']}],
+ ['Strahlen aus dem Zoom','Dreh beim Auslösen am Zoom, bis alles aus der Mitte zu schießen scheint.',['1/8 bis 1/4 Sekunde, kleine Blende.','Kurz stillhalten, dann gleichmäßig drehen.','Lichter und Schilder ziehen die schönsten Strahlen.'],{stufe:2,noK:['technik'],tags:['zoomen','zu','mehrfach'],nein:['Jedes Motiv nur einmal','Höchstens doppelt so viele Auslösungen','Motiv nie in der Mitte','Aus der Hüfte','Hartes Mittagslicht','Manueller Fokus']}],
+ ['Reportage aus einer Straße','Eine Straße, ein Rundgang. Am Ende weiß man, wie es dort ist.',['Mit einer Übersicht anfangen, mit einem Detail aufhören.','Für jedes Bild das Zoomende wechseln.'],{stufe:2,min:5,wo:'D',tags:['gehen','unterwegs'],noK:['ort','blick'],nein:['Ein Standort','Ein Fleck, alle Richtungen','Nur Ausschnitte','Alles auf gleicher Entfernung','5 Minuten']}],
+ ['Gleiches Motiv, andere Rolle','Einmal ist es der Star, einmal nur Nebendarsteller.',['Star: langes Ende und ruhiger Hintergrund.','Nebenrolle: kurzes Ende und viel Umgebung.'],{stufe:2,min:2,tags:['mehrfach'],nein:['Jedes Motiv nur einmal','Alles auf gleicher Entfernung','Bildfüllend','Nur Ausschnitte','Mit Abstand','Ganz nah','Vom höchsten Punkt']}],
+ ['Bilderpaar mit Anschluss','Das zweite Bild nimmt eine Form oder Linie aus dem ersten wieder auf.',['Erst das weite Bild, dann im Detail die gleiche Form suchen.','Zeig die beiden später nebeneinander.'],{stufe:2,min:2,nein:['Bild für Bild weiter']}]
+]};
+const LTIT=new Set(CATS.flatMap(c=>c.items.map(x=>x.t)));
+const LENSQ_MISS=[];
+for(const a in LENSQ)LENSQ[a]=LENSQ[a].map(([t,h,k,o])=>{
+  // Aus den Orten folgt drinnen oder draußen; Paare und Reihen entstehen an einem Tag
+  const wo=[...(o.wo||'')],dr=wo.map(c=>'IHKOCAFLY'.includes(c));
+  if(wo.length&&!dr.includes(false))o.tags=(o.tags||[]).concat('drinnen');else if(wo.length&&!dr.includes(true))o.tags=(o.tags||[]).concat('draussen');
+  if(o.min)o.nein=(o.nein||[]).concat('Ein Bild pro Tag','Ein Bild pro Woche');
+  for(const x of o.nein||[])if(!LTIT.has(x))LENSQ_MISS.push(a+'/'+t+' nein '+x);
+  if(o.ende===0)o.br=[0,50];if(o.ende===1)o.br=[50,999];
+  return Object.assign({t,h,tip:{k},obj:a},o,{tags:['kamera'].concat(o.tags||[])});
+});
+// Art des Objektivs, gerechnet wie am Vollformat (18–50 an APS-C Canon = 29–80)
+function lensArt(lo,hi){
+  if(lo<=22.5&&hi<=42)return 'uw';if(hi<=42)return 'ww';if(lo>42&&hi<=64)return 'nor';
+  if(lo>=55)return hi<=110?'port':'tele';return 'az';
+}
+function lensId(l){return l[0]+'-'+l[1]} // als function, weil caps() schon beim Start danach fragt
+function lensSel(){const s=CARRY&&CARRY.d===TODAY&&Array.isArray(CARRY.lens)?CARRY.lens:[];if(!s.length||!gear||!gear.kamera)return [];
+  const have=new Set(gear.cams.flatMap(c=>c.lenses.map(lensId)));return s.filter(x=>have.has(x))}
+function artOf(id){const [a,b]=id.split('-').map(Number),r=eqRanges(a,b,true)[0];return lensArt(r[0],r[1])}
+// Welche Aufgaben das Objektiv dieser Quest hat
+function lensPool(rows){
+  const b=rows.find(r=>r.k==='brennweite'),id=b&&typeof b.i==='string'?b.i.slice(1):'';
+  if(!lensSel().includes(id))return null;
+  const [lo,hi]=id.split('-').map(Number),a=artOf(id);
+  return LENSQ[a].map((x,i)=>'Z'+a+'-'+i).filter((k,i)=>!(LENSQ[a][i].zoom&&lo===hi));
+}
+function rollLens(rows,avoid){
+  const pool=lensPool(rows),at=i=>itemAt('thema',i);
+  let ok=pool.filter(i=>i!==avoid&&fits(at(i),rows,'thema')&&wOk(at(i)));
+  if(!ok.length)ok=pool.filter(i=>i!==avoid&&fits(at(i),rows,'thema'));
+  if(!ok.length)return -1;
+  st.bag=st.bag||{};const bk='ziel_'+pool[0].slice(1).split('-')[0],used=st.bag[bk]||[];
+  // Erst alle neuen, danach das, was am längsten her ist
+  let fresh=ok.filter(i=>!used.includes(i));
+  if(!fresh.length)fresh=ok.slice().sort((a,b)=>used.indexOf(a)-used.indexOf(b)).slice(0,Math.ceil(ok.length/3));
+  const i=pick(fresh);st.bag[bk]=used.filter(x=>x!==i).concat(i);return i;
+}
+// Bei gewähltem Objektiv: Objektiv steht fest, dazu ein Thema, das dafür gemacht ist
+function lensRows(rows){
+  const sel=lensSel();
+  if(!sel.length)return rows.filter(r=>!(r.k==='thema'&&typeof r.i==='string'&&!rows.some(b=>b.k==='brennweite'&&typeof b.i==='string')));
+  let b=rows.find(r=>r.k==='brennweite');
+  if(!b||typeof b.i!=='string'||!sel.includes(b.i.slice(1))){
+    rows=rows.filter(r=>r.k!=='brennweite');
+    // Gesperrtes Thema einer anderen Objektivart: dieses Objektiv nehmen, wenn es dabei ist
+    const th=rows.find(r=>r.k==='thema'&&typeof r.i==='string'),ta=th&&th.i.slice(1).split('-')[0];
+    const c=th?sel.filter(x=>artOf(x)===ta):[],from=c.length?c:sel;
+    st.bag=st.bag||{};const u=st.bag.linse||[],age=x=>u.lastIndexOf('L'+x),old=Math.min(...from.map(age)),id='L'+pick(from.filter(x=>age(x)===old));
+    st.bag.linse=u.filter(x=>x!==id).concat(id);
+    b={k:'brennweite',i:id,lock:false};rows.push(b);
+  }
+  const pool=lensPool(rows);
+  rows=rows.filter(r=>r.k!=='thema'||(typeof r.i==='string'?pool.includes(r.i):r.lock));
+  // Was andere Bausteine angeht: Gesperrtes bleibt nur, wenn es zum Objektiv passt
+  rows=rows.filter(r=>r.k==='brennweite'||bwOk(item(b),[item(b),item(r)]));
+  if(!rows.some(r=>r.k==='thema')){
+    let i=rollLens(rows,-1);
+    while(i===-1){const x=rows.findIndex(r=>r.k!=='brennweite');if(x<0)break;rows.splice(x,1);i=rollLens(rows,-1)}
+    rows.push({k:'thema',i:i===-1?pool[0]:i,lock:false});
+  }
+  return rows;
+}
 function fits(it,rows,k){
   if(it.s&&!it.s.includes(month))return false;
   {const L=lvCur();if((it.stufe||1)>L)return false;if(k==='anzahl'&&it.c>MAXC[L])return false}
   if(!gearOk(it))return false;
+  if(rows.some(r=>r.k!==k&&((item(r).nein||[]).includes(it.t)||(it.nein||[]).includes(item(r).t))))return false;
   const oth=rows.filter(r=>r.k!==k),others=oth.map(item);
   const tags=others.flatMap(o=>o.tags||[]),nots=others.flatMap(o=>o.not||[]),mine=it.tags||[];
   if((it.not||[]).some(t=>tags.includes(t)))return false;
@@ -2126,7 +2346,7 @@ for(const w of Object.values(WETTER)){
 }
 let WET=null;try{WET=JSON.parse(LS.getItem('fq-wetter')||'null')}catch(e){}
 function wetter(){return WET&&WET.d===TODAY&&WETTER[WET.w]?WET.w:null}
-function wOk(it){const w=wetter();if(!w)return true;const W=WETTER[w];if(W.noIt.has(it))return false;return !(it.tags||[]).some(t=>W.noTags.includes(t))}
+function wOk(it){const w=wetter();if(!w)return true;const W=WETTER[w];if(W.noIt.has(it)||(it.nwx&&it.nwx.includes(w)))return false;return !(it.tags||[]).some(t=>W.noTags.includes(t))}
 // Lange Wörter (Vergänglichkeit) nicht mitten im Wort brechen: Schrift so weit verkleinern, bis das längste Wort passt
 function fitTheme(){
   const el=$('theme');el.style.fontSize='';el.classList.add('fit');
@@ -2141,6 +2361,7 @@ function renderWetter(){
   box.innerHTML='<button type="button" class="wtog" aria-expanded="'+op+'" aria-label="Wetter auswählen'+(sel?', jetzt '+sel.n:'')+'"><span class="wl">Wetter</span>'+(sel&&!op?'<span class="wsel">'+WICON[w]+sel.n+'</span>':'<i class="wchev" aria-hidden="true">›</i>')+'</button>'+Object.entries(WETTER).map(([id,W])=>'<button type="button" data-w="'+id+'" aria-pressed="'+(w===id)+'" aria-label="'+W.n+'" title="'+W.n+'">'+WICON[id]+(w===id?'<span>'+W.n+'</span>':'')+'</button>').join('');
 }
 function rollOne(rows,k,avoid){
+  if(k==='thema'&&lensPool(rows)){const i=rollLens(rows,avoid);return i!==-1?i:avoid!=null?avoid:-1}
   const all=idxOf(k),at=i=>itemAt(k,i);
   let ok=all.filter(i=>i!==avoid&&fits(at(i),rows,k)&&wOk(at(i)));
   if(!ok.length)ok=all.filter(i=>fits(at(i),rows,k)&&wOk(at(i)));
@@ -2171,7 +2392,9 @@ function rollOne(rows,k,avoid){
 }
 function order(rows){return rows.sort((a,b)=>CATS.findIndex(c=>c.k===a.k)-CATS.findIndex(c=>c.k===b.k))}
 function fill(rows){
-  const want=LEVEL[st.level].n;
+  rows=lensRows(rows);
+  // Das gewählte Objektiv zählt nicht als Baustein, Leicht bleibt leicht
+  const want=LEVEL[st.level].n+(lensSel().length?1:0);
   for(const k of ['thema','anzahl']){
     if(rows.some(r=>r.k===k))continue;
     const i=rollOne(rows,k,-1);rows.push({k,i:i<0?0:i,lock:false});
@@ -2204,8 +2427,19 @@ function adapt(){
   st.rows=fill(rows);save();render(changed);
   return changed;
 }
+function swapLens(r){
+  const next=lensSel().filter(x=>'L'+x!==r.i);
+  if(!next.length){toast('Nur dieses Objektiv ist ausgewählt');return}
+  const u=(st.bag&&st.bag.linse)||[],id='L'+next.sort((a,b)=>u.lastIndexOf('L'+a)-u.lastIndexOf('L'+b))[0];
+  st.bag.linse=u.filter(x=>x!==id).concat(id);
+  st.rows=st.rows.filter(x=>x.k!=='brennweite'&&!(x.k==='thema'&&typeof x.i==='string')).concat({k:'brennweite',i:id,lock:r.lock});
+  const b=itemAt('brennweite',id);
+  while(!bwOk(b,st.rows.map(item))){const x=st.rows.find(y=>y.k!=='thema'&&y.k!=='brennweite'&&item(y).br);if(!x)break;st.rows=st.rows.filter(y=>y!==x)}
+  st.rows=fill(st.rows);SPIN=new Set(['brennweite','thema']);save();render(true);
+}
 function rerollRow(k){
   const r=st.rows.find(x=>x.k===k);if(!r)return;
+  if(k==='brennweite'&&lensSel().length){swapLens(r);return}
   r.i=rollOne(st.rows,k,r.i);SPIN=new Set([k]);save();render(k==='anzahl'||k==='regel'||k==='farbe');
 }
 // Anzahl − / +: nächste passende Anzahl in die Richtung d, sonst -1
@@ -2251,7 +2485,7 @@ function spinRows(Q){
     if(!keys.has(r.k)||!lis[ri])return;
     const li=lis[ri],v=li.querySelector('.v'),h=li.querySelector('.h'),idx=n++;
     if(RM.matches){const d=idx*40;fadeIn(li,d,200);stop[r.k]=d;return}
-    const fin=v.textContent,pool=cat(r.k).items.map(x=>x.t).filter(t=>t!==fin);
+    const fin=v.textContent,pool=(r.k==='thema'&&item(r).obj?LENSQ[item(r).obj]:cat(r.k).items).map(x=>x.t).filter(t=>t!==fin);
     const cnt=5+idx*2,fakes=[];for(let i=0;i<cnt;i++)fakes.push(pool.length?pool[Math.floor(Math.random()*pool.length)]:fin);
     v.innerHTML='<span class="reel"><span class="strip">'+fakes.map(t=>'<span aria-hidden="true">'+esc(t)+'</span>').join('')+'<span>'+esc(fin)+'</span></span></span>';
     const reel=v.firstChild,strip=reel.firstChild,L=strip.firstChild.offsetHeight,H=strip.lastChild.offsetHeight;
@@ -2296,8 +2530,8 @@ function render(anim){
   document.getElementById('rows').innerHTML=Q.rows.map(r=>{
     const it=item(r),c=cat(r.k);
     return '<li class="row"><span class="k">'+esc(c.n)+'</span><span class="v">'+esc(it.t)+'</span>'+(r.k==='thema'?'':'<span class="h">'+esc(mmHint(it))+'</span>')+tipHTML(it,Q.rows.map(item))+(Q.fixed?'':'<span class="acts">'+
-      (r.k==='anzahl'?'<button class="ib step" type="button" data-step="-1" aria-label="Weniger Bilder"'+(anzNext(-1)<0?' disabled':'')+'>'+ICON.minus+'</button><button class="ib step" type="button" data-step="1" aria-label="Mehr Bilder"'+(anzNext(1)<0?' disabled':'')+'>'+ICON.plus+'</button>':'<button class="ib" type="button" data-roll="'+r.k+'" aria-label="'+esc(c.n)+' neu würfeln">'+ICON.roll+'</button>')+
-      '<button class="ib" type="button" data-lock="'+r.k+'" aria-pressed="'+(r.lock?'true':'false')+'" aria-label="'+esc(c.n)+(r.lock?' entsperren':' sperren')+'">'+(r.lock?ICON.lock:ICON.open)+'</button></span>')+'</li>';
+      (r.k==='anzahl'?'<button class="ib step" type="button" data-step="-1" aria-label="Weniger Bilder"'+(anzNext(-1)<0?' disabled':'')+'>'+ICON.minus+'</button><button class="ib step" type="button" data-step="1" aria-label="Mehr Bilder"'+(anzNext(1)<0?' disabled':'')+'>'+ICON.plus+'</button>':(r.k==='brennweite'&&lensSel().length===1)?'':'<button class="ib" type="button" data-roll="'+r.k+'" aria-label="'+esc(c.n)+' neu würfeln">'+ICON.roll+'</button>')+
+      (r.k==='brennweite'&&lensSel().length===1?'':'<button class="ib" type="button" data-lock="'+r.k+'" aria-pressed="'+(r.lock?'true':'false')+'" aria-label="'+esc(c.n)+(r.lock?' entsperren':' sperren')+'">'+(r.lock?ICON.lock:ICON.open)+'</button>')+'</span>')+'</li>';
   }).join('');
   for(const b of document.querySelectorAll('#seg button'))b.setAttribute('aria-pressed',String(+b.dataset.l===st.level));
   document.getElementById('lvl').textContent=LEVEL[st.level].txt;
@@ -2309,7 +2543,7 @@ function render(anim){
   document.getElementById('stats').innerHTML='<strong>'+total+' Bausteine</strong>, allein auf Mittel über '+combo+' Millionen Kombinationen. Ein Thema kommt erst wieder, wenn alle anderen dran waren: noch <strong>'+left+'</strong> neue Themen.';
   const h=document.getElementById('hist');
   h.innerHTML=st.past.length?st.past.slice(0,5).map((p,i)=>{
-    const a=cat('anzahl').items[(p.find(r=>r.k==='anzahl')||{i:0}).i],t=cat('thema').items[(p.find(r=>r.k==='thema')||{i:0}).i];
+    const a=cat('anzahl').items[(p.find(r=>r.k==='anzahl')||{i:0}).i],t=itemAt('thema',(p.find(r=>r.k==='thema')||{i:0}).i);
     return '<li><button type="button" data-past="'+i+'"><b>'+esc(t.t)+'</b><small>'+esc(a.t)+' · '+(p.length-2)+(p.length-2===1?' weiterer Baustein':' weitere Bausteine')+'</small></button></li>';
   }).join(''):'<li><p class="empty">Noch nichts. Würfle deine erste Quest.</p></li>';
   spinRows(Q);
@@ -3345,22 +3579,62 @@ atlEvents();fEvents();
 $('days').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b||b.disabled)return;wday=+b.dataset.day;render(true)});
 // --- Heute dabei
 function tools(){const g=gear;if(!g)return[];const t=[];if(g.handy)t.push({id:'h',n:'Handy'});if(g.kamera)g.cams.forEach((c,i,a)=>t.push({id:'c'+i,n:camName(c,i,a)}));return t}
+// Tipp auf einen Body klappt seine Objektive auf, dort wird an- und ausgeschaltet
+let OPENCAM=null;
+const camLenses=i=>[...new Map(gear.cams[i].lenses.map(l=>[lensId(l),lensTxt(l)]))].map(([id,n])=>({id,n}));
+const camHas=(i,ls)=>gear.cams[i].lenses.some(l=>ls.includes(lensId(l)));
+function carryLenses(){return gear&&gear.kamera?[...new Map(gear.cams.flatMap((c,i)=>camLenses(i)).map(x=>[x.id,x])).values()]:[]}
 function renderCarry(){
   const t=tools(),box=$('carry');
-  if(t.length<2){box.hidden=true;return}
-  const sel=carrySel();
+  if(t.length<2&&!carryLenses().length){box.hidden=true;return}
+  const sel=carrySel(),ls=lensSel(),ci=x=>x.id==='h'?-1:+x.id.slice(1);
+  const on=x=>ls.length?ci(x)>=0&&camHas(ci(x),ls):!sel||sel.includes(x.id);
+  const o=t.find(x=>x.id===OPENCAM&&ci(x)>=0&&camLenses(ci(x)).length);if(!o)OPENCAM=null;
   box.hidden=false;
-  box.innerHTML='<span>Heute dabei:</span>'+t.map(x=>'<button type="button" data-tool="'+x.id+'" aria-pressed="'+(!sel||sel.includes(x.id))+'">'+esc(x.n)+'</button>').join('');
+  const sw=(attr,n,a)=>'<li><button type="button" role="switch" '+attr+' aria-checked="'+a+'"><span>'+esc(n)+'</span><i aria-hidden="true"></i></button></li>';
+  box.innerHTML='<div class="cline"><span>Heute dabei:</span>'+t.map(x=>{
+    const L=ci(x)>=0?camLenses(ci(x)):[],w=L.filter(l=>ls.includes(l.id));
+    return '<button type="button" data-tool="'+x.id+'" '+(L.length?'aria-expanded="'+(OPENCAM===x.id)+'" aria-controls="clens" data-on="'+on(x)+'" aria-label="'+esc(x.n)+(w.length?' mit '+esc(w.map(l=>l.n).join(' und ')):on(x)?', dabei':', nicht dabei')+', Objektive wählen"':'aria-pressed="'+on(x)+'"')+'>'+esc(x.n)+(w.length===1?' · '+esc(w[0].n):w.length?' · '+w.length+' Objektive':'')+(L.length?'<i class="cchev" aria-hidden="true">›</i>':'')+'</button>'}).join('')+'</div>'+
+    (o?'<div class="clens" id="clens" role="group" aria-label="'+esc(o.n)+'"><ul>'+(t.length>1?sw('data-body="'+o.id+'"',o.n+' ist dabei',on(o)):'')+camLenses(ci(o)).map(l=>sw('data-lens="'+l.id+'"',l.n,ls.includes(l.id))).join('')+'</ul><p>'+(ls.length?'Die Aufgaben drehen sich heute um '+(ls.length===1?'dieses Objektiv.':'diese Objektive.').replace(/^dieses? .*$/,m=>camHas(ci(o),ls)?m:carryLenses().filter(x=>ls.includes(x.id)).map(x=>x.n).join(' und ')+'.'):'Schalte ein Objektiv ein, dann drehen sich die Aufgaben heute darum.')+'</p></div>':'');
+}
+function setCarry(sel,lens){
+  const all=tools().map(x=>x.id),full=!sel||all.every(x=>sel.includes(x));
+  CARRY=full&&!lens.length?null:Object.assign({d:TODAY,sel:full?null:sel},lens.length?{lens}:{});
+  try{LS.setItem('fq-carry',JSON.stringify(CARRY))}catch(err){}
+  CAP=caps();
+}
+function lensToast(){
+  const ls=lensSel(),free=(st.mode||'free')==='free';
+  if(!ls.length)return 'Kein Objektiv gewählt, alles ist wieder möglich';
+  const n=carryLenses().filter(x=>ls.includes(x.id)).map(x=>x.n).join(' und ');
+  return free?(ls.length===1?'Aufgaben für dein '+LENSN[artOf(ls[0])]+' '+n:'Aufgaben für '+n):'Heute mit '+n;
 }
 $('carry').addEventListener('click',e=>{
-  const b=e.target.closest('[data-tool]');if(!b)return;
-  const all=tools().map(x=>x.id);let sel=(carrySel()||all).slice();
-  sel=sel.includes(b.dataset.tool)?sel.filter(x=>x!==b.dataset.tool):sel.concat(b.dataset.tool);
+  const lb=e.target.closest('[data-lens]'),bb=e.target.closest('[data-body]'),b=e.target.closest('[data-tool]');if(!lb&&!b&&!bb)return;
+  const all=tools().map(x=>x.id),ls=lensSel();let sel=(carrySel()||all).slice();
+  const back=q=>{const f=$('carry').querySelector(q);if(f)f.focus({preventScroll:true})};
+  if(lb){
+    const id=lb.dataset.lens;
+    setCarry(carrySel(),ls.includes(id)?ls.filter(x=>x!==id):ls.concat(id));
+    newQuest();toast(lensToast());back('[data-lens="'+id+'"]');return;
+  }
+  const id=bb?bb.dataset.body:b.dataset.tool,fq=bb?'[data-body]':'[data-tool="'+id+'"]';
+  if(!bb&&id!=='h'&&camLenses(+id.slice(1)).length){OPENCAM=OPENCAM===id?null:id;renderCarry();back(fq);return}
+  if(ls.length){
+    // Ein Objektiv ist gewählt: Body dazu heißt seine Objektive dazu, Body weg heißt seine Objektive weg, Handy hebt die Wahl auf
+    let lens=[];
+    if(id!=='h'){const own=gear.cams[+id.slice(1)].lenses.map(lensId);
+      if(camHas(+id.slice(1),ls))lens=ls.filter(x=>!own.includes(x));
+      else if(own.length)lens=ls.concat(own);
+      else{toast('Für diese Kamera ist noch kein Objektiv eingetragen');return}
+    }else if(!sel.includes('h'))sel.push('h');
+    setCarry(sel,lens);newQuest();toast(lensToast());back(fq);return;
+  }
+  sel=sel.includes(id)?sel.filter(x=>x!==id):sel.concat(id);
   if(!sel.length){toast('Mindestens eins muss dabei sein');return}
-  CARRY=all.every(x=>sel.includes(x))?null:{d:TODAY,sel};
-  try{LS.setItem('fq-carry',JSON.stringify(CARRY))}catch(err){}
-  CAP=caps();const ch=adapt();
+  setCarry(sel,[]);const ch=adapt();
   toast(CARRY?'Heute nur: '+tools().filter(x=>sel.includes(x.id)).map(x=>x.n).join(', ')+(ch?'. Aufgabe angepasst.':''):'Alles dabei');
+  back(fq);
 });
 
 $('wetter').addEventListener('click',e=>{
@@ -3453,6 +3727,7 @@ function khelpShow(){
     [ICON.minus+ICON.plus,'Weniger oder mehr Bilder.'],
     [$('back2').innerHTML,'Die vorige Quest zurückholen.'],
     [WICON.sonne,'Wetter antippen: Die Aufgaben passen dann zum Wetter draußen, nur für heute.'],
+    ...(carryLenses().length?[['<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/></svg>','Kamera antippen und ein Objektiv einschalten: Du bekommst Aufgaben, die dafür gemacht sind, nur für heute.']]:[]),
     [$('bookOpen').querySelector('svg').outerHTML,'Gipfelbuch: alles, was du geschafft hast.']];
   box.innerHTML='<p class="kk">Kurz erklärt</p><ul>'+L.map(([ic,t])=>'<li><span class="ki" aria-hidden="true">'+ic.split('</svg>').filter(Boolean).map(v=>ext(v+'</svg>')).join('')+'</span><span>'+t+'</span></li>').join('')+'</ul>'+
     '<p class="ksub">Unten stellst du ein, wie anspruchsvoll es wird: Leicht, Mittel oder Knifflig.</p><button class="copy" type="button" id="khOk">Verstanden</button>';
