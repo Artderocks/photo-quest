@@ -940,6 +940,22 @@ html .carry .clens ul button{display:flex;width:100%;min-height:44px!important;p
 .clens [aria-checked=true] i::after{transform:translateX(17px)}
 .clens p{margin:6px 0 0;font:400 13.5px/1.4 Inter,system-ui,sans-serif;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){.clens i,.clens i::after{transition:none}}
+/* v43 Passt nicht */
+.kfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:4px;border-top:1px dashed #cfc6b3}
+.kfoot .ktog{width:auto;white-space:nowrap;margin:0;padding:0;border:0;min-height:44px}
+html[data-theme=dark] .kfoot{border-top-color:var(--dk-b)}
+.kpn{min-height:44px;padding:0 2px;border:0;background:none;color:var(--soft);font:500 14.5px/1.2 Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.kpn[aria-expanded=true]{color:var(--ink)}
+.pnbox{margin-top:12px;padding:12px 14px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.pnbox p{margin:0}.pnq{font-weight:600;color:var(--ink)}
+.pns{margin:12px 0 7px!important;font-size:14px;color:var(--soft)}
+.pnbox button{min-height:44px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--ink);font:500 15px/1.25 Inter,system-ui,sans-serif;cursor:pointer;padding:8px 13px;text-align:left}
+.pnbox [data-pnt]{display:block;width:100%;margin-top:9px}
+.pnbox b,.pnbox small{display:block}.pnbox small{margin-top:2px;font-size:13.5px;font-weight:400;color:var(--soft)}
+.pnl{display:flex;flex-wrap:wrap;gap:7px}
+#neinL ul{list-style:none;margin:0 0 14px;padding:0}
+#neinL li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+#neinL li button{flex:none}
 </style>
 </head>
 <body>
@@ -1033,8 +1049,9 @@ html .carry .clens ul button{display:flex;width:100%;min-height:44px!important;p
     <div class="mhead"><h2 id="menuT">Menü</h2><button class="ib" type="submit" aria-label="Menü schließen"><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <ul class="mlist">
       <li><button type="button" class="mi" id="gearOpen" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>Ausrüstung</b><small>Handy, Kameras, Objektive, Blitz</small></span><i aria-hidden="true">›</i></button></li>
+      <li id="neinLi" hidden><button type="button" class="mi" id="neinOpen" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><circle cx="12" cy="12" r="8.5"/><path d="M6.2 6.2l11.6 11.6"/></svg><span><b>Aussortiert</b><small id="neinN"></small></span><i aria-hidden="true">›</i></button></li>
       <li><details class="mhow"><summary class="mi"><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6c.2-1.5 1.3-2.3 2.6-2.3 1.4 0 2.5.9 2.5 2.2 0 1.9-2.6 2-2.6 3.9"/><path d="M12.1 16.3v.4"/></svg><span><b>So funktioniert’s</b><small>Würfeln, Heute, Monat, Lernen, Stempel</small></span><i aria-hidden="true">+</i></summary>
-        <div class="mtext"><p class="about"><strong>Würfeln</strong> gibt dir eine neue Aufgabe. Mit dem <strong>Schloss</strong> behältst du einen Baustein, der Rest wird neu gewürfelt. Die Anzahl stellst du mit <strong>−</strong> und <strong>+</strong> selbst ein, sie bleibt dann beim nächsten Würfeln. Tippst du oben bei <strong>Heute dabei</strong> auf deine Kamera und schaltest ein Objektiv ein, bekommst du Aufgaben, die genau für dieses Objektiv gemacht sind. Das gilt nur für heute. <strong>Heute</strong> ist die Tagesaufgabe, für alle gleich. <strong>Monat</strong> ist ein großes Thema mit zwölf Ideen, ganz ohne Zeitdruck. <strong>Lernen</strong> ist ein Weg in 18 Schritten für den Einstieg: Licht, Bildaufbau, Perspektive, Brennweite, Schärfe und kleine Bildgeschichten. Die nächste Aufgabe öffnet sich, wenn du die vorige geschafft hast. Im <strong>Atelier</strong> arbeitest du an einem Meisterstück: einer Serie über Wochen, in fünf Phasen, ohne Zeitdruck. Du kannst eins der vorbereiteten Meisterstücke nehmen oder dir ein eigenes ausdenken. In der Experiment-Phase helfen dir Würfel-Ideen. In der Bildliste kannst du deine Fotos zuordnen. Sie bleiben verkleinert nur auf diesem Gerät. Fertige Werke hängen in „Meine Werke“, und das Ausstellungsblatt fasst ein Werk als Bild zum Teilen zusammen.</p>
+        <div class="mtext"><p class="about"><strong>Würfeln</strong> gibt dir eine neue Aufgabe. Mit dem <strong>Schloss</strong> behältst du einen Baustein, der Rest wird neu gewürfelt. Die Anzahl stellst du mit <strong>−</strong> und <strong>+</strong> selbst ein, sie bleibt dann beim nächsten Würfeln. Tippst du oben bei <strong>Heute dabei</strong> auf deine Kamera und schaltest ein Objektiv ein, bekommst du Aufgaben, die genau für dieses Objektiv gemacht sind. Das gilt nur für heute. Mit <strong>Passt nicht</strong> sortierst du ein Thema aus oder sagst, was nicht zusammenpasst. <strong>Heute</strong> ist die Tagesaufgabe, für alle gleich. <strong>Monat</strong> ist ein großes Thema mit zwölf Ideen, ganz ohne Zeitdruck. <strong>Lernen</strong> ist ein Weg in 18 Schritten für den Einstieg: Licht, Bildaufbau, Perspektive, Brennweite, Schärfe und kleine Bildgeschichten. Die nächste Aufgabe öffnet sich, wenn du die vorige geschafft hast. Im <strong>Atelier</strong> arbeitest du an einem Meisterstück: einer Serie über Wochen, in fünf Phasen, ohne Zeitdruck. Du kannst eins der vorbereiteten Meisterstücke nehmen oder dir ein eigenes ausdenken. In der Experiment-Phase helfen dir Würfel-Ideen. In der Bildliste kannst du deine Fotos zuordnen. Sie bleiben verkleinert nur auf diesem Gerät. Fertige Werke hängen in „Meine Werke“, und das Ausstellungsblatt fasst ein Werk als Bild zum Teilen zusammen.</p>
       <p class="about" style="margin-top:8px">Geschafft? Tipp auf <strong>Geschafft</strong>, beantworte eine kurze Frage und hol dir den Stempel fürs Gipfelbuch: Bronze für Leicht, Silber für Mittel, Gold für Knifflig, Grün für den Lernpfad. Keine Punkte, keine Rangliste.</p>
       <p class="about" id="stats"></p></div>
       </details></li>
@@ -1043,7 +1060,15 @@ html .carry .clens ul button{display:flex;width:100%;min-height:44px!important;p
       <li><button type="button" class="mi" id="aboutOpen" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.4"/></svg><span><b>Über Photo Quest</b><small>Original, Entstehung, Rechte</small></span><i aria-hidden="true">›</i></button></li>
       <li><button type="button" class="mi" id="privOpen2" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M12 3.5 5 6.3v5.2c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6.3z"/><path d="M9.2 12.2l2 2 3.7-4"/></svg><span><b>Datenschutz</b><small>Was mit deinen Angaben passiert</small></span><i aria-hidden="true">›</i></button></li>
     </ul>
-    <p class="mver">Photo Quest · Origins<br>Version 42 · Stand 27. Dezember 2026</p>
+    <p class="mver">Photo Quest · Origins<br>Version 43 · Stand 27. Dezember 2026</p>
+  </form>
+</dialog>
+<dialog id="nein" aria-labelledby="neinT">
+  <form method="dialog" class="priv">
+    <h2 id="neinT">Aussortiert</h2>
+    <p>Das hast du mit „Passt nicht“ weggelegt. Beim Würfeln kommt es nicht mehr.</p>
+    <div id="neinL"></div>
+    <div class="dlgfoot"><button type="button" class="copy" id="neinCopy">Liste kopieren</button><button type="submit" class="dice">Schließen</button></div>
   </form>
 </dialog>
 <dialog id="about" aria-labelledby="aboutT">
@@ -1071,7 +1096,7 @@ html .carry .clens ul button{display:flex;width:100%;min-height:44px!important;p
     <h3>Kurz gesagt</h3>
     <p>Die App setzt keine Cookies, zählt nichts mit, zeigt keine Werbung und lädt nichts von fremden Anbietern. Die Schriften kommen mit der App. Deine Eingaben bleiben bei dir.</p>
     <h3>Was auf deinem Gerät gespeichert wird</h3>
-    <p>Deine Ausrüstung, die aktuelle Quest, das Wetter von heute und dein Gipfelbuch liegen im Speicher deines Browsers (Local Storage) auf deinem Gerät. Sie werden nicht an mich übertragen. Ohne diesen Speicher könnte sich die App nichts merken (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+    <p>Deine Ausrüstung, die aktuelle Quest, das Wetter von heute, deine aussortierten Aufgaben und dein Gipfelbuch liegen im Speicher deines Browsers (Local Storage) auf deinem Gerät. Sie werden nicht an mich übertragen. Ohne diesen Speicher könnte sich die App nichts merken (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
     <p>Fotos, die du einem Meisterstück zuordnest, werden verkleinert nur auf deinem Gerät gespeichert (IndexedDB). Sie gehen nicht an mich und auch nicht in dein Claude-Konto. In eine Sicherungsdatei kommen sie nur, wenn du das ausdrücklich ankreuzt.</p>
     <p>Für den Offline-Modus legt der Browser außerdem die Dateien der App selbst ab, also Seite, Schriften und Symbole. Persönliche Daten sind darin nicht enthalten.</p>
     <p>Löschen kannst du alles, indem du die Websitedaten im Browser löschst oder die App vom Home-Bildschirm entfernst.</p>
@@ -1208,7 +1233,7 @@ html .carry .clens ul button{display:flex;width:100%;min-height:44px!important;p
 <script>
 {
 // ===== Speichern: auf dem Gerät und (in Claude) im eigenen Claude-Konto, damit nichts verloren geht und Mac + iPhone gleich sind
-const SYNC_KEYS=['fq-state2','fq-gear','fq-gear-asked','fq-book','fq-carry','fq-wetter','fq-atelier','fq-hallo','fq-tipps'];
+const SYNC_KEYS=['fq-state2','fq-gear','fq-gear-asked','fq-book','fq-carry','fq-wetter','fq-atelier','fq-hallo','fq-tipps','fq-nein'];
 let CCOL=null,cTimer=null,cBusy=false,cFails=0,BOOT=true;const CPEND=new Set();
 const LS=(()=>{
   const mem={};let ok=true;try{localStorage.setItem('fq-probe','1');localStorage.removeItem('fq-probe')}catch(e){ok=false}
@@ -2093,6 +2118,18 @@ function gearOk(it){
   return true;
 }
 const pick=a=>a[Math.floor(Math.random()*a.length)];
+// ===== v43 „Passt nicht“: aussortierte Themen (t) und Paare aus Thema und Baustein (p). Gilt nur beim Würfeln.
+let NEIN={t:[],p:[]},PN=null;
+function neinNorm(o){const a=x=>Array.isArray(x)?[...new Set(x.filter(y=>typeof y==='string'&&y.length<200))]:[];return{t:a(o&&o.t),p:a(o&&o.p)}}
+function loadNein(){try{NEIN=neinNorm(JSON.parse(LS.getItem('fq-nein')||'null'))}catch(e){NEIN={t:[],p:[]}}}
+loadNein();
+const saveNein=()=>{try{LS.setItem('fq-nein',JSON.stringify(NEIN))}catch(e){}};
+const neinKey=(th,k,it)=>th.t+' + '+k+'/'+it.t;
+function neinOk(it,rows,k){
+  if(LVQ!==null||(!NEIN.t.length&&!NEIN.p.length))return true;
+  if(k==='thema')return !NEIN.t.includes(it.t)&&!rows.some(r=>r.k!=='thema'&&NEIN.p.includes(neinKey(it,r.k,item(r))));
+  const th=rows.find(r=>r.k==='thema');return !th||!NEIN.p.includes(neinKey(item(th),k,it));
+}
 // ===== v41 Aufgaben rund ums Objektiv: Wer bei „Heute dabei“ ein Objektiv antippt, bekommt Themen, die davon leben
 // Schlüssel im Thema-Baustein: 'Zuw-3' = Art und Nummer. Neue Aufgaben deshalb immer hinten anhängen, nie umsortieren.
 // Aufbau: [Titel, Aufgabe, So geht’s, Regeln]. nein = Bausteine, die dem widersprechen, nwx = Wetter, bei dem es nicht geht.
@@ -2233,7 +2270,33 @@ tele:[
  ['Sonne ganz groß','Kurz vor Sonnenuntergang steht etwas Kleines direkt vor der großen Sonne.',['Nur, wenn die Sonne tief steht und mild ist. Nie durch einen optischen Sucher hineinschauen.','Weit weg vom Motiv, langes Ende.','Auf den Himmel belichten.'],{stufe:3,br:[135,999],noK:['licht','zeit','technik','blick'],tags:['weit','sonnig','tag','himmel'],wo:'NWS',nwx:['grau','regen','schnee','dunkel'],nein:['Weiß']}],
  ['Mond über etwas','Der Mond und etwas Irdisches in einem Bild: Dach, Baum oder Turm.',['Kurz nach Mondaufgang steht er tief genug.','1/200 Sekunde oder kürzer, auf den Mond belichten.','Weit weg vom Vordergrund, dann wirkt der Mond groß.'],{stufe:3,br:[180,999],noK:['licht','zeit','technik','blick','farbe'],tags:['weit','himmel','tageszeit','nacht'],wo:'NWSB',nwx:['grau','regen','schnee','sonne'],nein:['Supermarkt-Parkplatz','Horizont genau in der Mitte','Immer ein Vordergrund']}],
  ['Flimmern und Weite','Such die längste gerade Strecke in deiner Nähe und zeig, wie sie sich staucht.',['Langes Ende, tief halten.','Von der Seite oder vom Gehweg aus, nie auf der Fahrbahn.'],{stufe:2,wo:'SDNW',noK:['blick'],tags:['weit','gross'],nein:['Halb leer']}],
- ['Porträt mit Luft','Jemand steht weit weg von allem. Du bist zehn Schritte entfernt, der Hintergrund wird Farbe.',['{offen}','Auf das nähere Auge scharf stellen.','Laut reden oder Handzeichen ausmachen.','Frag vorher.'],{stufe:2,wo:'NSGBWQ',tags:['menschen','leute','offen'],nein:['Keine Menschen','Keine Gesichter','Genau ein Mensch, ganz klein','Von oben','Liegend','Vom höchsten Punkt','Langzeitbelichtung']}]
+ ['Porträt mit Luft','Jemand steht weit weg von allem. Du bist zehn Schritte entfernt, der Hintergrund wird Farbe.',['{offen}','Auf das nähere Auge scharf stellen.','Laut reden oder Handzeichen ausmachen.','Frag vorher.'],{stufe:2,wo:'NSGBWQ',tags:['menschen','leute','offen'],nein:['Keine Menschen','Keine Gesichter','Genau ein Mensch, ganz klein','Von oben','Liegend','Vom höchsten Punkt','Langzeitbelichtung']}],
+ // v43: Street
+ ['Durch die Menge','Vorn gehen Leute unscharf vorbei, dazwischen steht eine Person ganz ruhig und scharf.',['Fokuspunkt von Hand auf die ruhige Person legen.','{offen}','Serie laufen lassen, die Lücken kommen von allein.','Fremde nicht erkennbar zeigen oder fragen.'],{stufe:2,tags:['weit','menschen','leute','mehrfach'],wo:'SDMO',nein:['Mitzieher','Zoomen beim Auslösen','Keine Menschen','Genau ein Mensch, ganz klein','Von oben','Liegend','Jedes Motiv nur einmal','Alles auf gleicher Entfernung','Langzeitbelichtung','Froschperspektive','Dorfstraße','Hinterhof','Arbeitsplatz']}],
+ ['Farbe wandert durch die Stadt','Such eine kräftige Farbe und fang sie ein, wo immer sie auftaucht: Jacke, Schirm, Tasche, Auto.',['Einen ruhigen, grauen Hintergrund suchen und dort warten.','Die Farbe darf klein sein, wenn der Rest leise ist.'],{tags:['farbig','weit'],wo:'SDMU',nein:['Folge der Farbe','Nur Schwarzweiß','Von oben','Liegend','Fast farblos','Silhouette']}],
+ ['Gesten von gegenüber','Hände, die reden, zeigen, tragen oder winken. Das Gesicht braucht es nicht.',['Nur die Hände und Unterarme ins Bild nehmen.','Mindestens 1/250 Sekunde.','Märkte und Haltestellen sind gute Orte.'],{tags:['menschen','leute'],wo:'SDMO',nein:['Ein Fleck, alle Richtungen','Lichtspuren','Keine Menschen','Genau ein Mensch, ganz klein','Von oben','Liegend','Langzeitbelichtung','Genau 1/10 Sekunde','Vom höchsten Punkt','Hinterhof']}],
+ ['Lichtinsel','Auf der Straße gibt es einen hellen Fleck. Warte, bis jemand hineintritt.',['Auf das Helle belichten, der Rest darf fast schwarz werden.','Den Fleck vorher scharf stellen und dann nur noch warten.'],{stufe:2,tags:['weit','menschen','sonnig','schatten','tag'],wo:'SD',nwx:['grau','regen','schnee','dunkel'],nein:['Mitzieher','5 Minuten','Keine Menschen','High-Key','Bewusst überbelichten','Von oben','Liegend','Jedes Motiv nur einmal']}],
+ ['Rot, Gelb, Grün','Ampeln, Schilder und Rücklichter stapeln sich zu einem Gedränge aus Zeichen.',['Vom Gehweg aus schräg die Straße entlang schauen.','Langes Ende, dann rückt alles übereinander.','In der Dämmerung leuchten die Farben am stärksten.'],{tags:['weit','schrift','farbig','voll'],wo:'D',nein:['Von oben','Liegend','Halb leer','Nur Schwarzweiß','Dorfstraße','Hinterhof','Fußgängerzone','Fast farblos']}],
+ ['Kopf an Kopf','Zwei Dinge aus verschiedenen Entfernungen scheinen sich zu berühren.',['Ein Auge zukneifen, dann siehst du es leichter.','Zentimeter zur Seite entscheiden.','Kleine Blende, damit der Trick aufgeht.'],{stufe:2,tags:['weit','still','zu'],wo:'SDNUQ',nein:['Alles auf gleicher Entfernung','Von oben','Liegend','Aus der Hüfte']}],
+ // v43: Landschaft
+ ['Ein Baum, sonst nichts','Finde einen einzelnen Baum, der ganz für sich steht.',['So lange gehen, bis hinter ihm nichts mehr stört.','Viel Platz lassen, er muss nicht groß sein.'],{tags:['weit','leer','still'],wo:'NWQ',nein:['Unscharf mit Absicht','Bildfüllend','Von oben','Liegend','Froschperspektive','Naheinstellgrenze','Spiegelung in Pfützen']}],
+ ['Wellen im Land','Felder, Hügel oder Dünen liegen wie Wellen übereinander. Lass den Himmel weg.',['Langes Ende und schräg über die Fläche schauen.','Seitliches Licht zeigt die Wellen am besten.'],{tags:['weit','gross','still','voll'],wo:'NW',nein:['Wald','Lichtspuren','Ganz nah','Nur Spiegelungen','Horizont genau in der Mitte','Von oben','Liegend','Froschperspektive','Halb leer','Silhouette']}],
+ ['Licht streift nur eine Stelle','Die Landschaft liegt im Schatten, ein einziger Fleck leuchtet.',['An Tagen mit ziehenden Wolken stehen bleiben und warten.','Auf den hellen Fleck belichten.'],{stufe:2,noK:['licht'],tags:['weit','tag','sonnig','schatten'],wo:'NWS',nwx:['grau','regen','schnee','dunkel'],nein:['High-Key','5 Minuten','Bewusst überbelichten','Von oben','Liegend']}],
+ ['Wald als Muster','Stämme, Äste oder Zweige füllen das ganze Bild. Kein Boden, kein Himmel.',['Etwas Abstand zum Waldrand hilft.','Graues Wetter ist hier besser als Sonne.','Such einen Stamm, der anders ist.'],{tags:['still','voll','textur'],wo:'B',nein:['Ganz nah','Von oben','Halb leer','Liegend','Horizont genau in der Mitte','Vom höchsten Punkt','Hinterhof']}],
+ ['Kante der Welt','Dort, wo Hügel, Dach oder Deich auf den Himmel trifft, steht etwas Kleines.',['Tiefer gehen, damit es frei in den Himmel ragt.','Auf den Himmel belichten, dann wird der Rest zum Umriss.'],{tags:['weit','himmel'],wo:'NWSQ',nein:['Nachts','Nach Einbruch der Dunkelheit','Von oben','Liegend','Bildfüllend','Vom höchsten Punkt','Silhouette']}],
+ ['Wasser ganz allein','Nur Wasser: Glanz, Kreise, Farben und Linien. Kein Ufer im Bild.',['Flach über die Oberfläche schauen.','1/500 Sekunde für scharfe Kringel, 1/8 Sekunde für weiche Streifen.','Bunte Häuser oder Bäume am Ufer färben die Spiegelung.'],{noK:['ort'],tags:['weit','spiegel'],wo:'NW',nein:['Von oben','Liegend','Keine Nachbearbeitung','Horizont genau in der Mitte','Immer ein Vordergrund','Genau ein Mensch, ganz klein','Silhouette','Hundert Schritte','Naheinstellgrenze']}],
+ // v43: Kunst und Fine Art
+ ['Fassade ohne Haus','Fenster, Fugen, Balkone: nur das Muster, nie das ganze Gebäude.',['Parallel zur Wand stehen, dann bleiben die Linien gerade.','Ein Fenster, das aus der Reihe fällt, macht das Muster spannend.'],{tags:['still','voll','wand'],wo:'SD',nein:['Ganz nah','Naheinstellgrenze','Halb leer','Von oben','Liegend','Immer ein Vordergrund','Horizont genau in der Mitte','Über die Schulter']}],
+ ['Zwei Flächen, eine Kante','Reduzier ein Gebäude oder eine Wand auf zwei Flächen und die Linie dazwischen.',['Langes Ende und alles weglassen, was erklärt.','Himmel zählt auch als Fläche.','Licht auf einer Seite, Schatten auf der anderen wirkt am stärksten.'],{tags:['still','leer'],wo:'SDP',nein:['Naheinstellgrenze','Von oben','Liegend','Immer ein Vordergrund','Keine Schrift','Genau ein Mensch, ganz klein','Spiegelung in Pfützen']}],
+ ['Gemalt mit Unschärfe','Dreh absichtlich vom Scharfen weg, bis nur noch Farben und Formen bleiben.',['Manueller Fokus.','{offen}','Lichter und bunte Flächen eignen sich am besten.'],{stufe:2,noK:['technik'],nein:['Blende 8 oder kleiner','Von oben','Nur Schwarzweiß','Manueller Fokus','Unscharf mit Absicht','Alles auf gleicher Entfernung']}],
+ ['Gewischte Stämme','Zieh die Kamera beim Auslösen senkrecht nach unten. Aus Bäumen oder Pfosten werden Streifen.',['1/4 bis 1/15 Sekunde.','Gleichmäßig ziehen und erst danach stoppen.','Zehn Versuche für ein gutes Bild sind normal.'],{stufe:3,noK:['technik','blick'],tags:['mehrfach'],wo:'BSQ',nein:['Jedes Motiv nur einmal','Höchstens doppelt so viele Auslösungen','Hartes Mittagslicht','Unscharf mit Absicht','Motiv genau in der Mitte','Genau ein Mensch, ganz klein','Fußgängerzone','Kreuzung']}],
+ ['Spiegelbild ohne Original','Zeig nur, was sich in Fenstern, Autos oder Wasser spiegelt. Das Echte bleibt draußen.',['Auf das Spiegelbild scharf stellen, nicht auf die Scheibe.','Welliges Glas verzerrt am schönsten.'],{tags:['spiegel','spiegelnur'],wo:'SDNU',nein:['Nur Spiegelungen','Von oben','Liegend','Horizont genau in der Mitte','Feld und Feldweg','Wald','Alter Friedhof']}],
+ // v43: Geschichten erzählen
+ ['Jemand wartet','Haltung, Blick, Tasche: Erzähl, dass hier jemand wartet, ohne es zu erklären.',['Viel leerer Raum in Blickrichtung.','Nicht erkennbar zeigen oder fragen.'],{tags:['menschen','leute','weit'],wo:'SDOU',nein:['Keine Menschen','Von oben','Liegend','Bildfüllend','Mitzieher','Arbeitsplatz','Hinterhof']}],
+ ['Beobachter','Such dir einen Platz und erzähl von dort aus, was in zehn Minuten passiert.',['Hinsetzen. Wer sitzt, fällt weniger auf.','Auch das Dazwischen zählt: leere Bank, vorbeiziehende Tüte.'],{min:3,tags:['weit'],wo:'SDMNQ',nein:['5 Minuten','Ein Fleck, alle Richtungen','Hundert Schritte','Immer links abbiegen','Ein Spaziergang','Auf einem Alltagsweg','Auf dem Heimweg','Von oben','Liegend','Hör hin','Naheinstellgrenze','Alles auf gleicher Entfernung']}],
+ ['Vom Ganzen zum Kleinsten','Erst der Ort von weitem, dann immer enger, bis nur ein Detail bleibt.',['Vom selben Platz aus arbeiten.','Jedes Bild soll auch allein etwas erzählen.'],{min:3,zoom:true,tags:['mehrfach','weit'],wo:'SDNQWM',nein:['Genau ein Mensch, ganz klein','Nur Spiegelungen','Nur Ausschnitte','Bildfüllend','Alles auf gleicher Entfernung','Jedes Motiv nur einmal','Nah, mittel, weit','Von oben','Liegend','Naheinstellgrenze','Zoomen beim Auslösen']}],
+ ['Gehen und Bleiben','Etwas zieht weiter, etwas bleibt zurück. Beides ist im selben Bild.',['Zug und Bahnsteig, Vogel und Ast, Kind und Roller.','Den, der bleibt, scharf stellen.'],{stufe:2,tags:['weit'],wo:'SDNQU',nein:['Nur Spiegelungen','Von oben','Liegend','Mitzieher','Naheinstellgrenze']}],
+ ['Heimliche Hauptrolle','Im Bild ist viel los, aber dein Fokus liegt auf etwas, das sonst keiner beachtet.',['{offen}','Das Laute darf unscharf im Bild bleiben.'],{tags:['weit'],wo:'SDMOU',nein:['Von oben','Alles auf gleicher Entfernung','Liegend','Halb leer','Was du nie fotografierst']}]
 ],
 az:[
  ['Weit, mittel, nah','Erzähl einen Ort in drei Schritten: Übersicht, Szene, Detail.',['Kurzes Ende für die Übersicht, Mitte für die Szene, langes Ende fürs Detail.','Alle Bilder vom selben Ort, in derselben Stimmung.'],{min:3,tags:['mehrfach'],nein:['Naheinstellgrenze','Nur Ausschnitte','Bildfüllend','Alles auf gleicher Entfernung','Nah, mittel, weit','Ganz nah','Mit Abstand','Jedes Motiv nur einmal','Von oben','Liegend']}],
@@ -2254,7 +2317,32 @@ az:[
  ['Strahlen aus dem Zoom','Dreh beim Auslösen am Zoom, bis alles aus der Mitte zu schießen scheint.',['1/8 bis 1/4 Sekunde, kleine Blende.','Kurz stillhalten, dann gleichmäßig drehen.','Lichter und Schilder ziehen die schönsten Strahlen.'],{stufe:2,noK:['technik'],tags:['zoomen','zu','mehrfach'],nein:['Jedes Motiv nur einmal','Höchstens doppelt so viele Auslösungen','Motiv nie in der Mitte','Aus der Hüfte','Hartes Mittagslicht','Manueller Fokus']}],
  ['Reportage aus einer Straße','Eine Straße, ein Rundgang. Am Ende weiß man, wie es dort ist.',['Mit einer Übersicht anfangen, mit einem Detail aufhören.','Für jedes Bild das Zoomende wechseln.'],{stufe:2,min:5,wo:'D',tags:['gehen','unterwegs'],noK:['ort','blick'],nein:['Ein Standort','Ein Fleck, alle Richtungen','Nur Ausschnitte','Alles auf gleicher Entfernung','5 Minuten']}],
  ['Gleiches Motiv, andere Rolle','Einmal ist es der Star, einmal nur Nebendarsteller.',['Star: langes Ende und ruhiger Hintergrund.','Nebenrolle: kurzes Ende und viel Umgebung.'],{stufe:2,min:2,tags:['mehrfach'],nein:['Jedes Motiv nur einmal','Alles auf gleicher Entfernung','Bildfüllend','Nur Ausschnitte','Mit Abstand','Ganz nah','Vom höchsten Punkt']}],
- ['Bilderpaar mit Anschluss','Das zweite Bild nimmt eine Form oder Linie aus dem ersten wieder auf.',['Erst das weite Bild, dann im Detail die gleiche Form suchen.','Zeig die beiden später nebeneinander.'],{stufe:2,min:2,nein:['Bild für Bild weiter']}]
+ ['Bilderpaar mit Anschluss','Das zweite Bild nimmt eine Form oder Linie aus dem ersten wieder auf.',['Erst das weite Bild, dann im Detail die gleiche Form suchen.','Zeig die beiden später nebeneinander.'],{stufe:2,min:2,nein:['Bild für Bild weiter']}],
+ // v43: Street
+ ['Ein Häuserblock','Einmal um den Block. Jede Seite bekommt ihr eigenes Bild.',['Vier Seiten, vier Stimmungen.','Kurzes Ende für die Straße, langes Ende für das, was dir auffällt.'],{min:4,wo:'D',tags:['gehen','unterwegs'],noK:['ort','blick'],nein:['Ein Standort','Ein Fleck, alle Richtungen','Immer links abbiegen','5 Minuten','Alles auf gleicher Entfernung']}],
+ ['Vor dem Laden','Kisten, Schilder, Stühle, Leute: Was vor einem Geschäft steht, verrät, wer drinnen ist.',['Erst die ganze Front, dann ein Detail.','Kurz hineingehen und fragen öffnet oft Türen.'],{wo:'D',nein:['Von oben','Liegend','Keine Schrift','Vom höchsten Punkt','Dorfstraße','Hinterhof','Kreuzung','Aus einem Fenster']}],
+ ['Gleicher Schritt','Menschen, Hunde oder Räder bewegen sich im gleichen Takt.',['Am Zebrastreifen oder an der Treppe warten.','1/500 Sekunde hält den Schritt fest.','Von der Seite sieht man den Takt am besten.'],{stufe:2,wo:'SDMQ',tags:['weit','menschen','leute'],nein:['Keine Menschen','Genau ein Mensch, ganz klein','Liegend','Langzeitbelichtung','Genau 1/10 Sekunde','Hinterhof','Dorfstraße']}],
+ ['Schild und Wirklichkeit','Ein Schild sagt das eine, die Szene daneben etwas anderes.',['Schild und Szene müssen beide lesbar sein, also etwas abblenden.','Lies unterwegs jedes Schild. Irgendwann wird es komisch.'],{stufe:2,wo:'SDUO',tags:['schrift','zu'],nein:['Bildfüllend','Von oben','Liegend','Ganz nah','Naheinstellgrenze','Unscharf mit Absicht']}],
+ ['Gegenrichtung','Alle schauen oder gehen in eine Richtung, nur eine Sache nicht.',['Das funktioniert auch mit Stühlen, Fahrrädern und Vögeln.','Etwas erhöht stehen macht das Muster sichtbar.'],{stufe:2,tags:['weit'],wo:'SDMOU',nein:['Halb leer','Liegend','Ganz nah','Naheinstellgrenze','Arbeitsplatz']}],
+ // v43: Landschaft
+ ['Zwei Arten von weit','Dieselbe Landschaft am kurzen Ende mit viel Vordergrund und am langen Ende ohne.',['Für das kurze Ende tief gehen, für das lange aufrichten.','Welche Fassung fühlt sich größer an?'],{min:2,wo:'NW',noK:['blick'],tags:['weit','mehrfach'],nein:['Spiegelung in Pfützen','Nur Spiegelungen','Jedes Motiv nur einmal','Alles auf gleicher Entfernung','Immer ein Vordergrund','Nur Ausschnitte','Bildfüllend','Zoomen beim Auslösen','Naheinstellgrenze']}],
+ ['Der Weg hinein','Zeig, wie man in einen Wald, einen Park oder auf ein Feld hineinkommt.',['Tor, Lücke oder erste Bäume als Eingang benutzen.','Es soll Lust machen, weiterzugehen.'],{wo:'NBWQ',tags:['weit'],nein:['Von oben','Liegend','Bildfüllend','Naheinstellgrenze','Vom höchsten Punkt']}],
+ ['Drei Mal Grün','Wiese, Blatt und Moos: dieselbe Farbe, drei ganz verschiedene Dinge.',['Von weit nach nah arbeiten.','Im Winter klappt es auch mit Braun.'],{min:3,wo:'NBGQ',noK:['farbe'],tags:['mehrfach'],nein:['Alles auf gleicher Entfernung','Jedes Motiv nur einmal','Nur Schwarzweiß','Mit Abstand','Ganz nah','Folge der Farbe']}],
+ ['Wetter sichtbar machen','Nicht den Himmel zeigen, sondern was das Wetter mit den Dingen macht.',['Wind in Ästen, Tropfen am Zaun, Glitzern auf dem Asphalt.','Langes Ende für das Zeichen, kurzes Ende für den Ort.'],{wo:'SNGUQ',nein:['Hartes Mittagslicht','Nur Kunstlicht','Vom höchsten Punkt']}],
+ ['Mensch macht Maß','Ein kleiner Mensch zeigt, wie groß Baum, Brücke oder Feld wirklich ist.',['Die Person dorthin stellen, wo der Hintergrund ruhig ist.','Selbstauslöser geht auch.'],{wo:'NWSBQ',tags:['weit','menschen'],nein:['Keine Menschen','Bildfüllend','Nur Ausschnitte','Ganz nah','Naheinstellgrenze','Von oben','Liegend','Klein wird groß']}],
+ // v43: Kunst und Fine Art
+ ['Stillleben, gefunden','Drei Dinge, die zufällig gut zusammenliegen. Nichts verrücken.',['Um die Dinge herumgehen, bis sie sich nicht mehr verdecken.','Langes Ende hält die Formen ruhig.'],{tags:['still'],nein:['Mit Abstand','Vom höchsten Punkt','Horizont genau in der Mitte','Genau ein Mensch, ganz klein']}],
+ ['Nur Linien','Kabel, Fugen, Schatten, Geländer. Wenn man erkennt, was es ist, geh näher ran.',['Alles aus dem Bild schieben, was keine Linie ist.','Schwarzweiß hilft beim Sehen.'],{tags:['still'],wo:'SDHOPUIK',nein:['Halb leer','Genau ein Mensch, ganz klein','Mit Abstand','Bokeh','Selektive Schärfe']}],
+ ['Eine Farbe, viele Formen','Alles im Bild hat fast dieselbe Farbe. Unterscheiden darf sich nur die Form.',['Eine Wand, ein Regal oder ein Garten reicht.','Nah genug, dass keine zweite Farbe hineinrutscht.'],{noK:['farbe'],tags:['still'],nein:['Mit Abstand','Mischlicht','Vom höchsten Punkt','Folge der Farbe']}],
+ ['Viel Nichts','Mindestens drei Viertel vom Bild sind leer. Der Rest muss es tragen.',['Wände, Himmel, Schnee oder Asphalt eignen sich gut.','Das Motiv an den Rand oder in eine Ecke.'],{tags:['leer','still'],nein:['Bildfüllend','Halb leer','Motiv genau in der Mitte','Immer ein Vordergrund','Ganz nah','Naheinstellgrenze','Klein wird groß']}],
+ ['Doppelt gesehen','Glas, Spiegel oder Lack zeigt zwei Welten in einem Bild.',['Einen dunklen Hintergrund hinter der Scheibe suchen, dann wird die Spiegelung klar.','Langsam zur Seite gehen, bis beide Welten zusammenpassen.'],{tags:['spiegel'],wo:'SDIOCF',nein:['Nur Spiegelungen','Von oben','Liegend','Ganz nah','Spiegelung in Pfützen'],stufe:2}],
+ // v43: Geschichten erzählen
+ ['Eine Stunde an einem Ort','Bleib und sieh zu, wie sich Licht, Menschen und Dinge verändern.',['Immer wieder denselben Ausschnitt machen, dazwischen Kleinigkeiten sammeln.','Such dir einen Platz, an dem du gern sitzt.'],{min:3,noK:['zeit'],tags:['mehrfach'],nein:['Ein Gegenstand reist mit','Jedes Motiv nur einmal','Ein Fleck, alle Richtungen','Hundert Schritte','Immer links abbiegen','Hör hin','Langsamer','Folge der Farbe','Goldene Stunde','Blaue Stunde','Liegend']}],
+ ['Der Gegenstand und sein Tag','Begleite eine Sache durch den Tag: Tasse, Schlüssel, Schuhe, Fahrrad.',['Immer ein anderer Ort oder eine andere Aufgabe.','Einmal groß im Bild, einmal ganz nebenbei.'],{min:3,noK:['ort','licht','zeit'],tags:['mehrfach'],nein:['Ein Gegenstand reist mit','Ein Standort','Ein Fleck, alle Richtungen','Alles auf gleicher Entfernung','Jedes Motiv nur einmal','Mit Abstand','Vom höchsten Punkt','Liegend']}],
+ ['Vorher noch, danach schon','Zeig den Moment vor einem Ereignis und den danach. Das Ereignis selbst fehlt.',['Gedeckter Tisch und leerer Tisch, geschlossener Schirm und nasser Schirm.','Gleicher Standpunkt, gleiche Einstellung.'],{min:2,tags:['mehrfach'],nein:['Jedes Motiv nur einmal','5 Minuten','Hundert Schritte','Aus der Hüfte','Bild für Bild weiter']}],
+ ['Einer erzählt','Lass dir von jemandem eine Sache zeigen, die ihm wichtig ist. Fotografiere beides: Mensch und Sache.',['Erst zuhören, dann fotografieren.','Kurzes Ende für die Person mit ihrem Platz, langes Ende für die Sache.'],{min:2,tags:['menschen','leute','nahmensch'],nein:['Nur Spiegelungen','Langzeitbelichtung','Kreuzung','Keine Menschen','Genau ein Mensch, ganz klein','Mit Abstand','Liegend','Vom höchsten Punkt','Jemand anderes wählt','5 Minuten','Froschperspektive']}],
+ ['Titelbild und Rückseite','Stell dir ein Heft über diesen Ort vor. Mach das Titelbild und das letzte Bild.',['Das Titelbild braucht oben ruhigen Platz für den Titel.','Das letzte Bild darf leiser sein.'],{min:2,nein:['Nur Querformat','Bildfüllend','Alles auf gleicher Entfernung','Erst der Titel']}],
+ ['Der leiseste Moment','Such in einer lauten Umgebung das stillste Bild.',['Langes Ende blendet den Trubel aus.','Oft liegt es direkt neben dem Lärm.'],{wo:'SDMOU',nein:['Bibliothek','Knallig','Liegend','Arbeitsplatz','Dorfstraße','Hinterhof']}]
 ]};
 const LTIT=new Set(CATS.flatMap(c=>c.items.map(x=>x.t)));
 const LENSQ_MISS=[];
@@ -2322,7 +2410,7 @@ function lensRows(rows){
 function fits(it,rows,k){
   if(it.s&&!it.s.includes(month))return false;
   {const L=lvCur();if((it.stufe||1)>L)return false;if(k==='anzahl'&&it.c>MAXC[L])return false}
-  if(!gearOk(it))return false;
+  if(!gearOk(it)||!neinOk(it,rows,k))return false;
   if(rows.some(r=>r.k!==k&&((item(r).nein||[]).includes(it.t)||(it.nein||[]).includes(item(r).t))))return false;
   const oth=rows.filter(r=>r.k!==k),others=oth.map(item);
   const tags=others.flatMap(o=>o.tags||[]),nots=others.flatMap(o=>o.not||[]),mine=it.tags||[];
@@ -3571,7 +3659,7 @@ $('entries').addEventListener('click',e=>{
   if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='Löschen?';setTimeout(()=>{if(b.isConnected){b.classList.remove('armed');b.textContent='×'}},3500);return}
   BOOK=BOOK.filter(x=>x.id!==b.dataset.delentry);saveBook();renderBook();render(false);toast('Eintrag gelöscht');
 });
-function backupData(){const o={app:'Photo Quest',v:1,saved:TODAY,book:BOOK,gear,atelier:ATL};if($('bkFotos').checked&&BKF)o.fotos=BKF;return JSON.stringify(o,null,1)}
+function backupData(){const o={app:'Photo Quest',v:1,saved:TODAY,book:BOOK,gear,atelier:ATL,nein:NEIN};if($('bkFotos').checked&&BKF)o.fotos=BKF;return JSON.stringify(o,null,1)}
 function plainDownload(data,name){
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);bkMark();toast('Sicherung gespeichert')}
   catch(e){navigator.clipboard.writeText(data).then(()=>{bkMark();toast('Sicherung als Text kopiert')},()=>toast('Speichern ist hier nicht möglich'))}
@@ -3598,6 +3686,7 @@ $('bkLoad').addEventListener('change',async e=>{
     let n=0;for(const x of o.book){if(!x||!x.id||!x.d||!Array.isArray(x.rows)||![0,1,2,3,4,5].includes(x.lv))continue;const old=entryOf(x.id);if(!old||x.lv>old.lv){BOOK=withEntry(BOOK,x);n++}}
     saveBook();
     n+=atlMerge(o.atelier);
+    if(o.nein){const x=neinNorm(o.nein);NEIN=neinNorm({t:NEIN.t.concat(x.t),p:NEIN.p.concat(x.p)});saveNein()}
     if(o.fotos&&typeof o.fotos==='object')n+=await fImport(o.fotos);
     if(!gear&&o.gear){applyGear(normGear(o.gear))}
     renderBook();render(false);toast(n?n+(n===1?' Eintrag übernommen':' Einträge übernommen'):'Nichts Neues in der Sicherung');
@@ -3715,7 +3804,7 @@ function reloadState(){
   try{CARRY=JSON.parse(LS.getItem('fq-carry')||'null')}catch(e){}
   try{WET=JSON.parse(LS.getItem('fq-wetter')||'null')}catch(e){}
   try{const b=JSON.parse(LS.getItem('fq-book')||'null');BOOK=b&&Array.isArray(b.done)?b.done.filter(e=>e&&e.id&&e.d&&Array.isArray(e.rows)):[]}catch(e){}
-  loadAtl();
+  loadAtl();loadNein();
   CAP=caps();
   const ok=st.rows.length&&st.rows.every(r=>itemAt(r.k,r.i));
   if(ok)adapt();else{st.rows=[];newQuest()}
@@ -3742,11 +3831,51 @@ function renderKurz(Q){
     (rest.length?'<ul class="kchips">'+rest.map(r=>'<li><button type="button" data-kc="'+r.k+'" aria-label="'+esc(cat(r.k).n+': '+item(r).t+', erklären')+'"><span>'+esc(cat(r.k).n)+'</span><b class="cv" data-k="'+r.k+'">'+esc(item(r).t)+'</b><i aria-hidden="true">›</i></button></li>').join('')+'</ul>':'')+
     (e?'<div class="kst">'+stamp(e.lv)+'<div><b>Geschafft · '+esc(MEDAL[e.lv].n)+'</b><small>'+(e.d===TODAY?'heute':'am '+dlong(e.d))+(e.note?' · „'+esc(e.note.length>60?e.note.slice(0,58)+'…':e.note)+'“':'')+'</small></div></div>':'')+
     (db?'<div class="kgo"><span>'+(e?'':'Bilder im Kasten?')+'</span><button class="kdone" type="button" data-kdone>'+ICON.check+esc(db.textContent.trim())+'</button></div>':'')+
-    '<button type="button" class="ktog" data-ktog aria-expanded="'+ROWS_OPEN+'" aria-controls="rows">'+(Q.fixed?'Erklärungen':'Erklären und anpassen')+'<i aria-hidden="true">›</i></button>';
+    (Q.m==='free'?pnBox(Q,th,rest):'')+'<div class="kfoot"><button type="button" class="ktog" data-ktog aria-expanded="'+ROWS_OPEN+'" aria-controls="rows">'+(Q.fixed?'Erklärungen':'Erklären und anpassen')+'<i aria-hidden="true">›</i></button>'+(Q.m==='free'?'<button type="button" class="kpn" data-pn aria-expanded="'+(PN===Q.id)+'">Passt nicht</button>':'')+'</div>';
   $('rows').classList.toggle('open',ROWS_OPEN);
   kSpin(Q);
   khelpShow();
 }
+// Offen ist die Auswahl immer nur für die Aufgabe, bei der man sie geöffnet hat
+function pnBox(Q,th,rest){
+  if(PN!==Q.id)return '';
+  const fest=lensSel().length,o=rest.filter(r=>!(r.k==='brennweite'&&fest));
+  return '<div class="pnbox" role="group" aria-label="Was passt nicht?"><p class="pnq">Was passt nicht?</p><button type="button" data-pnt><b>Das Thema</b><small>„'+esc(th.t)+'“ kommt nicht mehr</small></button>'+
+    (o.length?'<p class="pns">Nur nicht zusammen mit:</p><div class="pnl">'+o.map(r=>'<button type="button" data-pnk="'+r.k+'">'+esc(item(r).t)+'</button>').join('')+'</div>':'')+'</div>';
+}
+$('kurz').addEventListener('click',e=>{
+  const Q=curQ();if(Q.m!=='free')return;
+  const foc=q=>{const b=$('kurz').querySelector(q);if(b)b.focus({preventScroll:true})};
+  if(e.target.closest('[data-pn]')){PN=PN===Q.id?null:Q.id;renderKurz(Q);foc(PN?'[data-pnt]':'[data-pn]');return}
+  const tr=st.rows.find(r=>r.k==='thema');
+  if(e.target.closest('[data-pnt]')){
+    const n=item(tr).t;if(!NEIN.t.includes(n))NEIN.t.push(n);saveNein();PN=null;tr.lock=false;
+    newQuest();toast('„'+n+'“ ist aussortiert');foc('[data-pn]');return;
+  }
+  const b=e.target.closest('[data-pnk]');if(!b)return;
+  const k=b.dataset.pnk,r=st.rows.find(x=>x.k===k),old=item(r),key=neinKey(item(tr),k,old);
+  if(!NEIN.p.includes(key))NEIN.p.push(key);saveNein();PN=null;r.lock=false;
+  rerollRow(k);if(item(r)===old)newQuest();
+  toast('Gemerkt, „'+old.t+'“ ist ausgetauscht');foc('[data-pn]');
+});
+// Liste im Menü, nur sichtbar, wenn etwas darin steht
+const neinTxt=x=>{const i=x.indexOf(' + ');return x.slice(0,i)+' + '+x.slice(x.indexOf('/',i)+1)};
+function renderNein(){
+  const row=(x,a,l)=>'<li><span>'+esc(l)+'</span><button type="button" class="copy" data-'+a+'="'+esc(x)+'" aria-label="'+esc(l)+' zurückholen">Zurückholen</button></li>';
+  $('neinL').innerHTML=(NEIN.t.length?'<h3>Themen</h3><ul>'+NEIN.t.map(x=>row(x,'nt',x)).join('')+'</ul>':'')+(NEIN.p.length?'<h3>Nicht zusammen</h3><ul>'+NEIN.p.map(x=>row(x,'np',neinTxt(x))).join('')+'</ul>':'')||'<p>Nichts aussortiert.</p>';
+  $('neinCopy').hidden=!NEIN.t.length&&!NEIN.p.length;
+}
+$('neinL').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.nt!=null)NEIN.t=NEIN.t.filter(x=>x!==b.dataset.nt);else NEIN.p=NEIN.p.filter(x=>x!==b.dataset.np);
+  saveNein();renderNein();toast('Ist wieder dabei');const f=$('neinL').querySelector('button')||$('nein').querySelector('.dice');f.focus();
+});
+$('neinCopy').addEventListener('click',()=>{
+  const t='Photo Quest, aussortiert'+(NEIN.t.length?'\nThemen: '+NEIN.t.join(', '):'')+(NEIN.p.length?'\nNicht zusammen: '+NEIN.p.map(neinTxt).join(', '):'');
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Liste kopiert'),()=>toast('Kopieren hat nicht geklappt'));
+});
+$('neinOpen').addEventListener('click',()=>{renderNein();const d=$('nein');if(d.showModal)d.showModal();else d.setAttribute('open','')});
+for(const id of ['menuOpen'])$(id).addEventListener('click',()=>{const n=NEIN.t.length+NEIN.p.length;$('neinLi').hidden=!n;$('neinN').textContent=n===1?'Eine Aufgabe, die nicht mehr kommt':n+' Einträge, die nicht mehr kommen'},true);
 function khSeen(){try{return !!LS.getItem('fq-tipps')}catch(e){return true}}
 function khelpShow(){
   const box=$('khelp');if(!KH_OPEN){box.hidden=true;return}
