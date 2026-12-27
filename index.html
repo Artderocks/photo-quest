@@ -940,6 +940,12 @@ html .carry .clens ul button{display:flex;width:100%;min-height:44px!important;p
 .clens [aria-checked=true] i::after{transform:translateX(17px)}
 .clens p{margin:6px 0 0;font:400 13.5px/1.4 Inter,system-ui,sans-serif;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){.clens i,.clens i::after{transition:none}}
+/* v45 Wetter und Drinnen: aufgeklappt alle sechs Zeichen in einer Reihe */
+@media (max-width:767px){#wetter.open{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;width:100%}
+#wetter.open .wtog{grid-column:1/-1!important;justify-self:start}
+#wetter.open [data-w]{width:auto!important;min-width:0;padding:0!important;justify-content:center}
+#wetter.open [data-w] span{display:none}}
+@media (min-width:768px){#wetter.open .wsel{display:none}}
 /* v43 Passt nicht */
 .kfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:4px;border-top:1px dashed #cfc6b3}
 .kfoot .ktog{width:auto;white-space:nowrap;margin:0;padding:0;border:0;min-height:44px}
@@ -993,7 +999,7 @@ html[data-theme=dark] .kfoot{border-top-color:var(--dk-b)}
     <div class="days" id="days" hidden></div>
     <p class="about wnote" id="wnote" hidden>Ganz ohne Zeitdruck: Nimm dir, was dich anspricht, in beliebiger Reihenfolge. Was offen bleibt, bleibt einfach offen.</p>
     <div class="head">
-      <div class="wetter" id="wetter" role="group" aria-label="Wetter heute"></div><p class="count" id="count"></p>
+      <div class="wetter" id="wetter" role="group" aria-label="Wetter heute oder drinnen"></div><p class="count" id="count"></p>
       <span class="hbtn"><button class="back2" id="back2" type="button" aria-label="Vorherige Quest"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button class="copy" id="copy" type="button">Kopieren</button></span>
     </div>
     <h2 class="theme" id="theme"></h2>
@@ -1060,7 +1066,7 @@ html[data-theme=dark] .kfoot{border-top-color:var(--dk-b)}
       <li><button type="button" class="mi" id="aboutOpen" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.4"/></svg><span><b>Über Photo Quest</b><small>Original, Entstehung, Rechte</small></span><i aria-hidden="true">›</i></button></li>
       <li><button type="button" class="mi" id="privOpen2" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M12 3.5 5 6.3v5.2c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6.3z"/><path d="M9.2 12.2l2 2 3.7-4"/></svg><span><b>Datenschutz</b><small>Was mit deinen Angaben passiert</small></span><i aria-hidden="true">›</i></button></li>
     </ul>
-    <p class="mver">Photo Quest · Origins<br>Version 44 · Stand 27. Dezember 2026</p>
+    <p class="mver">Photo Quest · Origins<br>Version 45 · Stand 27. Dezember 2026</p>
   </form>
 </dialog>
 <dialog id="nein" aria-labelledby="neinT">
@@ -2212,7 +2218,17 @@ uw:[
  ['Vier Ecken','In der Mitte ist es ruhig. Dafür gibt es in jeder Bildecke etwas zu entdecken.',['Ecken der Reihe nach abfahren, bevor du auslöst.','Ein Schritt vor oder zurück ändert alle vier.'],{tags:['still'],nein:['Bildfüllend','Motiv genau in der Mitte','Halb leer','Mit Abstand','Aus der Hüfte','Kein Blick aufs Display']}],
  ['Auf den Kopf gestellt','Halte die Kamera verkehrt herum dicht über den Boden und zeig das Bild auch so.',['Pflaster wird zum Himmel, der Himmel zum See.','Das Drehen am Ende gehört zur Aufgabe, nicht zurückdrehen.'],{noK:['blick'],tags:['weit','boden'],wo:'SDNQU',nein:['Horizont genau in der Mitte','Keine Nachbearbeitung','Kein Himmel','Keine Menschen']}],
  ['Drinnen und draußen','Ein Fenster in der Mitte. Rundherum das Zimmer, dahinter die Welt.',['In der Dämmerung sind beide Seiten etwa gleich hell.','Tagsüber drinnen eine Lampe einschalten.'],{noK:['licht','blick'],tags:['still'],wo:'I',nein:['Kein Himmel','Bildfüllend','Naheinstellgrenze','Motiv nie in der Mitte','Silhouette','Badezimmer']}],
- ['Einmal nach unten','Du stehst, die Kamera schaut senkrecht hinunter: deine Füße und alles rundherum.',['Arme nach vorn strecken, sonst ist nur dein Bauch im Bild.','Such einen Boden mit Muster, Laub oder Kreide.'],{noK:['blick'],tags:['boden','still'],nein:['Horizont genau in der Mitte','Mit Abstand','Halb leer','Genau ein Mensch, ganz klein','Gegenlicht','Silhouette','Keine Menschen','Immer ein Vordergrund']}]
+ ['Einmal nach unten','Du stehst, die Kamera schaut senkrecht hinunter: deine Füße und alles rundherum.',['Arme nach vorn strecken, sonst ist nur dein Bauch im Bild.','Such einen Boden mit Muster, Laub oder Kreide.'],{noK:['blick'],tags:['boden','still'],nein:['Horizont genau in der Mitte','Mit Abstand','Halb leer','Genau ein Mensch, ganz klein','Gegenlicht','Silhouette','Keine Menschen','Immer ein Vordergrund']}],
+ // v45: für drinnen
+ ['Kühlschrank auf','In der dunklen Küche ist der offene Kühlschrank das einzige Licht.',['Alle Lampen aus, Kamera abstellen.','Auf das Helle im Kühlschrank belichten.','Jemand davor macht eine kleine Geschichte daraus.'],{noK:['licht','ort'],tags:['still'],wo:'I',nein:['High-Key','Bewusst überbelichten','Bildfüllend','Nur Spiegelungen','Vom höchsten Punkt','In der Mittagspause']}],
+ ['Wanne als Landschaft','Leg die Kamera tief an den Rand von Badewanne oder Waschbecken. Es soll riesig wirken.',['Nur ein paar Zentimeter über der Kante.','Wasser und Schaum machen daraus Küste und Berge.','Kamera gut festhalten, Wasser mag sie nicht.'],{noK:['blick','ort'],tags:['still'],wo:'Y',nein:['Mit Abstand','Horizont genau in der Mitte','Genau ein Mensch, ganz klein']}],
+ ['Vom Bett aus','Der erste Blick am Morgen: Decke, Füße, Zimmer.',['Kamera auf die Brust legen und nach vorn schauen.','Nichts zurechtrücken, so sieht es wirklich aus.'],{noK:['blick','ort'],wo:'I',nein:['Keine Menschen','Ein Fleck, alle Richtungen','Genau ein Mensch, ganz klein','In der Mittagspause','Dreh dich um']}],
+ ['Flur mit offenen Türen','Mach alle Türen auf und fotografiere den Flur. Aus jedem Zimmer fällt anderes Licht.',['Am Ende des Flurs in die Mitte stellen, Kamera gerade.','Einzelne Lampen an- und ausschalten verändert das ganze Bild.'],{noK:['licht'],tags:['still','gross'],wo:'IO',nein:['Schräg','Bildfüllend','Naheinstellgrenze','Liegend','Vom höchsten Punkt','Ganz nah']}],
+ ['Ausgebreitet','Leere eine Tasche oder Schublade auf den Boden und fotografiere alles von oben.',['Dinge mit etwas Luft dazwischen hinlegen.','Auf einen Stuhl steigen oder die Arme strecken, Kamera waagerecht.'],{noK:['blick'],tags:['still','voll'],wo:'IK',nein:['Halb leer','Mit Abstand','Genau ein Mensch, ganz klein','Horizont genau in der Mitte','Gegenlicht','Silhouette','Immer ein Vordergrund','Badezimmer']}],
+ ['Der Raum im Spiegel','Ein Spiegel zeigt das Zimmer, das eigentlich hinter dir liegt. Beides kommt ins Bild.',['Schräg davor stellen, dann bist du selbst nicht zu sehen.','Mit kleiner Blende werden Rahmen und Spiegelbild scharf.'],{tags:['spiegel','still'],wo:'IYH',nein:['Genau frontal','Bildfüllend','Mit Abstand','Spiegelung in Pfützen']}],
+ ['Küche in Aktion','Es brutzelt, dampft oder tropft. Der Topf ist groß vorn, die Küche dahinter.',['Dampf leuchtet, wenn das Licht von hinten kommt.','Abstand zu Fett und Hitze halten, die Linse beschlägt schnell.'],{noK:['ort'],wo:'I',nein:['Alles auf gleicher Entfernung','Halb leer','Genau ein Mensch, ganz klein','Mit Abstand','Naheinstellgrenze']}],
+ ['Zwischen Regalen','Stell dich mitten zwischen zwei Regale und lass beide Seiten nach hinten laufen.',['Die Regale sollen links und rechts bis an den Bildrand reichen.','Bibliothek, Keller oder das eigene Bücherregal vor einer Wand.'],{tags:['still','gross'],wo:'KLI',nein:['Schräg','Halb leer','Vom höchsten Punkt','Badezimmer','Küche','Liegend']}],
+ ['Lampe als Sonne','Eine einzelne Lampe steht nah vor dir, der Raum dreht sich um sie wie um eine Sonne.',['Auf die Lampe belichten, dann wird der Raum geheimnisvoll dunkel.','Kleine Blende macht aus der Birne einen Stern.'],{noK:['licht'],tags:['still'],wo:'IK',nein:['High-Key','Bewusst überbelichten','Bildfüllend','Halb leer','In der Mittagspause','Badezimmer']}]
 ],
 ww:[
  ['Mensch und sein Ort','Zeig jemanden dort, wo er hingehört. Der Raum erzählt mit.',['Zwei Schritte Abstand, nicht mehr.','Nimm Dinge mit ins Bild, die zu der Person passen.','Frag vorher.'],{tags:['menschen','leute','nahmensch'],nein:['Mitzieher','Lichtspuren','Mit Abstand','Keine Menschen','Genau ein Mensch, ganz klein','Liegend','Vom höchsten Punkt'],wo:'IOSGCM'}],
@@ -2321,7 +2337,24 @@ tele:[
  ['Beobachter','Such dir einen Platz und erzähl von dort aus, was in zehn Minuten passiert.',['Hinsetzen. Wer sitzt, fällt weniger auf.','Auch das Dazwischen zählt: leere Bank, vorbeiziehende Tüte.'],{min:3,tags:['weit'],wo:'SDMNQ',nein:['5 Minuten','Ein Fleck, alle Richtungen','Hundert Schritte','Immer links abbiegen','Ein Spaziergang','Auf einem Alltagsweg','Auf dem Heimweg','Von oben','Liegend','Hör hin','Naheinstellgrenze','Alles auf gleicher Entfernung']}],
  ['Vom Ganzen zum Kleinsten','Erst der Ort von weitem, dann immer enger, bis nur ein Detail bleibt.',['Vom selben Platz aus arbeiten.','Jedes Bild soll auch allein etwas erzählen.'],{min:3,zoom:true,tags:['mehrfach','weit'],wo:'SDNQWM',nein:['Genau ein Mensch, ganz klein','Nur Spiegelungen','Nur Ausschnitte','Bildfüllend','Alles auf gleicher Entfernung','Jedes Motiv nur einmal','Nah, mittel, weit','Von oben','Liegend','Naheinstellgrenze','Zoomen beim Auslösen']}],
  ['Gehen und Bleiben','Etwas zieht weiter, etwas bleibt zurück. Beides ist im selben Bild.',['Zug und Bahnsteig, Vogel und Ast, Kind und Roller.','Den, der bleibt, scharf stellen.'],{stufe:2,tags:['weit'],wo:'SDNQU',nein:['Nur Spiegelungen','Von oben','Liegend','Mitzieher','Naheinstellgrenze']}],
- ['Heimliche Hauptrolle','Im Bild ist viel los, aber dein Fokus liegt auf etwas, das sonst keiner beachtet.',['{offen}','Das Laute darf unscharf im Bild bleiben.'],{tags:['weit'],wo:'SDMOU',nein:['Von oben','Alles auf gleicher Entfernung','Liegend','Halb leer','Was du nie fotografierst']}]
+ ['Heimliche Hauptrolle','Im Bild ist viel los, aber dein Fokus liegt auf etwas, das sonst keiner beachtet.',['{offen}','Das Laute darf unscharf im Bild bleiben.'],{tags:['weit'],wo:'SDMOU',nein:['Von oben','Alles auf gleicher Entfernung','Liegend','Halb leer','Was du nie fotografierst']}],
+ // v45: für drinnen
+ ['Durch zwei Türen','Fotografiere aus einem Zimmer durch die Tür in ein anderes.',['So weit zurückgehen, wie die Wohnung es zulässt.','Der dunkle Türrahmen vorn darf unscharf sein.'],{noK:['ort'],tags:['still'],wo:'IKHO',nein:['Ganz nah','Naheinstellgrenze','Von oben','Liegend','Alles auf gleicher Entfernung','Badezimmer']}],
+ ['Stoffgebirge','Bettdecke, Kissen oder Pullover werden zu Bergen und Tälern.',['Licht von der Seite, am besten vom Fenster.','Flach über den Stoff schauen, nicht von oben.'],{noK:['ort','blick'],tags:['still','textur'],wo:'I',nein:['Halb leer','Küche','Nur Spiegelungen','Genau ein Mensch, ganz klein']}],
+ ['Staub im Licht','Ein Sonnenstrahl im Zimmer, darin tanzt der Staub.',['Gegen das Licht schauen, mit etwas Dunklem dahinter.','Kissen ausschütteln hilft.','Belichtungskorrektur −1.'],{noK:['ort','licht'],tags:['sonnig','tag'],wo:'IK',nwx:['grau','regen','schnee','dunkel'],nein:['High-Key','Bewusst überbelichten','Von oben','Nur Spiegelungen']}],
+ ['Aus dem Sessel','Setz dich hin und steh nicht mehr auf. Alles, was du von dort erreichst, zählt.',['Zoomen statt laufen.','Nach dem ersten Rundblick wird es erst interessant.'],{noK:['ort','blick'],wo:'ICL',nein:['Nah, mittel, weit','Hundert Schritte','Naheinstellgrenze','Ein Spaziergang','Ein Gegenstand reist mit','Folge der Farbe','Badezimmer']}],
+ ['Tropfen am Hahn','Ein Tropfen hängt, wächst und fällt. Erwisch ihn.',['Mindestens 1/500 Sekunde, bei wenig Licht ISO hoch.','Auf den Hahn scharf stellen und Serie laufen lassen.','Ein dunkler Hintergrund macht den Tropfen sichtbar.'],{noK:['ort','technik'],tags:['mehrfach'],wo:'IYK',nein:['Kerzenlicht','Von oben','Halb leer','Jedes Motiv nur einmal','Keine Schrift','Vom höchsten Punkt','Höchstens doppelt so viele Auslösungen']}],
+ ['Lichterkette im Rücken','Ein kleines Ding steht scharf vor vielen weichen Lichtkreisen.',['Lichterkette mindestens zwei Meter hinter das Motiv.','{offen}','Langes Ende, dann werden die Kreise groß.'],{noK:['ort','licht','technik'],tags:['offen','lampen','still'],wo:'I',nein:['Blende 8 oder kleiner','Alles auf gleicher Entfernung','Von oben','Badezimmer','In der Mittagspause']}],
+ ['Hände am Tisch','Jemand schneidet, schreibt oder spielt. Du bist weit weg und siehst nur die Hände.',['Langes Ende, damit niemand sich beobachtet fühlt. Vorher trotzdem fragen.','Mindestens 1/200 Sekunde.'],{noK:['ort'],tags:['menschen','leute'],wo:'IC',nein:['Keine Menschen','Von oben','Genau ein Mensch, ganz klein','Badezimmer','Vom höchsten Punkt','Kerzenlicht','Langzeitbelichtung']}],
+ ['Muster im Haushalt','Gabeln, Wäscheklammern, Fliesen, Bücher: Das Muster füllt das ganze Bild.',['Gerade davor stellen, das lange Ende drückt alles flach.','Ein Teil, der anders liegt, macht es spannend.'],{noK:['ort'],tags:['still','voll'],wo:'IYKL',nein:['Halb leer','Immer ein Vordergrund','Genau ein Mensch, ganz klein','Nur Spiegelungen','Schräg']}],
+ ['Geländer in Schichten','Im Treppenhaus schieben sich Stufen, Stäbe und Handläufe übereinander.',['Langes Ende und schräg durch das Geländer schauen.','Nicht über das Geländer lehnen, Kameragurt um den Hals.'],{noK:['ort'],tags:['still','voll'],wo:'H',nein:['Halb leer','Naheinstellgrenze','Ganz nah','Liegend','Genau frontal']}],
+ ['Spiegel im Nebenzimmer','Such einen Spiegel, der etwas zeigt, das du sonst nicht siehst. Fotografiere ihn von weitem.',['Auf das Spiegelbild scharf stellen, nicht auf den Rahmen.','Einen Schritt zur Seite, und alles ist anders.'],{noK:['ort'],tags:['spiegel','still'],wo:'IYH',nein:['Naheinstellgrenze','Ganz nah','Von oben','Liegend','Spiegelung in Pfützen']}],
+ ['Glas gegen Licht','Ein Glas, eine Flasche oder eine Vase leuchtet vor dem Fenster.',['Auf gleicher Höhe wie das Glas bleiben.','Etwas Wasser oder Saft bringt Farbe ins Spiel.'],{noK:['ort','licht','blick'],tags:['still','tag'],wo:'IFC',nwx:['dunkel'],nein:['Low-Key','Badezimmer','Nach Einbruch der Dunkelheit','Lichtmalen']}],
+ ['Fensterplatz','Bleib drinnen und erzähl, was draußen vorbeikommt.',['Ganz nah an die Scheibe, dann verschwinden die Spiegelungen.','Fremde nicht erkennbar zeigen.','Dauert es, dann warte auf Vögel, Wolken oder Licht.'],{noK:['ort','blick'],wo:'F',nein:['Naheinstellgrenze','Dreh dich um','Ein Fleck, alle Richtungen','Froschperspektive']}],
+ ['Halb hinter der Tür','Jemand oder etwas ist nur zur Hälfte zu sehen, der Rest bleibt hinter dem Türrahmen.',['Der Rahmen vorn wird unscharf und groß.','Zeig nur so viel, dass man neugierig wird.'],{noK:['ort'],wo:'IKH',nein:['Alles auf gleicher Entfernung','Bildfüllend','Von oben','Genau ein Mensch, ganz klein','Badezimmer']}],
+ ['Nur eine Kante Licht','Der Raum ist dunkel. Von deinem Motiv leuchtet nur der Rand.',['Eine Lampe schräg hinter das Motiv stellen.','Belichtungskorrektur −2 ausprobieren.'],{noK:['ort','licht','technik'],tags:['still'],wo:'IK',nein:['Weiß','Pastell','Bildfüllend','Badezimmer','In der Mittagspause']}],
+ ['Tisch von gegenüber','Drei Dinge auf dem Tisch, du stehst am anderen Ende des Zimmers.',['Kamera auf Tischhöhe bringen.','Langes Ende hält die Formen ruhig und den Hintergrund weich.','So lange rücken, bis sich nichts mehr überdeckt.'],{noK:['ort','blick'],tags:['still'],wo:'IC',nein:['Naheinstellgrenze','Badezimmer','Genau ein Mensch, ganz klein']}],
+ ['Griffe und Knöpfe','Türklinken, Schalter, Regler: Dinge, die jeden Tag angefasst werden.',['Spuren und Kratzer zeigen, wie alt sie sind.','Von der Seite glänzt Metall am schönsten.'],{noK:['ort'],tags:['still','klein'],wo:'IYHK',nein:['Halb leer','Genau ein Mensch, ganz klein','Immer ein Vordergrund','Von oben']}]
 ],
 az:[
  ['Weit, mittel, nah','Erzähl einen Ort in drei Schritten: Übersicht, Szene, Detail.',['Kurzes Ende für die Übersicht, Mitte für die Szene, langes Ende fürs Detail.','Alle Bilder vom selben Ort, in derselben Stimmung.'],{min:3,tags:['mehrfach'],nein:['Naheinstellgrenze','Nur Ausschnitte','Bildfüllend','Alles auf gleicher Entfernung','Nah, mittel, weit','Ganz nah','Mit Abstand','Jedes Motiv nur einmal','Von oben','Liegend']}],
@@ -2367,7 +2400,18 @@ az:[
  ['Vorher noch, danach schon','Zeig den Moment vor einem Ereignis und den danach. Das Ereignis selbst fehlt.',['Gedeckter Tisch und leerer Tisch, geschlossener Schirm und nasser Schirm.','Gleicher Standpunkt, gleiche Einstellung.'],{min:2,tags:['mehrfach'],nein:['Jedes Motiv nur einmal','5 Minuten','Hundert Schritte','Aus der Hüfte','Bild für Bild weiter']}],
  ['Einer erzählt','Lass dir von jemandem eine Sache zeigen, die ihm wichtig ist. Fotografiere beides: Mensch und Sache.',['Erst zuhören, dann fotografieren.','Kurzes Ende für die Person mit ihrem Platz, langes Ende für die Sache.'],{min:2,tags:['menschen','leute','nahmensch'],nein:['Nur Spiegelungen','Langzeitbelichtung','Kreuzung','Keine Menschen','Genau ein Mensch, ganz klein','Mit Abstand','Liegend','Vom höchsten Punkt','Jemand anderes wählt','5 Minuten','Froschperspektive']}],
  ['Titelbild und Rückseite','Stell dir ein Heft über diesen Ort vor. Mach das Titelbild und das letzte Bild.',['Das Titelbild braucht oben ruhigen Platz für den Titel.','Das letzte Bild darf leiser sein.'],{min:2,nein:['Nur Querformat','Bildfüllend','Alles auf gleicher Entfernung','Erst der Titel']}],
- ['Der leiseste Moment','Such in einer lauten Umgebung das stillste Bild.',['Langes Ende blendet den Trubel aus.','Oft liegt es direkt neben dem Lärm.'],{wo:'SDMOU',nein:['Bibliothek','Knallig','Liegend','Arbeitsplatz','Dorfstraße','Hinterhof']}]
+ ['Der leiseste Moment','Such in einer lauten Umgebung das stillste Bild.',['Langes Ende blendet den Trubel aus.','Oft liegt es direkt neben dem Lärm.'],{wo:'SDMOU',nein:['Bibliothek','Knallig','Liegend','Arbeitsplatz','Dorfstraße','Hinterhof']}],
+ // v45: für drinnen
+ ['Eine Tasse lang','Vom Aufbrühen bis zum letzten Schluck: die Geschichte einer Tasse.',['Erst Dampf, dann Hände, am Ende der leere Rand.','Am Fenster sieht man den Dampf am besten.'],{min:3,noK:['zeit','ort'],tags:['mehrfach'],wo:'IC',nein:['Jedes Motiv nur einmal','Mit Abstand','Alles auf gleicher Entfernung','Vom höchsten Punkt']}],
+ ['Von Zimmer zu Zimmer','Jeder Raum bekommt genau ein Bild. Zusammen ergeben sie die Wohnung.',['In jedem Raum etwas anderes zeigen: Licht, Ding, Ecke.','Der Reihe nach gehen, wie bei einem Besuch.'],{min:3,noK:['ort'],wo:'I',nein:['Ein Standort','Ein Fleck, alle Richtungen','Bleib stehen','Kerzenlicht']}],
+ ['Schublade auf','Zieh eine Schublade auf und fotografiere, was du findest. Nichts ordnen.',['Erst alles, dann das Seltsamste darin.','Licht von der Seite, sonst liegt dein Schatten darauf.'],{tags:['still'],wo:'IK',nein:['Mit Abstand','Halb leer','Genau ein Mensch, ganz klein','Silhouette','Badezimmer','Vom höchsten Punkt']}],
+ ['Eine Ecke, zwei Lampen','Dieselbe Ecke in zwei verschiedenen Lichtern.',['Erst nur Fenster, dann nur Lampe. Oder zwei verschiedene Lampen.','Kamera stehen lassen, dann sieht man den Unterschied.'],{min:2,noK:['licht'],tags:['still','mehrfach'],wo:'IKH',nein:['Jedes Motiv nur einmal','5 Minuten','Aus der Hüfte','Ein Fleck, alle Richtungen']}],
+ ['Etwas kochen','Von der rohen Zutat bis zum Teller, ohne ein einziges Gesicht.',['Kurzes Ende für die Küche, langes Ende für Hände und Zutaten.','Auch das Chaos danach gehört dazu.'],{min:4,noK:['ort'],tags:['mehrfach'],wo:'I',nein:['Jedes Motiv nur einmal','5 Minuten','Keine Menschen','Alles auf gleicher Entfernung','Bevor du das Haus verlässt']}],
+ ['Der Lieblingsplatz','Jeder hat einen Platz, an dem er immer sitzt. Zeig ihn, wenn niemand da ist.',['Spuren zeigen: Delle im Kissen, Brille, Ladekabel.','Aus der Höhe fotografieren, in der man dort sitzt.'],{tags:['still'],wo:'IC',nein:['Badezimmer','Genau ein Mensch, ganz klein','Vom höchsten Punkt']}],
+ ['Unter Tischhöhe','Alles, was du heute fotografierst, liegt tiefer als eine Tischplatte.',['Hinknien und erst einmal nur schauen.','Stuhlbeine, Steckdosen, Teppichkanten: Hier unten räumt niemand auf.'],{noK:['blick'],wo:'IKHLC',nein:['Horizont genau in der Mitte']}],
+ ['Glas, Metall, Holz','Drei Materialien, drei Bilder. Man soll sie fast fühlen können.',['Holz und Stoff brauchen Licht von der Seite, Glas braucht Licht von hinten.','Bei Metall zählt, was sich darin spiegelt.'],{min:3,noK:['farbe','licht'],tags:['still','mehrfach'],wo:'IKY',nein:['Alles auf gleicher Entfernung','Halb leer','Genau ein Mensch, ganz klein']}],
+ ['Einmal ums Fenster','Stell ein Ding ans Fenster und fotografiere es mit Licht von vorn, von der Seite und von hinten.',['Das Ding bleibt stehen, du gehst herum.','Danach weißt du mehr über Licht als aus jedem Buch.'],{min:3,noK:['licht','blick'],tags:['still','mehrfach','tag'],wo:'IF',nwx:['dunkel'],nein:['Jedes Motiv nur einmal','Ein Standort','Bleib stehen','Nach Einbruch der Dunkelheit','Alles auf gleicher Entfernung','Keine Menschen']}],
+ ['Nicht aufgeräumt','Zeig deine Unordnung so, dass sie schön aussieht.',['Eine Farbe oder Form suchen, die sich wiederholt.','Langes Ende macht aus Chaos ein Muster.'],{tags:['still','voll'],wo:'IK',nein:['Halb leer','Mit Abstand','Genau ein Mensch, ganz klein','Vom höchsten Punkt']}]
 ]};
 const LTIT=new Set(CATS.flatMap(c=>c.items.map(x=>x.t)));
 const LENSQ_MISS=[];
@@ -2397,12 +2441,12 @@ function lensPool(rows){
   return LENSQ[a].map((x,i)=>'Z'+a+'-'+i).filter((k,i)=>!(LENSQ[a][i].zoom&&lo===hi));
 }
 // Welche Aufgaben sich im Bild ähneln (Nummern in LENSQ.uw)
-const LENSG={uw:[[0,14,18,20,24,29,31,32,42,44,47],[1,7,25,28,30,34,37,53],[2,16,35,49,50,55,58,67],[13,26,39],[3,36,43,46,70],[6,22,27,41,60],[8,19,54,66],[9,21,38],[12,17,40,57],[10,15,48],[4,33,56],[5,69,71,52],[51,61,63],[23,59,68],[45,65]]};
+const LENSG={uw:[[0,14,18,20,24,29,31,32,42,44,47,78],[1,7,25,28,30,34,37,53,75,79],[2,16,35,49,50,55,58,67],[13,26,39,77],[3,36,43,46,70],[6,22,27,41,60],[8,19,54],[9,21,38],[12,17,40,57],[10,15,48],[4,33,56],[5,69,71,52,76],[51,61,63,74],[23,59,68],[45,65],[66,72,80]]};
 function lensGrp(id){const m=/^Z([a-z]+)-(\d+)$/.exec(id),g=m&&LENSG[m[1]]?LENSG[m[1]].findIndex(a=>a.includes(+m[2])):-1;return g<0?'':m[1]+g}
 function rollLens(rows,avoid){
   const pool=lensPool(rows),at=i=>itemAt('thema',i);
-  let ok=pool.filter(i=>i!==avoid&&fits(at(i),rows,'thema')&&wOk(at(i)));
-  if(!ok.length)ok=pool.filter(i=>i!==avoid&&fits(at(i),rows,'thema'));
+  let ok=pool.filter(i=>i!==avoid&&fits(at(i),rows,'thema')&&wOk(at(i),rows,'thema'));
+  if(!ok.length&&wetter()!=='drinnen')ok=pool.filter(i=>i!==avoid&&fits(at(i),rows,'thema'));
   if(!ok.length)return -1;
   st.bag=st.bag||{};const bk='ziel_'+pool[0].slice(1).split('-')[0],used=st.bag[bk]||[];
   // Erst alle neuen, danach das, was am längsten her ist
@@ -2481,14 +2525,19 @@ const WETTER={
  schnee:{n:'Schnee',noTags:[],no:['licht/Bei Regen','licht/Direkt nach dem Regen','technik/Spiegelung in Pfützen','thema/Hitze','thema/Draußen leben','thema/Sommerabend','thema/Laub'],
    gern:['thema/Schnee','thema/Frost','technik/High-Key','farbe/Weiß','thema/Wärme im Winter','technik/Bewusst überbelichten']},
  dunkel:{n:'Dunkel',noTags:['tag'],no:['thema/Wolken','licht/Seitenlicht','technik/High-Key','zeit/In der Mittagspause'],
-   gern:['licht/Nachts','licht/Nur Kunstlicht','licht/Blaue Stunde','licht/Ein einziges Licht','technik/Lichtspuren','technik/Lichtmalen','technik/Langzeitbelichtung','technik/Bokeh','thema/Laternen','thema/Erste Lichter','zeit/Nach Einbruch der Dunkelheit']}
+   gern:['licht/Nachts','licht/Nur Kunstlicht','licht/Blaue Stunde','licht/Ein einziges Licht','technik/Lichtspuren','technik/Lichtmalen','technik/Langzeitbelichtung','technik/Bokeh','thema/Laternen','thema/Erste Lichter','zeit/Nach Einbruch der Dunkelheit']},
+ // Kein Wetter, aber dieselbe Frage: Was geht heute? Nur, wofür man nicht hinausmuss (siehe wOk)
+ drinnen:{n:'Drinnen',noTags:['draussen','himmel'],no:['ort/Wo du noch nie warst','thema/Wege','thema/Von A nach B','thema/Farbspaziergang','thema/Sommerabend','thema/Aprilwetter','thema/Frost','thema/Schnee','thema/Laub','thema/Hitze','regel/Genau ein Mensch, ganz klein','kniff/Wie ein Tourist'],
+   noT:['Kipp die Welt','Detail aus der Ferne','Aus der Menge gelöst','Zwischen den Blättern'],
+   gern:['licht/Nur Fensterlicht','licht/Nur Kunstlicht','licht/Kerzenlicht','licht/Ein einziges Licht']}
 };
 const WICON={
  sonne:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',
  grau:'<svg viewBox="0 0 24 24"><path d="M7 18.5h10.5a4 4 0 0 0 .4-8 6 6 0 0 0-11.5 1.6A3.3 3.3 0 0 0 7 18.5z"/></svg>',
  regen:'<svg viewBox="0 0 24 24"><path d="M7 14.5h10.5a4 4 0 0 0 .4-8 6 6 0 0 0-11.5 1.6A3.3 3.3 0 0 0 7 14.5z"/><path d="M8.5 17.5l-1 2.5M12.5 17.5l-1 2.5M16.5 17.5l-1 2.5"/></svg>',
  schnee:'<svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.5 4.5 12 6l2.5-1.5M9.5 19.5 12 18l2.5 1.5"/></svg>',
- dunkel:'<svg viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></svg>'
+ dunkel:'<svg viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></svg>',
+ drinnen:'<svg viewBox="0 0 24 24"><path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/></svg>'
 };
 const WETTER_MISS=[];
 for(const w of Object.values(WETTER)){
@@ -2497,7 +2546,14 @@ for(const w of Object.values(WETTER)){
 }
 let WET=null;try{WET=JSON.parse(LS.getItem('fq-wetter')||'null')}catch(e){}
 function wetter(){return WET&&WET.d===TODAY&&WETTER[WET.w]?WET.w:null}
-function wOk(it){const w=wetter();if(!w)return true;const W=WETTER[w];if(W.noIt.has(it)||(it.nwx&&it.nwx.includes(w)))return false;return !(it.tags||[]).some(t=>W.noTags.includes(t))}
+// Drinnen heißt: Wohnung, Treppenhaus, Keller, Café, Bibliothek, Arbeitsplatz. Auch alle Bausteine zusammen müssen dort möglich sein.
+const DRIN={wo:'IHKYFCLO',tags:['drinnen']};
+function wOk(it,rows,k){const w=wetter();if(!w)return true;const W=WETTER[w];
+  if(w==='drinnen'){
+    if(W.noT.includes(it.t)||(it.wo&&![...it.wo].some(c=>'IHKYFCL'.includes(c))))return false;
+    if(!placeOk((rows||[]).filter(r=>r.k!==k).map(item).concat(it,DRIN)))return false;
+  }
+  if(W.noIt.has(it)||(it.nwx&&it.nwx.includes(w)))return false;return !(it.tags||[]).some(t=>W.noTags.includes(t))}
 // Lange Wörter (Vergänglichkeit) nicht mitten im Wort brechen: Schrift so weit verkleinern, bis das längste Wort passt
 function fitTheme(){
   const el=$('theme');el.style.fontSize='';el.classList.add('fit');
@@ -2509,15 +2565,14 @@ let fitT;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fitTh
 function renderWetter(){
   const w=wetter(),box=$('wetter');
   const op=box.classList.contains('open'),sel=w&&WETTER[w];
-  box.innerHTML='<button type="button" class="wtog" aria-expanded="'+op+'" aria-label="Wetter auswählen'+(sel?', jetzt '+sel.n:'')+'"><span class="wl">Wetter</span>'+(sel&&!op?'<span class="wsel">'+WICON[w]+sel.n+'</span>':'<i class="wchev" aria-hidden="true">›</i>')+'</button>'+Object.entries(WETTER).map(([id,W])=>'<button type="button" data-w="'+id+'" aria-pressed="'+(w===id)+'" aria-label="'+W.n+'" title="'+W.n+'">'+WICON[id]+(w===id?'<span>'+W.n+'</span>':'')+'</button>').join('');
+  box.innerHTML='<button type="button" class="wtog" aria-expanded="'+op+'" aria-label="Wetter auswählen'+(sel?', jetzt '+sel.n:'')+'"><span class="wl">Wetter</span>'+(sel?'<span class="wsel">'+WICON[w]+sel.n+'</span>':'<i class="wchev" aria-hidden="true">›</i>')+'</button>'+Object.entries(WETTER).map(([id,W])=>'<button type="button" data-w="'+id+'" aria-pressed="'+(w===id)+'" aria-label="'+W.n+'" title="'+W.n+'">'+WICON[id]+(w===id?'<span>'+W.n+'</span>':'')+'</button>').join('');
 }
 function rollOne(rows,k,avoid){
   if(k==='thema'&&lensPool(rows)){const i=rollLens(rows,avoid);return i!==-1?i:avoid!=null?avoid:-1}
   const all=idxOf(k),at=i=>itemAt(k,i);
-  let ok=all.filter(i=>i!==avoid&&fits(at(i),rows,k)&&wOk(at(i)));
-  if(!ok.length)ok=all.filter(i=>fits(at(i),rows,k)&&wOk(at(i)));
-  if(!ok.length)ok=all.filter(i=>i!==avoid&&fits(at(i),rows,k));
-  if(!ok.length)ok=all.filter(i=>fits(at(i),rows,k));
+  let ok=all.filter(i=>i!==avoid&&fits(at(i),rows,k)&&wOk(at(i),rows,k));
+  if(!ok.length)ok=all.filter(i=>fits(at(i),rows,k)&&wOk(at(i),rows,k));
+  if(!ok.length&&wetter()!=='drinnen'){ok=all.filter(i=>i!==avoid&&fits(at(i),rows,k));if(!ok.length)ok=all.filter(i=>fits(at(i),rows,k))}
   // Passendes zum Wetter kommt öfter, aber erst wieder, wenn es die letzten Male nicht dran war (zuletzt: bis zu 12 Würfe je Art)
   const w=wetter(),hk='zuletzt_'+k,merk=i=>{st.bag[hk]=((st.bag[hk]||[]).filter(x=>x!==i).concat(i)).slice(-12);return i};
   if(w&&ok.length){
@@ -2564,7 +2619,8 @@ function fill(rows){
 function newQuest(){
   if(st.rows.length){st.past.unshift(st.rows.map(r=>({k:r.k,i:r.i})));st.past=st.past.slice(0,8)}
   ROWS_OPEN=false;
-  st.rows=fill(st.rows.filter(r=>r.lock).map(r=>({...r})));
+  // Gesperrtes, das draußen spielt, weicht bei „Drinnen“
+  st.rows=fill(st.rows.filter(r=>r.lock&&(wetter()!=='drinnen'||wOk(item(r),[],r.k))).map(r=>({...r})));
   SPIN=new Set(st.rows.filter(r=>!r.lock).map(r=>r.k));
   save();render(true);
 }
@@ -3796,7 +3852,7 @@ $('wetter').addEventListener('click',e=>{
   const w=b.dataset.w===wetter()?null:b.dataset.w;
   WET=w?{d:TODAY,w}:null;
   try{if(WET)LS.setItem('fq-wetter',JSON.stringify(WET));else LS.removeItem('fq-wetter')}catch(err){}
-  if(w){newQuest();toast('Passend zu: '+WETTER[w].n)}else{renderWetter();toast('Wetter egal')}
+  if(w){newQuest();toast(w==='drinnen'?'Heute nur Aufgaben für drinnen':'Passend zu: '+WETTER[w].n)}else{renderWetter();toast('Wetter egal')}
 });
 document.getElementById('dice').addEventListener('click',newQuest);
 document.getElementById('back').addEventListener('click',back);
@@ -3918,7 +3974,7 @@ function khelpShow(){
     [ICON.open,'Baustein behalten. Beim nächsten Würfeln bleibt er stehen.'],
     [ICON.minus+ICON.plus,'Weniger oder mehr Bilder.'],
     [$('back2').innerHTML,'Die vorige Quest zurückholen.'],
-    [WICON.sonne,'Wetter antippen: Die Aufgaben passen dann zum Wetter draußen, nur für heute.'],
+    [WICON.sonne,'Wetter antippen: Die Aufgaben passen dann zum Wetter draußen, nur für heute. Das Haus steht für: Ich bleibe drinnen.'],
     ...(carryLenses().length?[['<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/></svg>','Kamera antippen und ein Objektiv einschalten: Du bekommst Aufgaben, die dafür gemacht sind, nur für heute.']]:[]),
     [$('bookOpen').querySelector('svg').outerHTML,'Gipfelbuch: alles, was du geschafft hast.']];
   box.innerHTML='<p class="kk">Kurz erklärt</p><ul>'+L.map(([ic,t])=>'<li><span class="ki" aria-hidden="true">'+ic.split('</svg>').filter(Boolean).map(v=>ext(v+'</svg>')).join('')+'</span><span>'+t+'</span></li>').join('')+'</ul>'+
