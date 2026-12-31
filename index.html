@@ -963,6 +963,24 @@ html[data-theme=dark] .kfoot{border-top-color:var(--dk-b)}
 #neinL li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
 #neinL li button{flex:none}
 </style>
+<style>
+/* v46 Notiz an der Aufgabe */
+.kchips button>span{flex:none}
+.knb{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 8px 0 0;border:0;background:none;color:var(--acc);font:600 15px/1.2 Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.kgo .knb svg{width:21px;height:21px;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.kgo{flex-wrap:wrap}.knb{flex:none}.kgo .kdone{margin-left:auto}
+.knf{justify-content:flex-end}
+.knn{margin-top:12px;padding-top:12px;border-top:1px dashed #cfc6b3}
+.knn p{margin:0;color:var(--ink);font:500 21px/1.3 var(--note);white-space:pre-line;overflow-wrap:anywhere}
+.knn textarea{display:block;width:100%;min-height:92px;padding:11px 13px;border:1.5px solid var(--acc);border-radius:12px;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;resize:none;scroll-margin:90px}
+.knn+.kgo{border-top:0;margin-top:4px;padding-top:0}
+html[data-theme=dark] .knn{border-top-color:var(--dk-b)}
+#openNotes:empty{display:none}
+#openNotes ul{list-style:none;margin:6px 0 18px;padding:0}
+#openNotes li{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}
+#openNotes li>div{min-width:0}#openNotes small,#openNotes b{display:block}#openNotes small{color:var(--soft);font-size:13px}#openNotes b{font:400 24px/1.2 var(--hand);margin:2px 0}
+#openNotes .nt{margin:4px 0 0;white-space:pre-line;overflow-wrap:anywhere}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="pqp" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="5" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="2" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.55" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter><filter id="pqs" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="8" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.05" result="na"/><feComposite in="SourceGraphic" in2="na" operator="in" result="s"/><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="1" seed="3" result="w"/><feDisplacementMap in="s" in2="w" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -1066,7 +1084,7 @@ html[data-theme=dark] .kfoot{border-top-color:var(--dk-b)}
       <li><button type="button" class="mi" id="aboutOpen" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.4"/></svg><span><b>Über Photo Quest</b><small>Original, Entstehung, Rechte</small></span><i aria-hidden="true">›</i></button></li>
       <li><button type="button" class="mi" id="privOpen2" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M12 3.5 5 6.3v5.2c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6.3z"/><path d="M9.2 12.2l2 2 3.7-4"/></svg><span><b>Datenschutz</b><small>Was mit deinen Angaben passiert</small></span><i aria-hidden="true">›</i></button></li>
     </ul>
-    <p class="mver">Photo Quest · Origins<br>Version 45 · Stand 27. Dezember 2026</p>
+    <p class="mver">Photo Quest · Origins<br>Version 46 · Stand 31. Dezember 2026</p>
   </form>
 </dialog>
 <dialog id="nein" aria-labelledby="neinT">
@@ -1102,7 +1120,8 @@ html[data-theme=dark] .kfoot{border-top-color:var(--dk-b)}
     <h3>Kurz gesagt</h3>
     <p>Die App setzt keine Cookies, zählt nichts mit, zeigt keine Werbung und lädt nichts von fremden Anbietern. Die Schriften kommen mit der App. Deine Eingaben bleiben bei dir.</p>
     <h3>Was auf deinem Gerät gespeichert wird</h3>
-    <p>Deine Ausrüstung, die aktuelle Quest, das Wetter von heute, deine aussortierten Aufgaben und dein Gipfelbuch liegen im Speicher deines Browsers (Local Storage) auf deinem Gerät. Sie werden nicht an mich übertragen. Ohne diesen Speicher könnte sich die App nichts merken (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+    <p>Deine Ausrüstung, die aktuelle Quest, das Wetter von heute, deine aussortierten Aufgaben, deine Notizen und dein Gipfelbuch liegen im Speicher deines Browsers (Local Storage) auf deinem Gerät. Sie werden nicht an mich übertragen. Ohne diesen Speicher könnte sich die App nichts merken (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+    <p>Wenn du eine Notiz einsprichst, macht das die Diktierfunktion deiner Tastatur. Die App selbst nimmt keinen Ton auf und benutzt das Mikrofon nicht.</p>
     <p>Fotos, die du einem Meisterstück zuordnest, werden verkleinert nur auf deinem Gerät gespeichert (IndexedDB). Sie gehen nicht an mich und auch nicht in dein Claude-Konto. In eine Sicherungsdatei kommen sie nur, wenn du das ausdrücklich ankreuzt.</p>
     <p>Für den Offline-Modus legt der Browser außerdem die Dateien der App selbst ab, also Seite, Schriften und Symbole. Persönliche Daten sind darin nicht enthalten.</p>
     <p>Löschen kannst du alles, indem du die Websitedaten im Browser löschst oder die App vom Home-Bildschirm entfernst.</p>
@@ -1169,6 +1188,7 @@ html[data-theme=dark] .kfoot{border-top-color:var(--dk-b)}
   <div class="bookin">
     <div class="bookhead"><h2 id="bookT">Gipfelbuch</h2><button class="ib" id="bookClose" type="button" aria-label="Gipfelbuch schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <p class="about">Deine geschafften Quests. Alles bleibt privat bei dir, ohne Punkte und ohne Rangliste.</p>
+    <div id="openNotes"></div>
     <h3>Einträge</h3>
     <ul class="entries" id="entries"></ul>
     <h3>Trophäen</h3>
@@ -1239,7 +1259,7 @@ html[data-theme=dark] .kfoot{border-top-color:var(--dk-b)}
 <script>
 {
 // ===== Speichern: auf dem Gerät und (in Claude) im eigenen Claude-Konto, damit nichts verloren geht und Mac + iPhone gleich sind
-const SYNC_KEYS=['fq-state2','fq-gear','fq-gear-asked','fq-book','fq-carry','fq-wetter','fq-atelier','fq-hallo','fq-tipps','fq-nein'];
+const SYNC_KEYS=['fq-state2','fq-gear','fq-gear-asked','fq-book','fq-carry','fq-wetter','fq-atelier','fq-hallo','fq-tipps','fq-nein','fq-notiz'];
 let CCOL=null,cTimer=null,cBusy=false,cFails=0,BOOT=true;const CPEND=new Set();
 const LS=(()=>{
   const mem={};let ok=true;try{localStorage.setItem('fq-probe','1');localStorage.removeItem('fq-probe')}catch(e){ok=false}
@@ -2126,9 +2146,17 @@ function gearOk(it){
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 // ===== v43 „Passt nicht“: aussortierte Themen (t) und Paare aus Thema und Baustein (p). Gilt nur beim Würfeln.
 let NEIN={t:[],p:[]},PN=null;
+// ===== v46 Notiz zur laufenden Aufgabe: {Schlüssel:{t:Text,d:Tag,th:Thema}}; hängt am Thema (bzw. am Tag), damit Umstellen der Bausteine sie nicht verliert
+let NOTIZ={},NEDIT=null;
+function notizNorm(o){const r={};if(o&&typeof o==='object'&&!Array.isArray(o))for(const k of Object.keys(o)){const x=o[k];if(/^[td]:/.test(k)&&x&&typeof x.t==='string'&&x.t.trim())r[k]={t:x.t.slice(0,500),d:/^\d{4}-\d\d-\d\d$/.test(x.d)?x.d:TODAY,th:String(x.th||'').slice(0,200)}}return r}
+function loadNotiz(){try{NOTIZ=notizNorm(JSON.parse(LS.getItem('fq-notiz')||'null'))}catch(e){NOTIZ={}}}
+function saveNotiz(){LS.setItem('fq-notiz',JSON.stringify(NOTIZ))}
+function notizTh(Q){const x=Q.rows.find(y=>y.k==='thema');return x?item(x).t:''}
+function notizKey(Q){return Q.m==='day'?'d:'+TODAY:Q.m==='free'&&notizTh(Q)?'t:'+notizTh(Q):null}
+function notizTxt(Q){const k=notizKey(Q);return k&&NOTIZ[k]?NOTIZ[k].t.trim():''}
 function neinNorm(o){const a=x=>Array.isArray(x)?[...new Set(x.filter(y=>typeof y==='string'&&y.length<200))]:[];return{t:a(o&&o.t),p:a(o&&o.p)}}
 function loadNein(){try{NEIN=neinNorm(JSON.parse(LS.getItem('fq-nein')||'null'))}catch(e){NEIN={t:[],p:[]}}}
-loadNein();
+loadNein();loadNotiz();
 const saveNein=()=>{try{LS.setItem('fq-nein',JSON.stringify(NEIN))}catch(e){}};
 const neinKey=(th,k,it)=>th.t+' + '+k+'/'+it.t;
 function neinOk(it,rows,k){
@@ -2714,6 +2742,7 @@ function spinRows(Q){
 }
 let FILMT=0,LASTSPIN=null,ROWS_OPEN=false,KH_OPEN=false;
 function render(anim){
+  if(NEDIT&&NEDIT.k!==notizKey(curQ()))NEDIT=null;
   const Q=curQ();
   if(Q.m==='month'){renderMonth(Q,anim);renderMode(Q);renderMini();return}
   if(Q.m==='learn'){renderLearn(Q,anim);renderMode(Q);renderMini();return}
@@ -3034,6 +3063,7 @@ function curQ(){
   return{m:'free',lv,rows:st.rows,id:'f:'+st.rows.map(r=>r.k+'='+item(r).t).sort().join('|'),fixed:false};
 }
 ICON.check='<svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"/></svg>';
+ICON.mic='<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="none" stroke="none"/><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>';
 ICON.next='<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
 const LVN={1:'Leicht',2:'Mittel',3:'Knifflig'},MODEN={free:'Gewürfelt',day:'Tagesaufgabe',week:'Wochen-Quest',month:'Monatsthema',learn:'Lernpfad',atelier:'Meisterstück'};
 const MEDAL={5:{n:'Meisterstück',f:'#cf7a5c',r:'#7b2f1d'},0:{n:'Monats',f:'#a9d3dc',r:'#1e6b7c'},1:{n:'Bronze',f:'#b7834f',r:'#7a5027'},2:{n:'Silber',f:'#bcc4cb',r:'#68737d'},3:{n:'Gold',f:'#d9b062',r:'#8f6a26'},4:{n:'Lern',f:'#a9d4b2',r:'#2f6e43'}};
@@ -3688,6 +3718,8 @@ function renderBook(){
   const S=tStat(BOOK),r=s=>s.need?s.have/s.need:0;
   const ts=TROPHIES.map((t,i)=>({t,s:S[t.id],i})).sort((a,b)=>(b.s.ok-a.s.ok)||(r(b.s)-r(a.s))||a.i-b.i);
   $('tgrid').innerHTML=ts.map(({t,s})=>'<li class="'+(s.ok?'ok':'')+'">'+trophy(t,s.ok)+'<div><b>'+esc(t.n)+'</b><small>'+esc(s.ok||s.need===1?t.d:s.need===0?'Trag zuerst deine Objektive ein.':s.have+' von '+s.need+' · '+t.d)+'</small></div></li>').join('');
+  const N=Object.keys(NOTIZ).sort((a,b)=>NOTIZ[b].d.localeCompare(NOTIZ[a].d));
+  $('openNotes').innerHTML=N.length?'<h3>Offene Notizen</h3><p class="about">Noch ohne Stempel.</p><ul>'+N.map(k=>'<li><div><small>'+dlong(NOTIZ[k].d)+(k[0]==='d'?' · Tagesaufgabe':'')+'</small><b>'+esc(NOTIZ[k].th)+'</b><p class="nt">'+esc(NOTIZ[k].t.trim())+'</p></div><button class="del" type="button" data-delnote="'+esc(k)+'" aria-label="Notiz löschen">×</button></li>').join('')+'</ul>':'';
   const E=BOOK.slice().sort((a,b)=>b.d.localeCompare(a.d));
   $('entries').innerHTML=E.length?E.map(e=>{
     const th=e.rows.find(x=>x.k==='thema'||x.k==='lern'),an=e.rows.find(x=>x.k==='anzahl'),ex=e.rows.filter(x=>x.k!=='thema'&&x.k!=='anzahl'&&x.k!=='lern');
@@ -3717,7 +3749,7 @@ function openDone(si){
    g.innerHTML=(Q.m==='free'||Q.m==='day')?trophyHint(Q,entryOf(Q.id)):'';g.hidden=!g.innerHTML}
   $('doneAsk').hidden=false;$('doneYay').hidden=true;
   $('doneStamp').innerHTML=stamp(pend.lv);
-  $('doneQ').textContent=QL[qi];$('doneNote').value='';$('doneGo').disabled=true;
+  $('doneQ').textContent=QL[qi];$('doneNote').value=notizTxt(Q);$('doneGo').disabled=$('doneNote').value.trim().length<3;
   showDlg($('doneDlg'));setTimeout(()=>$('doneNote').focus(),60);
 }
 $('donebar').addEventListener('click',e=>{if(e.target.closest('#doneBtn'))openDone();else if(e.target.closest('#lpNext')){const Q=curQ();if(Q.m==='learn'&&Q.li<LP.length-1)lpGo(Q.li+1)}});
@@ -3731,7 +3763,9 @@ $('doneForm').addEventListener('submit',e=>{
   if(!$('doneYay').hidden){$('doneDlg').close();return}
   const note=$('doneNote').value.trim();if(note.length<3||!pend)return;
   pend.q=QL[qi];pend.note=note.slice(0,500);
-  const before=tStat(BOOK);BOOK=withEntry(BOOK,pend);saveBook();const after=tStat(BOOK);
+  const before=tStat(BOOK);BOOK=withEntry(BOOK,pend);saveBook();
+  if(pend.m==='free'||pend.m==='day'){const nk=notizKey(curQ());if(nk&&NOTIZ[nk]){delete NOTIZ[nk];saveNotiz()}}
+  const after=tStat(BOOK);
   const neu=TROPHIES.filter(t=>after[t.id].ok&&!before[t.id].ok);
   $('yayStamp').innerHTML=stamp(pend.lv);$('yayT').textContent=MEDAL[pend.lv].n+'-Stempel';
   $('yayNew').innerHTML=neu.map(t=>'<li>'+trophy(t,true)+'<div><b>Neue Trophäe: '+esc(t.n)+'</b><small>'+esc(t.d)+'</small></div></li>').join('');
@@ -3743,12 +3777,17 @@ $('doneForm').addEventListener('submit',e=>{
 $('bookOpen').addEventListener('click',openBook);
 $('bookOpen2').addEventListener('click',openBook);
 $('bookClose').addEventListener('click',()=>$('book').close());
+$('openNotes').addEventListener('click',e=>{
+  const b=e.target.closest('[data-delnote]');if(!b)return;
+  if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='Löschen?';setTimeout(()=>{if(b.isConnected){b.classList.remove('armed');b.textContent='×'}},3500);return}
+  delete NOTIZ[b.dataset.delnote];saveNotiz();renderBook();renderKurz(curQ());toast('Notiz gelöscht');
+});
 $('entries').addEventListener('click',e=>{
   const b=e.target.closest('[data-delentry]');if(!b)return;
   if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='Löschen?';setTimeout(()=>{if(b.isConnected){b.classList.remove('armed');b.textContent='×'}},3500);return}
   BOOK=BOOK.filter(x=>x.id!==b.dataset.delentry);saveBook();renderBook();render(false);toast('Eintrag gelöscht');
 });
-function backupData(){const o={app:'Photo Quest',v:1,saved:TODAY,book:BOOK,gear,atelier:ATL,nein:NEIN};if($('bkFotos').checked&&BKF)o.fotos=BKF;return JSON.stringify(o,null,1)}
+function backupData(){const o={app:'Photo Quest',v:1,saved:TODAY,book:BOOK,gear,atelier:ATL,nein:NEIN,notiz:NOTIZ};if($('bkFotos').checked&&BKF)o.fotos=BKF;return JSON.stringify(o,null,1)}
 function plainDownload(data,name){
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);bkMark();toast('Sicherung gespeichert')}
   catch(e){navigator.clipboard.writeText(data).then(()=>{bkMark();toast('Sicherung als Text kopiert')},()=>toast('Speichern ist hier nicht möglich'))}
@@ -3775,6 +3814,7 @@ $('bkLoad').addEventListener('change',async e=>{
     let n=0;for(const x of o.book){if(!x||!x.id||!x.d||!Array.isArray(x.rows)||![0,1,2,3,4,5].includes(x.lv))continue;const old=entryOf(x.id);if(!old||x.lv>old.lv){BOOK=withEntry(BOOK,x);n++}}
     saveBook();
     n+=atlMerge(o.atelier);
+    if(o.notiz){NOTIZ=Object.assign(notizNorm(o.notiz),NOTIZ);saveNotiz()}
     if(o.nein){const x=neinNorm(o.nein);NEIN=neinNorm({t:NEIN.t.concat(x.t),p:NEIN.p.concat(x.p)});saveNein()}
     if(o.fotos&&typeof o.fotos==='object')n+=await fImport(o.fotos);
     if(!gear&&o.gear){applyGear(normGear(o.gear))}
@@ -3893,7 +3933,7 @@ function reloadState(){
   try{CARRY=JSON.parse(LS.getItem('fq-carry')||'null')}catch(e){}
   try{WET=JSON.parse(LS.getItem('fq-wetter')||'null')}catch(e){}
   try{const b=JSON.parse(LS.getItem('fq-book')||'null');BOOK=b&&Array.isArray(b.done)?b.done.filter(e=>e&&e.id&&e.d&&Array.isArray(e.rows)):[]}catch(e){}
-  loadAtl();loadNein();
+  loadAtl();loadNein();loadNotiz();
   CAP=caps();
   const ok=st.rows.length&&st.rows.every(r=>itemAt(r.k,r.i));
   if(ok)adapt();else{st.rows=[];newQuest()}
@@ -3912,14 +3952,20 @@ document.querySelectorAll('#priv [data-gh]').forEach(e=>e.hidden=INCLAUDE);
 function ext(v){return v.includes('<rect width="24" height="24"')?v:v.replace(/<svg([^>]*)>/,'<svg$1><rect width="24" height="24" fill="none" stroke="none"/>')}
 function renderKurz(Q){
   const g=k=>{const r=Q.rows.find(x=>x.k===k);return r?item(r):null};
-  const an=g('anzahl'),th=g('thema');if(!an||!th){$('kurz').innerHTML='';return}
+  const an=g('anzahl'),th=g('thema');if(!an||!th){NEDIT=null;$('kurz').innerHTML='';return}
+  // Beim Schreiben oder Diktieren das Feld stehen lassen, sonst bricht die Spracheingabe ab
+  const nk=notizKey(Q),nsig=Q.id+'|'+Q.lv,ta=$('kurz').querySelector('#knText');
+  if(NEDIT&&NEDIT.k!==nk)NEDIT=null;
+  if(NEDIT&&ta&&NEDIT.s===nsig&&document.activeElement===ta)return;
+  if(NEDIT)NEDIT.s=nsig;
   const n=an.c===1?'ein Bild':an.t;
   const rest=Q.rows.filter(r=>!['anzahl','thema'].includes(r.k));
   const db=$('doneBtn'),e=entryOf(Q.id);
   $('kurz').innerHTML='<button type="button" class="khq'+(khSeen()?'':' neu')+'" data-khq aria-expanded="'+KH_OPEN+'" aria-controls="khelp" aria-label="Kurz erklärt: was die Symbole bedeuten">'+(khSeen()?'':'<span>Kurz erklärt</span>')+'<b aria-hidden="true">?</b></button><p class="kt"><span class="kk">'+(Q.m==='day'?'Deine Aufgabe für heute':'Deine Aufgabe')+'</span>Mach <b class="cv" data-k="anzahl">'+esc(n)+'</b> dazu'+(rest.length?', dabei gilt:':'.')+'</p>'+
     (rest.length?'<ul class="kchips">'+rest.map(r=>'<li><button type="button" data-kc="'+r.k+'" aria-label="'+esc(cat(r.k).n+': '+item(r).t+', erklären')+'"><span>'+esc(cat(r.k).n)+'</span><b class="cv" data-k="'+r.k+'">'+esc(item(r).t)+'</b><i aria-hidden="true">›</i></button></li>').join('')+'</ul>':'')+
     (e?'<div class="kst">'+stamp(e.lv)+'<div><b>Geschafft · '+esc(MEDAL[e.lv].n)+'</b><small>'+(e.d===TODAY?'heute':'am '+dlong(e.d))+(e.note?' · „'+esc(e.note.length>60?e.note.slice(0,58)+'…':e.note)+'“':'')+'</small></div></div>':'')+
-    (db?'<div class="kgo"><span>'+(e?'':'Bilder im Kasten?')+'</span><button class="kdone" type="button" data-kdone>'+ICON.check+esc(db.textContent.trim())+'</button></div>':'')+
+    (db&&nk?(NEDIT?'<div class="knn"><textarea id="knText" rows="3" maxlength="500" autocapitalize="sentences" aria-label="Notiz zu dieser Aufgabe" placeholder="Auf der Tastatur das Mikrofon antippen und sprechen">'+esc(NOTIZ[nk]?NOTIZ[nk].t:'')+'</textarea></div>':notizTxt(Q)?'<div class="knn"><p>'+esc(notizTxt(Q))+'</p></div>':''):'')+
+    (db&&NEDIT?'<div class="kgo knf"><button class="kdone" type="button" data-knok>Fertig</button></div>':db?'<div class="kgo"><button type="button" class="knb" data-kn'+(notizTxt(Q)?' aria-label="Notiz ändern"':'')+'>'+ICON.mic+(notizTxt(Q)?'Ändern':'Notiz')+'</button><button class="kdone" type="button" data-kdone>'+ICON.check+esc(db.textContent.trim())+'</button></div>':'')+
     (Q.m==='free'?pnBox(Q,th,rest):'')+'<div class="kfoot"><button type="button" class="ktog" data-ktog aria-expanded="'+ROWS_OPEN+'" aria-controls="rows">'+(Q.fixed?'Erklärungen':'Erklären und anpassen')+'<i aria-hidden="true">›</i></button>'+(Q.m==='free'?'<button type="button" class="kpn" data-pn aria-expanded="'+(PN===Q.id)+'">Passt nicht</button>':'')+'</div>';
   $('rows').classList.toggle('open',ROWS_OPEN);
   kSpin(Q);
@@ -3981,7 +4027,15 @@ function khelpShow(){
     '<p class="ksub">Unten stellst du ein, wie anspruchsvoll es wird: Leicht, Mittel oder Knifflig.</p><button class="copy" type="button" id="khOk">Verstanden</button>';
   box.hidden=false;
 }
+$('kurz').addEventListener('input',e=>{
+  if(e.target.id!=='knText'||!NEDIT)return;
+  if(e.target.value.trim())NOTIZ[NEDIT.k]={t:e.target.value.slice(0,500),d:TODAY,th:NEDIT.th};else delete NOTIZ[NEDIT.k];
+  saveNotiz();
+});
 $('kurz').addEventListener('click',e=>{
+  if(e.target.closest('[data-kn]')){const Q=curQ(),k=notizKey(Q);if(!k)return;NEDIT={k,th:notizTh(Q)};PN=null;renderKurz(Q);
+    const t=$('knText');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}return}
+  if(e.target.closest('[data-knok]')){NEDIT=null;renderKurz(curQ());const b=$('kurz').querySelector('[data-kn]');if(b)b.focus({preventScroll:true});return}
   if(e.target.closest('[data-kdone]')){const b=$('doneBtn');if(b)b.click();return}
   if(e.target.closest('[data-khq]')){KH_OPEN=!KH_OPEN;if(!KH_OPEN){try{LS.setItem('fq-tipps','1')}catch(x){}}renderKurz(curQ());if(KH_OPEN)setTimeout(()=>$('khelp').scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'nearest'}),30);return}
   const t=e.target.closest('[data-ktog]');
