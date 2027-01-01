@@ -959,6 +959,23 @@ html[data-theme=dark] .kfoot{border-top-color:var(--dk-b)}
 .pnbox [data-pnt]{display:block;width:100%;margin-top:9px}
 .pnbox b,.pnbox small{display:block}.pnbox small{margin-top:2px;font-size:13.5px;font-weight:400;color:var(--soft)}
 .pnl{display:flex;flex-wrap:wrap;gap:7px}
+.kort{display:flex;align-items:center;gap:9px;margin-top:12px;padding-top:12px;border-top:1px dashed #cfc6b3;color:var(--ink);font-size:15px;line-height:1.35;text-decoration:none}
+.kort svg,#orteL li svg{width:21px;height:21px;flex:none;fill:none;stroke:var(--acc);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.kort span{flex:1;min-width:0;overflow-wrap:anywhere}
+.kort b{font-weight:600}
+.kort small{display:block;font-size:13.5px;color:var(--soft)}
+.kort i{flex:none;font-style:normal;font-weight:600;color:var(--acc)}
+#orteL ul{list-style:none;margin:0;padding:0}
+#orteL li{border-top:1px dashed #cfc6b3}
+#orteL li button{display:flex;align-items:center;gap:11px;width:100%;padding:11px 0;border:0;background:none;color:var(--ink);font:400 16px/1.35 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+#orteL li span{flex:1;min-width:0;overflow-wrap:anywhere}
+#orteL li b{font-weight:500}
+#orteL li small{display:block;font-size:13.5px;color:var(--soft)}
+#orteL li i{font-style:normal;font-weight:600;color:var(--acc)}
+#orteL .of{display:block;margin:12px 0 0;font-size:14.5px;color:var(--soft)}
+#orteL input[type=text]{display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px 12px;border:1px solid #cfc6b3;border-radius:6px;background:var(--bg);color:var(--ink);font:400 16px/1.3 Inter,system-ui,sans-serif}
+#orteL input[type=text]:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 2px rgba(30,120,140,.18)}
+html[data-theme=dark] .kort,html[data-theme=dark] #orteL li,html[data-theme=dark] #orteL input[type=text]{border-color:var(--dk-b)}
 #neinL ul{list-style:none;margin:0 0 14px;padding:0}
 #neinL li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
 #neinL li button{flex:none}
@@ -1073,6 +1090,7 @@ html[data-theme=dark] .knn{border-top-color:var(--dk-b)}
     <div class="mhead"><h2 id="menuT">Menü</h2><button class="ib" type="submit" aria-label="Menü schließen"><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <ul class="mlist">
       <li><button type="button" class="mi" id="gearOpen" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>Ausrüstung</b><small>Handy, Kameras, Objektive, Blitz</small></span><i aria-hidden="true">›</i></button></li>
+      <li><button type="button" class="mi" id="orteOpen" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M12 21c-4-4.6-6.5-7.8-6.5-11a6.5 6.5 0 0 1 13 0c0 3.2-2.5 6.4-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span><b>Meine Orte</b><small>Fotoorte in deiner Nähe</small></span><i aria-hidden="true">›</i></button></li>
       <li id="neinLi" hidden><button type="button" class="mi" id="neinOpen" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><circle cx="12" cy="12" r="8.5"/><path d="M6.2 6.2l11.6 11.6"/></svg><span><b>Aussortiert</b><small id="neinN"></small></span><i aria-hidden="true">›</i></button></li>
       <li><details class="mhow"><summary class="mi"><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6c.2-1.5 1.3-2.3 2.6-2.3 1.4 0 2.5.9 2.5 2.2 0 1.9-2.6 2-2.6 3.9"/><path d="M12.1 16.3v.4"/></svg><span><b>So funktioniert’s</b><small>Würfeln, Heute, Monat, Lernen, Stempel</small></span><i aria-hidden="true">+</i></summary>
         <div class="mtext"><p class="about"><strong>Würfeln</strong> gibt dir eine neue Aufgabe. Mit dem <strong>Schloss</strong> behältst du einen Baustein, der Rest wird neu gewürfelt. Die Anzahl stellst du mit <strong>−</strong> und <strong>+</strong> selbst ein, sie bleibt dann beim nächsten Würfeln. Tippst du oben bei <strong>Heute dabei</strong> auf deine Kamera und schaltest ein Objektiv ein, bekommst du Aufgaben, die genau für dieses Objektiv gemacht sind. Das gilt nur für heute. Mit <strong>Passt nicht</strong> sortierst du ein Thema aus oder sagst, was nicht zusammenpasst. <strong>Heute</strong> ist die Tagesaufgabe, für alle gleich. <strong>Monat</strong> ist ein großes Thema mit zwölf Ideen, ganz ohne Zeitdruck. <strong>Lernen</strong> ist ein Weg in 18 Schritten für den Einstieg: Licht, Bildaufbau, Perspektive, Brennweite, Schärfe und kleine Bildgeschichten. Die nächste Aufgabe öffnet sich, wenn du die vorige geschafft hast. Im <strong>Atelier</strong> arbeitest du an einem Meisterstück: einer Serie über Wochen, in fünf Phasen, ohne Zeitdruck. Du kannst eins der vorbereiteten Meisterstücke nehmen oder dir ein eigenes ausdenken. In der Experiment-Phase helfen dir Würfel-Ideen. In der Bildliste kannst du deine Fotos zuordnen. Sie bleiben verkleinert nur auf diesem Gerät. Fertige Werke hängen in „Meine Werke“, und das Ausstellungsblatt fasst ein Werk als Bild zum Teilen zusammen.</p>
@@ -1084,7 +1102,15 @@ html[data-theme=dark] .knn{border-top-color:var(--dk-b)}
       <li><button type="button" class="mi" id="aboutOpen" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.4"/></svg><span><b>Über Photo Quest</b><small>Original, Entstehung, Rechte</small></span><i aria-hidden="true">›</i></button></li>
       <li><button type="button" class="mi" id="privOpen2" data-go><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="none" stroke="none"/><path d="M12 3.5 5 6.3v5.2c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6.3z"/><path d="M9.2 12.2l2 2 3.7-4"/></svg><span><b>Datenschutz</b><small>Was mit deinen Angaben passiert</small></span><i aria-hidden="true">›</i></button></li>
     </ul>
-    <p class="mver">Photo Quest · Origins<br>Version 47 · Stand 1. Januar 2027</p>
+    <p class="mver">Photo Quest · Origins<br>Version 48 · Stand 1. Januar 2027</p>
+  </form>
+</dialog>
+<dialog id="orte" aria-labelledby="orteT">
+  <form method="dialog" class="priv">
+    <h2 id="orteT">Meine Orte</h2>
+    <p id="orteP"></p>
+    <div id="orteL"></div>
+    <div class="dlgfoot" id="orteF"><button type="button" class="copy" id="orteNeu">+ Ort</button><label class="copy filebtn">Liste einlesen<input type="file" id="orteLoad" accept=".json,application/json" hidden></label><button type="submit" class="dice">Schließen</button></div>
   </form>
 </dialog>
 <dialog id="nein" aria-labelledby="neinT">
@@ -1120,7 +1146,8 @@ html[data-theme=dark] .knn{border-top-color:var(--dk-b)}
     <h3>Kurz gesagt</h3>
     <p>Die App setzt keine Cookies, zählt nichts mit, zeigt keine Werbung und lädt nichts von fremden Anbietern. Die Schriften kommen mit der App. Deine Eingaben bleiben bei dir.</p>
     <h3>Was auf deinem Gerät gespeichert wird</h3>
-    <p>Deine Ausrüstung, die aktuelle Quest, das Wetter von heute, deine aussortierten Aufgaben, deine Notizen und dein Gipfelbuch liegen im Speicher deines Browsers (Local Storage) auf deinem Gerät. Sie werden nicht an mich übertragen. Ohne diesen Speicher könnte sich die App nichts merken (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+    <p>Deine Ausrüstung, die aktuelle Quest, das Wetter von heute, deine aussortierten Aufgaben, deine Notizen, deine Orte und dein Gipfelbuch liegen im Speicher deines Browsers (Local Storage) auf deinem Gerät. Sie werden nicht an mich übertragen. Ohne diesen Speicher könnte sich die App nichts merken (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+    <p>Die App fragt deinen Standort nicht ab. Erst wenn du bei einem Ort auf „Karte“ tippst, öffnet sich Apple Karten und bekommt den Namen des Ortes. Dafür gilt die <a href="https://www.apple.com/de/legal/privacy/" target="_blank" rel="noopener">Datenschutzerklärung von Apple</a>.</p>
     <p>Wenn du eine Notiz einsprichst, macht das die Diktierfunktion deiner Tastatur. Die App selbst nimmt keinen Ton auf und benutzt das Mikrofon nicht.</p>
     <p>Fotos, die du einem Meisterstück zuordnest, werden verkleinert nur auf deinem Gerät gespeichert (IndexedDB). Sie gehen nicht an mich und auch nicht in dein Claude-Konto. In eine Sicherungsdatei kommen sie nur, wenn du das ausdrücklich ankreuzt.</p>
     <p>Für den Offline-Modus legt der Browser außerdem die Dateien der App selbst ab, also Seite, Schriften und Symbole. Persönliche Daten sind darin nicht enthalten.</p>
@@ -1132,7 +1159,7 @@ html[data-theme=dark] .knn{border-top-color:var(--dk-b)}
     <p data-gh>Die App liegt bei GitHub Pages, einem Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse, Datum und Uhrzeit sowie Angaben zu Browser und Betriebssystem, um die Seite auszuliefern und sicher zu halten (Server-Logfiles). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; das berechtigte Interesse liegt darin, die App zuverlässig und sicher bereitzustellen. Dabei können Daten in die USA übermittelt werden. GitHub stützt sich dafür nach eigenen Angaben auf das EU-US Data Privacy Framework und auf Standardvertragsklauseln. Ich selbst sehe diese Logfiles nicht. Mehr dazu in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
     <h3>Deine Rechte</h3>
     <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Weil deine Eingaben nur auf deinem Gerät liegen, habe ich in der Regel keine Daten von dir. Schreib mir trotzdem gern. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel in deinem Bundesland.</p>
-    <p class="note">Stand: Dezember 2026</p>
+    <p class="note">Stand: Januar 2027</p>
     <div class="dlgfoot"><button type="submit" class="dice">Schließen</button></div>
   </form>
 </dialog>
@@ -1259,7 +1286,7 @@ html[data-theme=dark] .knn{border-top-color:var(--dk-b)}
 <script>
 {
 // ===== Speichern: auf dem Gerät und (in Claude) im eigenen Claude-Konto, damit nichts verloren geht und Mac + iPhone gleich sind
-const SYNC_KEYS=['fq-state2','fq-gear','fq-gear-asked','fq-book','fq-carry','fq-wetter','fq-atelier','fq-hallo','fq-tipps','fq-nein','fq-notiz'];
+const SYNC_KEYS=['fq-state2','fq-gear','fq-gear-asked','fq-book','fq-carry','fq-wetter','fq-atelier','fq-hallo','fq-tipps','fq-nein','fq-notiz','fq-orte'];
 let CCOL=null,cTimer=null,cBusy=false,cFails=0,BOOT=true;const CPEND=new Set();
 const LS=(()=>{
   const mem={};let ok=true;try{localStorage.setItem('fq-probe','1');localStorage.removeItem('fq-probe')}catch(e){ok=false}
@@ -2144,6 +2171,48 @@ function gearOk(it){
   return true;
 }
 const pick=a=>a[Math.floor(Math.random()*a.length)];
+// ===== v48 „Meine Orte“: eigene Fotoorte, nur beim Nutzer gespeichert. Zur Aufgabe erscheint einer, der wirklich passt, sonst keiner.
+// n Name, o Gemeinde, a Art, i Hinweis, k Suchwort für die Karte, auf Aufgaben, die dort besonders gut gehen
+let ORTE=[],OEDIT=null;
+const OART={Aussicht:'NW',Wasser:'NWQ',Wald:'NB',Park:'NBQ',Stadt:'SD',Tiere:'NWQ',Felsen:'N'};
+const OORT={'Am Wasser':'Wasser','Wald':'Wald','Park':'Park','Feld und Feldweg':'Aussicht'};
+// Dafür fährt man nicht extra los
+const ONAH=['5 Minuten','15 Minuten','In der Mittagspause','Auf einem Alltagsweg','Auf dem Heimweg','Bevor du das Haus verlässt','Ein Bild pro Tag','Ein Bild pro Woche'];
+const OTHEMA={
+ Aussicht:['Himmel macht die Musik','Winzig in der Weite','Alles scharf, nah bis fern','Struktur bis zum Horizont','Himmel nimmt die Linie auf','Wolken im Anflug','Weg in Schlangenlinien','Halb Himmel, halb Leben','Gestapelt','Ebenen im Dunst','Sonne ganz groß','Mond über etwas','Flimmern und Weite','Ein Baum, sonst nichts','Wellen im Land','Licht streift nur eine Stelle','Kante der Welt','Ein Haus im Großen','Der Weg als Band','Warm trifft kalt','Porträt eines Hügels','Streifenland','Vögel über dem Land','Aus Streifen wird Weite','Das letzte Licht oben','Riesen am Horizont','Ein Stück Himmel','Zwei Arten von weit','Mensch macht Maß','Horizont','Ebenen','Wolken'],
+ Wasser:['Wasser zieht Fäden','Wasser ganz allein','Ufer auf dem Kopf','Wenn der Nebel geht','Spiegelbild ohne Original','Wasser','Der Weg des Wassers','Spiegelbild','Nebel'],
+ Wald:['Blick in die Krone','Wald als Muster','Gewischte Stämme','Gezeichnete Bäume','Wenn der Nebel geht','Drei Mal Grün','Der Weg hinein','Zwischen den Blättern','Größer als ein Baum','Bäume','Laub','Blätter','Nebel'],
+ Park:['Eine Blüte, ein Blatt, ein Halm','Zwischen den Blättern','Nah ohne nah','Weicher Vordergrund','Porträt mit Luft','Zwei unter sich','Der Weg hinein','Reihe ohne Ende','Wie eine Skulptur','Drei Mal Grün','Leuchtender Rand','Bäume','Blüten','Blätter','Laub','Bänke'],
+ Stadt:['Über die Dächer','Fassade ohne Haus','Haus als Skulptur','Zwei Flächen, eine Kante','Farbe wandert durch die Stadt','Durch die Menge','Gesten von gegenüber','Lichtinsel','Stadt aus Kreisen','Geister in der Stadt','Unterhalb der Knie','Bühne frei','Straßenszene in Schichten','Menge wird Nebel','Große Schattenflächen','Streifen Himmel','Gegenüber im Fenster','Fassaden','Dächer','Laternen'],
+ Tiere:['Tier in Ruhe','Der Moment des Abflugs','Vögel über dem Land','Tier in seiner Welt'],
+ Felsen:['Steine','Porträt eines Hügels','Licht streift nur eine Stelle','Passt nicht ins Bild']};
+function orteNorm(a){const r=[],da=new Set(),tx=(x,n)=>typeof x==='string'?x.replace(/\s+/g,' ').trim().slice(0,n):'';
+  for(const x of Array.isArray(a)?a:[]){if(!x||typeof x!=='object')continue;const n=tx(x.n,60),o=tx(x.o,60),k=(n+'|'+o).toLowerCase();if(!n||da.has(k)||r.length>=300)continue;da.add(k);
+    const y={n,o,a:Object.keys(OART).filter(t=>Array.isArray(x.a)&&x.a.includes(t))};if(tx(x.i,120))y.i=tx(x.i,120);if(tx(x.k,120))y.k=tx(x.k,120);
+    if(Array.isArray(x.auf)){const l=x.auf.map(t=>tx(t,80)).filter(Boolean).slice(0,40);if(l.length)y.auf=l}r.push(y)}
+  return r}
+function loadOrte(){try{ORTE=orteNorm(JSON.parse(LS.getItem('fq-orte')||'null'))}catch(e){ORTE=[]}}
+function saveOrte(){LS.setItem('fq-orte',JSON.stringify(ORTE))}
+function ortUrl(x){return 'https://maps.apple.com/?q='+encodeURIComponent(x.k||x.n+(x.o?', '+x.o:''))}
+function ortFit(x,rows){
+  const its=rows.map(item).filter(Boolean),th=rows.find(r=>r.k==='thema'),ort=rows.find(r=>r.k==='ort');if(!th)return false;
+  const tags=its.flatMap(i=>i.tags||[]);if(tags.includes('drinnen')||tags.includes('innen')||tags.includes('eng'))return false;
+  if(rows.some(r=>r.k==='zeit'&&ONAH.includes(item(r).t)))return false;
+  const t=item(th).t,auf=(x.auf||[]).includes(t);let arts=x.a;
+  if(ort){const w=OORT[item(ort).t];if(!w||!arts.includes(w))return false;arts=[w]}
+  else if(!auf)arts=arts.filter(a=>OTHEMA[a].includes(t));
+  // Nachts nur in den Ort, nicht allein in Wald und Naturschutzgebiet
+  if(tags.includes('nacht')||rows.some(r=>r.k==='licht'&&item(r).t==='Nur Kunstlicht'))arts=arts.filter(a=>a==='Stadt');
+  return arts.some(a=>its.every(i=>(ort&&i===item(ort))||(auf&&i===item(th))||(woOk(i,OART[a])&&(!i.o||i.o==='*'||[...i.o].some(c=>OART[a].includes(c))))));
+}
+function ortFor(Q){
+  if(!ORTE.length||!Q.rows.length||wetter()==='drinnen')return null;
+  const c=ORTE.filter(x=>ortFit(x,Q.rows));if(!c.length)return null;
+  // Gleiche Aufgabe, gleicher Ort: Der Vorschlag springt beim Neuzeichnen nicht
+  let h=7;for(const z of Q.id)h=(h*31+z.charCodeAt(0))>>>0;return c[h%c.length];
+}
+function ortRow(Q){const x=ortFor(Q);if(!x)return '';const u=[x.o,x.i].filter(Boolean).join(' · ');
+  return '<a class="kort" href="'+esc(ortUrl(x))+'" target="_blank" rel="noopener noreferrer">'+ICON.pin+'<span>Passt: <b>'+esc(x.n)+'</b>'+(u?'<small>'+esc(u)+'</small>':'')+'</span><i>Karte ›</i></a>'}
 // ===== v43 „Passt nicht“: aussortierte Themen (t) und Paare aus Thema und Baustein (p). Gilt nur beim Würfeln.
 let NEIN={t:[],p:[]},PN=null;
 // ===== v46 Notiz zur laufenden Aufgabe: {Schlüssel:{t:Text,d:Tag,th:Thema}}; hängt am Thema (bzw. am Tag), damit Umstellen der Bausteine sie nicht verliert
@@ -2156,7 +2225,7 @@ function notizKey(Q){return Q.m==='day'?'d:'+TODAY:Q.m==='free'&&notizTh(Q)?'t:'
 function notizTxt(Q){const k=notizKey(Q);return k&&NOTIZ[k]?NOTIZ[k].t.trim():''}
 function neinNorm(o){const a=x=>Array.isArray(x)?[...new Set(x.filter(y=>typeof y==='string'&&y.length<200))]:[];return{t:a(o&&o.t),p:a(o&&o.p)}}
 function loadNein(){try{NEIN=neinNorm(JSON.parse(LS.getItem('fq-nein')||'null'))}catch(e){NEIN={t:[],p:[]}}}
-loadNein();loadNotiz();
+loadNein();loadNotiz();loadOrte();
 const saveNein=()=>{try{LS.setItem('fq-nein',JSON.stringify(NEIN))}catch(e){}};
 const neinKey=(th,k,it)=>th.t+' + '+k+'/'+it.t;
 function neinOk(it,rows,k){
@@ -3111,6 +3180,7 @@ function curQ(){
   return{m:'free',lv,rows:st.rows,id:'f:'+st.rows.map(r=>r.k+'='+item(r).t).sort().join('|'),fixed:false};
 }
 ICON.check='<svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"/></svg>';
+ICON.pin='<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="none" stroke="none"/><path d="M12 21c-4-4.6-6.5-7.8-6.5-11a6.5 6.5 0 0 1 13 0c0 3.2-2.5 6.4-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>';
 ICON.mic='<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="none" stroke="none"/><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>';
 ICON.next='<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
 const LVN={1:'Leicht',2:'Mittel',3:'Knifflig'},MODEN={free:'Gewürfelt',day:'Tagesaufgabe',week:'Wochen-Quest',month:'Monatsthema',learn:'Lernpfad',atelier:'Meisterstück'};
@@ -3835,7 +3905,7 @@ $('entries').addEventListener('click',e=>{
   if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='Löschen?';setTimeout(()=>{if(b.isConnected){b.classList.remove('armed');b.textContent='×'}},3500);return}
   BOOK=BOOK.filter(x=>x.id!==b.dataset.delentry);saveBook();renderBook();render(false);toast('Eintrag gelöscht');
 });
-function backupData(){const o={app:'Photo Quest',v:1,saved:TODAY,book:BOOK,gear,atelier:ATL,nein:NEIN,notiz:NOTIZ};if($('bkFotos').checked&&BKF)o.fotos=BKF;return JSON.stringify(o,null,1)}
+function backupData(){const o={app:'Photo Quest',v:1,saved:TODAY,book:BOOK,gear,atelier:ATL,nein:NEIN,notiz:NOTIZ,orte:ORTE};if($('bkFotos').checked&&BKF)o.fotos=BKF;return JSON.stringify(o,null,1)}
 function plainDownload(data,name){
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);bkMark();toast('Sicherung gespeichert')}
   catch(e){navigator.clipboard.writeText(data).then(()=>{bkMark();toast('Sicherung als Text kopiert')},()=>toast('Speichern ist hier nicht möglich'))}
@@ -3863,6 +3933,7 @@ $('bkLoad').addEventListener('change',async e=>{
     saveBook();
     n+=atlMerge(o.atelier);
     if(o.notiz){NOTIZ=Object.assign(notizNorm(o.notiz),NOTIZ);saveNotiz()}
+    if(o.orte)n+=orteMerge(o.orte);
     if(o.nein){const x=neinNorm(o.nein);NEIN=neinNorm({t:NEIN.t.concat(x.t),p:NEIN.p.concat(x.p)});saveNein()}
     if(o.fotos&&typeof o.fotos==='object')n+=await fImport(o.fotos);
     if(!gear&&o.gear){applyGear(normGear(o.gear))}
@@ -3981,7 +4052,7 @@ function reloadState(){
   try{CARRY=JSON.parse(LS.getItem('fq-carry')||'null')}catch(e){}
   try{WET=JSON.parse(LS.getItem('fq-wetter')||'null')}catch(e){}
   try{const b=JSON.parse(LS.getItem('fq-book')||'null');BOOK=b&&Array.isArray(b.done)?b.done.filter(e=>e&&e.id&&e.d&&Array.isArray(e.rows)):[]}catch(e){}
-  loadAtl();loadNein();loadNotiz();
+  loadAtl();loadNein();loadNotiz();loadOrte();
   CAP=caps();
   const ok=st.rows.length&&st.rows.every(r=>itemAt(r.k,r.i));
   if(ok)adapt();else{st.rows=[];newQuest()}
@@ -4012,6 +4083,7 @@ function renderKurz(Q){
   $('kurz').innerHTML='<button type="button" class="khq'+(khSeen()?'':' neu')+'" data-khq aria-expanded="'+KH_OPEN+'" aria-controls="khelp" aria-label="Kurz erklärt: was die Symbole bedeuten">'+(khSeen()?'':'<span>Kurz erklärt</span>')+'<b aria-hidden="true">?</b></button><p class="kt"><span class="kk">'+(Q.m==='day'?'Deine Aufgabe für heute':'Deine Aufgabe')+'</span>Mach <b class="cv" data-k="anzahl">'+esc(n)+'</b> dazu'+(rest.length?', dabei gilt:':'.')+'</p>'+
     (rest.length?'<ul class="kchips">'+rest.map(r=>'<li><button type="button" data-kc="'+r.k+'" aria-label="'+esc(cat(r.k).n+': '+item(r).t+', erklären')+'"><span>'+esc(cat(r.k).n)+'</span><b class="cv" data-k="'+r.k+'">'+esc(item(r).t)+'</b><i aria-hidden="true">›</i></button></li>').join('')+'</ul>':'')+
     (e?'<div class="kst">'+stamp(e.lv)+'<div><b>Geschafft · '+esc(MEDAL[e.lv].n)+'</b><small>'+(e.d===TODAY?'heute':'am '+dlong(e.d))+(e.note?' · „'+esc(e.note.length>60?e.note.slice(0,58)+'…':e.note)+'“':'')+'</small></div></div>':'')+
+    (NEDIT?'':ortRow(Q))+
     (db&&nk?(NEDIT?'<div class="knn"><textarea id="knText" rows="3" maxlength="500" autocapitalize="sentences" aria-label="Notiz zu dieser Aufgabe" placeholder="Auf der Tastatur das Mikrofon antippen und sprechen">'+esc(NOTIZ[nk]?NOTIZ[nk].t:'')+'</textarea></div>':notizTxt(Q)?'<div class="knn"><p>'+esc(notizTxt(Q))+'</p></div>':''):'')+
     (db&&NEDIT?'<div class="kgo knf"><button class="kdone" type="button" data-knok>Fertig</button></div>':db?'<div class="kgo"><button type="button" class="knb" data-kn'+(notizTxt(Q)?' aria-label="Notiz ändern"':'')+'>'+ICON.mic+(notizTxt(Q)?'Ändern':'Notiz')+'</button><button class="kdone" type="button" data-kdone>'+ICON.check+esc(db.textContent.trim())+'</button></div>':'')+
     (Q.m==='free'?pnBox(Q,th,rest):'')+'<div class="kfoot"><button type="button" class="ktog" data-ktog aria-expanded="'+ROWS_OPEN+'" aria-controls="rows">'+(Q.fixed?'Erklärungen':'Erklären und anpassen')+'<i aria-hidden="true">›</i></button>'+(Q.m==='free'?'<button type="button" class="kpn" data-pn aria-expanded="'+(PN===Q.id)+'">Passt nicht</button>':'')+'</div>';
@@ -4056,6 +4128,45 @@ $('neinL').addEventListener('click',e=>{
 $('neinCopy').addEventListener('click',()=>{
   const t='Photo Quest, aussortiert'+(NEIN.t.length?'\nThemen: '+NEIN.t.join(', '):'')+(NEIN.p.length?'\nNicht zusammen: '+NEIN.p.map(neinTxt).join(', '):'');
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Liste kopiert'),()=>toast('Kopieren hat nicht geklappt'));
+});
+// ===== v48 Meine Orte: Liste, Bearbeiten, Einlesen
+function renderOrte(){
+  const ed=OEDIT!==null;$('orteF').hidden=ed;$('orteT').textContent=ed?(OEDIT.x<0?'Neuer Ort':'Ort ändern'):'Meine Orte';
+  $('orteP').textContent=ed?'':ORTE.length?'Die Liste siehst nur du. Passt ein Ort zur Aufgabe, schlägt die App ihn vor.':'Trag Orte ein, an denen du gern fotografierst. Passt einer zur Aufgabe, schlägt die App ihn vor. Die Liste siehst nur du.';
+  $('orteP').hidden=ed;
+  if(ed){const v=OEDIT.v;
+    $('orteL').innerHTML='<label class="of">Name<input type="text" id="oN" maxlength="60" autocomplete="off" value="'+esc(v.n)+'"></label><label class="of">Gemeinde<input type="text" id="oO" maxlength="60" autocomplete="off" value="'+esc(v.o)+'"></label><label class="of">Hinweis<input type="text" id="oI" maxlength="120" autocomplete="off" placeholder="Zum Beispiel: morgens am besten" value="'+esc(v.i||'')+'"></label>'+
+      '<p class="of">Was gibt es dort?</p><div class="chips" role="group" aria-label="Was gibt es dort?">'+Object.keys(OART).map(a=>'<button type="button" class="chip" data-oa="'+a+'" aria-pressed="'+v.a.includes(a)+'">'+a+'</button>').join('')+'</div>'+
+      '<div class="dlgfoot">'+(OEDIT.x<0?'':'<button type="button" class="copy" data-odel>Löschen</button>')+'<button type="button" class="copy" data-oback>Zurück</button><button type="button" class="dice" data-osave>Sichern</button></div>';return}
+  const L=ORTE.map((x,i)=>[x,i]).sort((p,q)=>p[0].n.localeCompare(q[0].n,'de'));
+  $('orteL').innerHTML=L.length?'<ul>'+L.map(([x,i])=>'<li><button type="button" data-oe="'+i+'">'+ICON.pin+'<span><b>'+esc(x.n)+'</b><small>'+esc([x.o,x.a.join(', ')].filter(Boolean).join(' · '))+'</small></span><i aria-hidden="true">›</i></button></li>').join('')+'</ul>':'';
+}
+function orteKeep(){if(!OEDIT)return;const v=OEDIT.v;v.n=$('oN').value;v.o=$('oO').value;v.i=$('oI').value}
+function orteEdit(x){OEDIT={x,v:x<0?{n:'',o:'',a:[]}:JSON.parse(JSON.stringify(ORTE[x]))};renderOrte();$('orte').scrollTop=0;if(x<0)$('oN').focus()}
+function orteDone(t){saveOrte();OEDIT=null;renderOrte();renderKurz(curQ());toast(t);$('orteNeu').focus({preventScroll:true})}
+$('orteOpen').addEventListener('click',()=>{OEDIT=null;renderOrte();const d=$('orte');if(d.showModal)d.showModal();else d.setAttribute('open','')});
+$('orteNeu').addEventListener('click',()=>orteEdit(-1));
+$('orte').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input[type=text]')){e.preventDefault();e.target.blur()}});
+$('orte').addEventListener('cancel',e=>{if(e.target===$('orte')&&OEDIT){e.preventDefault();OEDIT=null;renderOrte()}});
+$('orteL').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.oe!=null){orteEdit(+b.dataset.oe);return}
+  if(b.dataset.oa){const a=OEDIT.v.a,k=b.dataset.oa,on=!a.includes(k);OEDIT.v.a=on?a.concat(k):a.filter(y=>y!==k);b.setAttribute('aria-pressed',on);return}
+  if(b.dataset.oback!=null){OEDIT=null;renderOrte();return}
+  if(b.dataset.odel!=null){ORTE.splice(OEDIT.x,1);orteDone('Ort gelöscht');return}
+  if(b.dataset.osave!=null){orteKeep();const v=OEDIT.v,x=OEDIT.x;
+    if(!v.n.trim()){toast('Der Ort braucht einen Namen');$('oN').focus();return}
+    if(!v.a.length){toast('Tipp an, was es dort gibt');return}
+    if(ORTE.some((y,i)=>i!==x&&(y.n+'|'+y.o).toLowerCase()===v.n.replace(/\s+/g,' ').trim().toLowerCase()+'|'+v.o.replace(/\s+/g,' ').trim().toLowerCase())){toast('Diesen Ort gibt es schon');return}
+    if(x>=0&&(ORTE[x].n!==v.n.trim()||ORTE[x].o!==v.o.trim()))delete v.k;
+    ORTE=orteNorm(x<0?ORTE.concat(v):ORTE.map((y,i)=>i===x?v:y));orteDone('Ort gesichert')}
+});
+function orteMerge(a){const n=ORTE.length;ORTE=orteNorm(ORTE.concat(orteNorm(a)));if(ORTE.length!==n)saveOrte();return ORTE.length-n}
+$('orteLoad').addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  try{const o=JSON.parse(await f.text());if(!o||!Array.isArray(o.orte))throw 0;
+    const n=orteMerge(o.orte);renderOrte();renderKurz(curQ());toast(n?n+(n===1?' Ort übernommen':' Orte übernommen'):'Diese Orte hast du schon');
+  }catch(err){toast('In dieser Datei sind keine Orte')}
 });
 $('neinOpen').addEventListener('click',()=>{renderNein();const d=$('nein');if(d.showModal)d.showModal();else d.setAttribute('open','')});
 for(const id of ['menuOpen'])$(id).addEventListener('click',()=>{const n=NEIN.t.length+NEIN.p.length;$('neinLi').hidden=!n;$('neinN').textContent=n===1?'Eine Aufgabe, die nicht mehr kommt':n+' Einträge, die nicht mehr kommen'},true);
