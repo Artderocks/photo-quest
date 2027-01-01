@@ -1,0 +1,325 @@
+{
+ "app": "Photo Quest",
+ "orte": [
+  {
+   "n": "Klein-Venedig an der Wiesent",
+   "o": "Forchheim",
+   "a": [
+    "Wasser",
+    "Stadt"
+   ],
+   "auf": [
+    "Ufer auf dem Kopf",
+    "Spiegelbild ohne Original"
+   ],
+   "i": "Häuser direkt am Wasser, kleine Brücken",
+   "k": "Wiesentstraße, Forchheim"
+  },
+  {
+   "n": "Rathausplatz",
+   "o": "Forchheim",
+   "a": [
+    "Stadt"
+   ],
+   "auf": [
+    "Fassade ohne Haus",
+    "Insel in der Nacht"
+   ],
+   "i": "Fachwerk"
+  },
+  {
+   "n": "Kaiserpfalz",
+   "o": "Forchheim",
+   "a": [
+    "Stadt"
+   ],
+   "auf": [
+    "Zwei Flächen, eine Kante",
+    "Schatten ohne Besitzer"
+   ]
+  },
+  {
+   "n": "Kellerwald",
+   "o": "Forchheim",
+   "a": [
+    "Wald"
+   ],
+   "auf": [
+    "Wald als Muster",
+    "Gezeichnete Bäume"
+   ],
+   "i": "Im Winter ruhig, im Sommer Biergärten"
+  },
+  {
+   "n": "Walberla",
+   "o": "Kirchehrenbach / Leutenbach",
+   "a": [
+    "Aussicht"
+   ],
+   "auf": [
+    "Ebenen im Dunst",
+    "Der Weg als Band",
+    "Ein Haus im Großen"
+   ],
+   "i": "Aufstieg von Kirchehrenbach, abends schön",
+   "k": "Walberla, Kirchehrenbach"
+  },
+  {
+   "n": "Blick aufs Walberla",
+   "o": "Weilersbach",
+   "a": [
+    "Aussicht"
+   ],
+   "auf": [
+    "Porträt eines Hügels",
+    "Das letzte Licht oben"
+   ],
+   "i": "Der Berg von außen",
+   "k": "Weilersbach, Oberfranken"
+  },
+  {
+   "n": "Vexierkapelle",
+   "o": "Reifenberg (Weilersbach)",
+   "a": [
+    "Aussicht"
+   ],
+   "auf": [
+    "Kante der Welt",
+    "Gestapelt"
+   ]
+  },
+  {
+   "n": "Auenlandschaft Büg",
+   "o": "Eggolsheim",
+   "a": [
+    "Wasser",
+    "Tiere"
+   ],
+   "auf": [
+    "Der Moment des Abflugs",
+    "Vögel über dem Land",
+    "Wenn der Nebel geht"
+   ],
+   "i": "Naturschutzgebiet: auf den Wegen bleiben",
+   "k": "Büg, Eggolsheim"
+  },
+  {
+   "n": "Aussichtsturm Lias",
+   "o": "Eggolsheim",
+   "a": [
+    "Aussicht"
+   ],
+   "auf": [
+    "Streifenland",
+    "Riesen am Horizont"
+   ]
+  },
+  {
+   "n": "Schloss Jägersburg",
+   "o": "Eggolsheim",
+   "a": [
+    "Park"
+   ],
+   "auf": [
+    "Zwei unter sich",
+    "Porträt mit Luft"
+   ],
+   "i": "Veranstaltungshaus, vorher fragen"
+  },
+  {
+   "n": "Kirschenweg",
+   "o": "Pretzfeld",
+   "a": [
+    "Aussicht",
+    "Park"
+   ],
+   "auf": [
+    "Reihe ohne Ende",
+    "Weicher Vordergrund"
+   ],
+   "i": "Blüte meist Mitte bis Ende April",
+   "k": "Kirschenweg, Pretzfeld"
+  },
+  {
+   "n": "Wasserräder an der Regnitz",
+   "o": "Möhrendorf",
+   "a": [
+    "Wasser"
+   ],
+   "auf": [
+    "Wasser ganz allein",
+    "Wenn der Nebel geht"
+   ],
+   "i": "Rundwege Nord und Süd",
+   "k": "Wasserrad, Möhrendorf"
+  },
+  {
+   "n": "Dechsendorfer Weiher",
+   "o": "Erlangen-Dechsendorf",
+   "a": [
+    "Wasser",
+    "Tiere"
+   ],
+   "auf": [
+    "Der Moment des Abflugs",
+    "Ufer auf dem Kopf"
+   ],
+   "i": "Nordufer ist Naturschutzgebiet, Parkplatz am Südostufer",
+   "k": "Dechsendorfer Weiher, Erlangen"
+  },
+  {
+   "n": "Schlossgarten und Botanischer Garten",
+   "o": "Erlangen",
+   "a": [
+    "Park"
+   ],
+   "auf": [
+    "Nah ohne nah",
+    "Jemand wartet"
+   ],
+   "i": "Freiland täglich 8 bis 16 Uhr, Eintritt frei",
+   "k": "Schlossgarten, Erlangen"
+  },
+  {
+   "n": "Skulpturengarten am Burgberg",
+   "o": "Erlangen",
+   "a": [
+    "Park"
+   ],
+   "auf": [
+    "Wie eine Skulptur",
+    "Leuchtender Rand"
+   ],
+   "k": "Heinrich-Kirchner-Skulpturengarten, Erlangen"
+  },
+  {
+   "n": "Burgruine Neideck",
+   "o": "Wiesenttal (Streitberg)",
+   "a": [
+    "Aussicht"
+   ],
+   "auf": [
+    "Kante der Welt",
+    "Ebenen im Dunst"
+   ],
+   "i": "Hoch über dem Wiesenttal",
+   "k": "Burgruine Neideck, Wiesenttal"
+  },
+  {
+   "n": "Aussichtsturm Hohes Kreuz",
+   "o": "Wiesenttal",
+   "a": [
+    "Aussicht"
+   ],
+   "auf": [
+    "Ebenen im Dunst",
+    "Wellen im Land"
+   ],
+   "i": "12 m hoher Turm"
+  },
+  {
+   "n": "Druidenhain",
+   "o": "Wiesenttal (Wohlmannsgesees)",
+   "a": [
+    "Wald",
+    "Felsen"
+   ],
+   "auf": [
+    "Licht streift nur eine Stelle",
+    "Was ist das?"
+   ],
+   "i": "Bemooste Felsen",
+   "k": "Druidenhain, Wohlmannsgesees"
+  },
+  {
+   "n": "Sinterterrassen im Lillachtal",
+   "o": "Weißenohe",
+   "a": [
+    "Wald"
+   ],
+   "auf": [
+    "Wasser ganz allein",
+    "Nah ohne nah"
+   ],
+   "i": "Nicht auf die Stufen treten",
+   "k": "Lillachtal, Weißenohe"
+  },
+  {
+   "n": "Felsendorf Tüchersfeld",
+   "o": "Pottenstein",
+   "a": [
+    "Felsen",
+    "Stadt"
+   ],
+   "auf": [
+    "Gestapelt",
+    "Nur ein Stück davon"
+   ],
+   "k": "Tüchersfeld, Pottenstein"
+  },
+  {
+   "n": "Gernerfels und Kreuzberg",
+   "o": "Gößweinstein",
+   "a": [
+    "Aussicht"
+   ],
+   "auf": [
+    "Ein Haus im Großen",
+    "Gestapelt"
+   ],
+   "i": "Blick auf Burg und Basilika",
+   "k": "Gernerfels, Gößweinstein"
+  },
+  {
+   "n": "Klein Venedig",
+   "o": "Bamberg",
+   "a": [
+    "Wasser",
+    "Stadt"
+   ],
+   "auf": [
+    "Ufer auf dem Kopf",
+    "Spiegelbild ohne Original"
+   ],
+   "i": "Von der Markusbrücke ist es ruhiger"
+  },
+  {
+   "n": "Altes Rathaus",
+   "o": "Bamberg",
+   "a": [
+    "Wasser",
+    "Stadt"
+   ],
+   "auf": [
+    "Stadt aus Kreisen",
+    "Geister in der Stadt"
+   ],
+   "i": "Bester Blick vom Geyerswörthsteg"
+  },
+  {
+   "n": "Rosengarten der Neuen Residenz",
+   "o": "Bamberg",
+   "a": [
+    "Aussicht",
+    "Stadt"
+   ],
+   "auf": [
+    "Über die Dächer",
+    "Gestapelt"
+   ],
+   "i": "Garten kostenlos"
+  },
+  {
+   "n": "Altenburg",
+   "o": "Bamberg",
+   "a": [
+    "Aussicht"
+   ],
+   "auf": [
+    "Über die Dächer",
+    "Ebenen im Dunst"
+   ],
+   "i": "Mo und Di zu, Parkplatz vorhanden"
+  }
+ ]
+}
